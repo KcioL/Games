@@ -5,6 +5,7 @@
 //   rouge (bien placée) · jaune (présente ailleurs) · bleu (absente, ou déjà toutes trouvées)
 // Modes : 'jour' (mot du jour, le même pour tout le monde), 'libre', 'course' (en ligne, même mot pour tous)
 // ==========================================================================
+import { noterDefaites } from '../commun/dernier.js';
 
 export const ESSAIS = 6;
 export const BIEN = 2, MAL = 1, ABSENT = 0;
@@ -104,6 +105,8 @@ function terminer(s) {
   s.gagnants = premier && premier.trouve
     ? s.classement.filter((k) => s.players[k].trouve && s.players[k].essais.length === premier.essais.length) : [];
   if (s.players.length > 1) s.gagnants.forEach((k) => { s.players[k].victoires = (s.players[k].victoires || 0) + 1; });
+  // 💩 : pas trouvé, ou le plus d'essais
+  if (s.players.length > 1) noterDefaites(s.players, s.players.map((p) => (p.trouve ? -p.essais.length : -1000)));
   s.coup = (s.coup || 0) + 1;
 }
 

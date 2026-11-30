@@ -3,6 +3,7 @@
 // 5 dés, 3 lancers par tour (on garde les dés qu'on veut entre deux lancers), puis on inscrit
 // son résultat dans une case libre de sa feuille (au besoin un 0). 13 tours, le plus gros total gagne.
 // ==========================================================================
+import { noterDefaites } from '../commun/dernier.js';
 
 export const CASES = [
   { id: 'as', nom: 'As', court: '1', haut: 1, aide: 'Total des 1' },
@@ -137,6 +138,7 @@ function terminer(s) {
   s.classement = cl.map((x) => x.k);
   s.gagnants = cl.filter((x) => x.t === cl[0].t).map((x) => x.k);
   if (s.players.length > 1) s.gagnants.forEach((k) => { s.players[k].victoires = (s.players[k].victoires || 0) + 1; });
+  noterDefaites(s.players, s.players.map(total)); // 💩 pour le plus petit total
   s.status = 'fin';
   s.active = -1;
 }

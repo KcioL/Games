@@ -5,6 +5,7 @@
 //   mode 'solo'   : un joueur seul contre le code de l'ordinateur (c'est une course à un)
 // Classement : celui qui trouve en moins d'essais gagne (égalité possible) ; le temps ne sert qu'à départager l'ordre.
 // ==========================================================================
+import { noterDefaites } from '../commun/dernier.js';
 
 export const COULEURS = ['rouge', 'bleu', 'vert', 'jaune', 'orange', 'violet', 'rose', 'blanc'];
 export const NOMS_COULEURS = { rouge: 'Rouge', bleu: 'Bleu', vert: 'Vert', jaune: 'Jaune', orange: 'Orange', violet: 'Violet', rose: 'Rose', blanc: 'Blanc' };
@@ -159,6 +160,8 @@ function terminer(s) {
     cl.forEach((x) => { if (x.trouve && x.essais === meilleur.essais) s.gagnants.push(x.i); });
     s.gagnants.forEach((g) => { s.players[g].victoires = (s.players[g].victoires || 0) + 1; });
   }
+  // 💩 : pas trouvé, ou le plus d'essais
+  if (s.players.length > 1) noterDefaites(s.players, s.players.map((p) => (p.trouve ? -p.essais.length : -1000)));
   s.status = 'fin';
 }
 

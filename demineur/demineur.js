@@ -1,4 +1,5 @@
 import { $, el, toast, initSalon, initRegles } from '../commun/salon.js';
+import { badgeDefaites } from '../commun/dernier.js';
 import * as R from './regles.js';
 
 let etat = null;
@@ -229,6 +230,7 @@ function rendreAdversaires() {
     e.appendChild(el('strong', '', `${p.name}${i === maPlace ? ' (toi)' : ''}`));
     e.appendChild(el('span', '', p.etat === 'gagne' ? `✓ ${temps(p.temps)}` : p.etat === 'perdu' ? (p.abandon ? 'abandon' : '💥 boum') : `${pct} %`));
     if (p.victoires) e.appendChild(el('span', 'trophees-dm', `🏆 ${p.victoires}`));
+    if (p.defaites) e.appendChild(badgeDefaites(p, 'trophees-dm'));
     const barre = el('i', 'progres-dm');
     barre.style.width = `${pct}%`;
     e.appendChild(barre);

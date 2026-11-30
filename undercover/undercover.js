@@ -1,6 +1,6 @@
 import { $, el, initSalon, initRegles, de } from '../commun/salon.js';
 import { THEMES, chargerThemes } from './mots.js';
-import { derniers, avecCaca } from '../commun/dernier.js';
+import { texteDefaites } from '../commun/dernier.js';
 import {
   NOMS_ROLES, normaliser, compositionDemandee, erreurComposition, nouvellePartie, vivants, peutVoterPour,
   actVu, actIndice, actVote, actEliminer, actDeviner, actTourSuivant, actNouvellePartie,
@@ -388,7 +388,6 @@ function rendreJoueurs() {
   zone.innerHTML = '';
   const moi = s.players[maPlace] || {};
   const enVote = s.status === 'jeu' && s.phase === 'vote';
-  const cacas = derniers(s.players.map((p) => p.score));
   s.players.forEach((p, i) => {
     const b = el('button', 'uc-joueur');
     b.type = 'button';
@@ -397,7 +396,7 @@ function rendreJoueurs() {
     if (!local() && i === maPlace) b.classList.add('moi');
     b.append(avatar(i));
     const texte = el('span', 'uc-joueur-texte');
-    texte.appendChild(el('span', 'uc-joueur-nom', avecCaca(p.name + (!local() && i === maPlace ? ' (toi)' : ''), cacas.has(i))));
+    texte.appendChild(el('span', 'uc-joueur-nom', p.name + (!local() && i === maPlace ? ' (toi)' : '') + texteDefaites(p)));
     // ligne d'état
     let etatTexte = '';
     if (!p.vivant || s.status === 'fin') {
@@ -490,11 +489,10 @@ function rendreFin(zone) {
 
   // tableau des joueurs : rôle, mot, points gagnés, total
   const table = el('ol', 'uc-fin-joueurs');
-  const cacas = derniers(s.players.map((p) => p.score));
   s.players.map((p, i) => i).sort((a, b) => s.players[b].score - s.players[a].score).forEach((i) => {
     const p = s.players[i];
     const li = el('li', p.gain ? 'gagnant' : '');
-    li.append(avatar(i), el('span', 'uc-fin-nom', avecCaca(p.name, cacas.has(i))), pastilleRole(p.role),
+    li.append(avatar(i), el('span', 'uc-fin-nom', p.name + texteDefaites(p)), pastilleRole(p.role),
       el('span', 'uc-fin-gain', p.gain ? `+${p.gain}` : ''), el('span', 'uc-fin-total', `${p.score} pt${p.score > 1 ? 's' : ''}`));
     table.appendChild(li);
   });

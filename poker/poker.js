@@ -1,6 +1,6 @@
 import { $, el, toast, initSalon, initRegles, de } from '../commun/salon.js';
 import { nouveauPaquet } from '../commun/cartes.js';
-import { derniers, badgeCaca } from '../commun/dernier.js';
+import { noterDefaites, badgeDefaites } from '../commun/dernier.js';
 
 const PETITE_BLINDE = 10;
 const GROSSE_BLINDE = 20;
@@ -128,8 +128,6 @@ function poser(p, montant) {
 }
 
 // Joueur humain à sec qui doit choisir : recaver ou passer spectateur
-// 💩 : le moins riche (argent devant lui + ce qu'il a misé dans la main ; une recave compte comme une dette)
-const cacasPoker = () => derniers(etat.players.map((p) => (p.spectateur ? -1e9 : p.chips + (p.engage || 0) - (p.reloads || 0) * RECAVE)));
 const aSec = (p) => !p.bot && !p.spectateur && p.chips < GROSSE_BLINDE;
 const enJeu = (p) => p.etat !== 'couche' && p.etat !== 'spectateur';
 
@@ -137,8 +135,11 @@ const enJeu = (p) => p.etat !== 'couche' && p.etat !== 'spectateur';
 function verifierFinPartie(s) {
   const restants = s.players.filter((p) => !p.spectateur);
   if (restants.length >= 2 && restants.some((p) => !p.bot)) return false;
+  const dejaFinie = s.status === 'termine';
   s.status = 'termine';
   s.montrer = false;
+  if (!dejaFinie) // 💩 : le premier sorti de table, sinon le moins riche (une recave compte comme une dette)
+    noterDefaites(s.players, s.players.map((p) => (p.spectateur ? -1e12 + (p.elimine || 0) : p.chips - (p.reloads || 0) * RECAVE)));
   const classement = [...restants].sort((a, b) => b.chips - a.chips);
   if (classement.length === 1) s.resultat = { texte: `${classement[0].name} remporte la partie !` };
   else if (classement.length) s.resultat = { texte: `Partie terminée ! ${classement[0].name} finit en tête avec ${euros(classement[0].chips)}.` };
@@ -755,7 +756,7 @@ function rendrePlaces() {
     avatar.style.setProperty('--teinte', String((i * 67 + 200) % 360));
     const txt = el('span', 'plaque-txt');
     txt.appendChild(el('strong', 'nom', p.name + (moi && !salon.estLocal() ? ' (toi)' : '')));
-    if (cacasPoker().has(i)) txt.lastChild.appendChild(badgeCaca());
+    if (p.defaites) txt.lastChild.appendChild(badgeDefaites(p, 'defaites-plaque'));
     const solde = el('span', 'jetons solde', euros(p.chips));
     const ligne = el('span', 'plaque-ligne');
     ligne.appendChild(solde);

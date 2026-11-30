@@ -5,6 +5,7 @@
 //            le premier à tout déminer gagne (classement au temps, puis aux cases ouvertes)
 // Vue d'un joueur : une chaîne d'un caractère par case  '.' cachée, 'o' ouverte, 'f' drapeau
 // ==========================================================================
+import { noterDefaites } from '../commun/dernier.js';
 
 export const NIVEAUX = {
   debutant: { nom: 'Débutant', l: 9, h: 9, mines: 10 },
@@ -317,6 +318,8 @@ function finSiPossible(s) {
   const premier = s.players[s.classement[0]];
   s.gagnant = premier && (premier.etat === 'gagne' || s.players.length > 1) ? s.classement[0] : -1;
   if (s.players.length > 1 && s.gagnant >= 0) s.players[s.gagnant].victoires = (s.players[s.gagnant].victoires || 0) + 1;
+  // 💩 : le moins avancé (une grille finie compte plus que toutes les cases ouvertes ; entre finisseurs, le plus lent)
+  if (s.players.length > 1) noterDefaites(s.players, s.players.map((p) => (p.etat === 'gagne' ? 1e9 - (p.temps || 0) : nbOuvertes(p))));
   s.status = 'fin';
 }
 

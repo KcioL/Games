@@ -1,11 +1,9 @@
 import { $, el, toast, initSalon, initRegles, de } from '../commun/salon.js';
 import { CASES, GROUPES, TRANSPORTS, COMPAGNIES } from './plateau.js';
 import * as M from './moteur.js';
-import { derniers, avecCaca } from '../commun/dernier.js';
+import { texteDefaites } from '../commun/dernier.js';
 
 const { yens } = M;
-// 💩 : le plus petit patrimoine (les joueurs ruinés passent derrière tout le monde)
-const cacasTokyo = () => derniers(etat.players.map((p, k) => (p.faillite ? -1e12 : M.patrimoine(etat, k))));
 const COULEURS_JOUEURS = ['#D9412B', '#264A7A', '#5E8C3A', '#C9A24A', '#E58FB0', '#7B4FA0'];
 const lire = (id) => $(id).value;
 
@@ -742,7 +740,6 @@ function rendreJoueurs() {
   $('tour').textContent = etat.finMode === 'tours' ? `tour ${Math.min(etat.tour, etat.toursMax)} / ${etat.toursMax}` : `tour ${etat.tour}`;
   const liste = $('joueurs');
   liste.innerHTML = '';
-  const cacas = cacasTokyo();
   etat.players.forEach((p, k) => {
     const li = el('li', p.faillite ? 'faillite' : '');
     if (k === etat.active && etat.status === 'jeu') li.classList.add('actif');
@@ -755,7 +752,7 @@ function rendreJoueurs() {
     const pastille = el('span', 'pastille-joueur', p.name.charAt(0).toUpperCase());
     pastille.style.background = COULEURS_JOUEURS[p.couleur];
     li.appendChild(pastille);
-    li.appendChild(el('span', 'nom', avecCaca(p.name + (!salon.estLocal() && k === maPlace ? ' (toi)' : ''), cacas.has(k))));
+    li.appendChild(el('span', 'nom', p.name + (!salon.estLocal() && k === maPlace ? ' (toi)' : '') + texteDefaites(p)));
     const infos = [];
     const nb = etat.cases.filter((e) => e.p === k).length;
     if (!p.faillite) infos.push(`${nb} propriété${nb > 1 ? 's' : ''}`);
@@ -938,10 +935,9 @@ function rendreFin() {
   $('fin-titre').textContent = !salon.estLocal() && etat.classement[0].i === maPlace ? 'Tu as gagné !' : `Victoire ${de(gagnant.name)} !`;
   const ol = $('classement');
   ol.innerHTML = '';
-  const cacas = cacasTokyo();
   etat.classement.forEach(({ i, valeur }) => {
     const p = etat.players[i];
-    ol.appendChild(el('li', p.faillite ? 'faillite' : '', `${avecCaca(p.name, cacas.has(i))} : ${p.faillite ? 'ruiné' : yens(valeur)}`));
+    ol.appendChild(el('li', p.faillite ? 'faillite' : '', `${p.name} : ${p.faillite ? 'ruiné' : yens(valeur)}`));
   });
 }
 $('btn-rejouer').addEventListener('click', () => {

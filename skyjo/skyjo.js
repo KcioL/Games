@@ -1,5 +1,5 @@
 import { $, el, toast, melanger, initSalon, initRegles, de } from '../commun/salon.js';
-import { derniers, badgeCaca } from '../commun/dernier.js';
+import { noterDefaites, badgeDefaites } from '../commun/dernier.js';
 
 const SCORE_FIN = 100;
 
@@ -82,6 +82,8 @@ function finDeManche(s, messages) {
     // partie gagnée : le plus petit total (tous les ex æquo gagnent)
     const meilleur = Math.min(...s.players.map((p) => p.total));
     s.players.forEach((p) => { if (p.total === meilleur) p.victoires = (p.victoires || 0) + 1; });
+    // et un 💩 pour le plus gros total
+    noterDefaites(s.players, s.players.map((p) => p.total), { petitGagne: true });
     s.parties = (s.parties || 0) + 1;
   }
   s.held = null;
@@ -458,9 +460,6 @@ function scoreVisible(grille, court = false) {
   return e;
 }
 
-// le plus gros total de la partie : 💩 (le plus petit total gagne au Skyjo)
-const cacas = () => derniers(etat.players.map((p) => p.total), { petitGagne: true });
-
 function rendreAdversaires() {
   const zone = $('adversaires');
   zone.innerHTML = '';
@@ -473,8 +472,8 @@ function rendreAdversaires() {
     if (etat.finisher === idx) bloc.classList.add('fini');
     const tete = el('div', 'adv-tete');
     const nom = el('strong', '', p.name);
-    if (cacas().has(idx)) nom.appendChild(badgeCaca());
     if (p.victoires) nom.appendChild(el('span', 'trophees', `🏆 ${p.victoires}`));
+    if (p.defaites) nom.appendChild(badgeDefaites(p));
     tete.appendChild(nom);
     tete.appendChild(el('span', '', `Total de la partie : ${p.total}`));
     const g = el('div', 'grille-cartes mini');
@@ -516,8 +515,8 @@ function rendreMonJeu() {
   $('mon-nom').textContent = salon.estLocal() ? `Jeu ${de(moi.name)}` : `${moi.name} (toi)`;
   $('mon-score').textContent = `Total de la partie : ${moi.total}`;
   $('mon-visible').replaceWith(Object.assign(scoreVisible(moi.grid), { id: 'mon-visible' }));
-  if (cacas().has(maPlace)) $('mon-nom').appendChild(badgeCaca());
   if (moi.victoires) $('mon-nom').appendChild(el('span', 'trophees', `🏆 ${moi.victoires}`));
+  if (moi.defaites) $('mon-nom').appendChild(badgeDefaites(moi));
   const g = $('ma-grille');
   g.innerHTML = '';
   const tour = monTour(etat);
@@ -614,11 +613,11 @@ function rendreBilan() {
     const p = etat.players[i];
     const tr = el('tr', i === maPlace && !salon.estLocal() ? 'moi' : '');
     tr.appendChild(el('td', '', p.name));
-    if (cacas().has(i)) tr.lastChild.appendChild(badgeCaca());
     const sc = b.scores ? b.scores[i] : 0;
     tr.appendChild(el('td', '', (sc > 0 ? '+' : '') + sc + (b.double && i === b.finisher ? ' (×2)' : '')));
     tr.appendChild(el('td', '', String(p.total)));
     tr.appendChild(el('td', 'victoires', String(p.victoires || 0)));
+    tr.appendChild(el('td', 'victoires', String(p.defaites || 0)));
     lignes.appendChild(tr);
   });
 

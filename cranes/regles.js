@@ -1,5 +1,6 @@
 // Skull King : règles (sans affichage), extensions comprises (Kraken, Baleine blanche, Butin).
 // Jeu de plis à annonces : 10 manches, à la manche n chacun reçoit n cartes et annonce combien de plis il fera.
+import { noterDefaites } from '../commun/dernier.js';
 
 export const COULEURS = ['perroquet', 'coffre', 'carte', 'pavillon']; // pavillon (noir) = atout
 export const NOMS_COULEURS = { perroquet: 'Perroquet', coffre: 'Coffre', carte: 'Carte au trésor', pavillon: 'Pavillon noir' };
@@ -375,6 +376,7 @@ export function mancheSuivante(s) {
   if (s.status !== 'bilan') return false;
   if (s.manche >= NB_MANCHES) {
     s.status = 'termine';
+    noterDefaites(s.players, s.players.map((p) => p.score)); // 💩 pour le plus petit score
     s.coup = (s.coup || 0) + 1;
     return true;
   }

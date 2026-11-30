@@ -1,6 +1,6 @@
 import { $, el, toast, initSalon, initRegles, de } from '../commun/salon.js';
 import * as R from './regles.js';
-import { derniers, badgeCaca } from '../commun/dernier.js';
+import { badgeDefaites } from '../commun/dernier.js';
 
 const NOMS_BOTS = ['Barbe-Grise', 'Anne la Rousse', 'Œil-de-Lynx', 'Jack Sabre', 'Mamie Tempête', 'Le Borgne', 'Capitaine Crochu'];
 const MAX_JOUEURS = 8;
@@ -331,7 +331,7 @@ function plaqueEl(p, i, avecMain) {
   avatar.style.setProperty('--teinte', String((i * 67 + 20) % 360));
   const txt = el('span', 'plaque-txt');
   txt.appendChild(el('strong', 'nom', p.name + (i === maPlace && !salon.estLocal() ? ' (toi)' : '')));
-  if (derniers(etat.players.map((q) => q.score)).has(i)) txt.lastChild.appendChild(badgeCaca());
+  if (p.defaites) txt.lastChild.appendChild(badgeDefaites(p, 'defaites-plaque'));
   const score = el('span', 'score-total', `${p.score} pts`);
   txt.appendChild(score);
   plaque.append(avatar, txt);
@@ -642,11 +642,9 @@ function rendreFin() {
   $('fin-titre').textContent = `${cl[0].nom} est le Skull King !`;
   const ol = $('podium');
   ol.innerHTML = '';
-  const cacas = derniers(cl.map((x) => x.score));
   cl.forEach((x, k) => {
     const li = el('li', k === 0 ? 'premier' : '');
     li.append(el('span', 'rang', ['🥇', '🥈', '🥉'][k] || `${k + 1}.`), el('span', 'nom', x.nom), el('b', '', `${x.score} pts`));
-    if (cacas.has(k)) li.querySelector('.nom').appendChild(badgeCaca());
     ol.appendChild(li);
   });
 }
@@ -655,8 +653,7 @@ function rendreScores() {
   t.innerHTML = '';
   const tete = el('tr');
   tete.appendChild(el('th', '', 'Manche'));
-  const cacas = derniers(etat.players.map((p) => p.score));
-  etat.players.forEach((p, i) => { tete.appendChild(el('th', '', p.name)); if (cacas.has(i)) tete.lastChild.appendChild(badgeCaca()); });
+  etat.players.forEach((p) => tete.appendChild(el('th', '', p.name)));
   t.appendChild(tete);
   etat.scores.forEach((m) => {
     const tr = el('tr');

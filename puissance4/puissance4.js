@@ -1,5 +1,5 @@
 import { $, el, initSalon, initRegles, de } from '../commun/salon.js';
-import { derniers, avecCaca } from '../commun/dernier.js';
+import { badgeDefaites } from '../commun/dernier.js';
 
 const COLONNES = 7;
 const LIGNES = 6;
@@ -73,6 +73,7 @@ function jouer(s, i, c) {
     s.gagnant = i;
     s.ligne = ligne;
     s.players[i].victoires += 1;
+    s.players[1 - i].defaites = (s.players[1 - i].defaites || 0) + 1; // 💩 pour le perdant
   } else if (s.grille.every((x) => x !== VIDE)) {
     s.status = 'fin';
     s.gagnant = -1;
@@ -336,13 +337,13 @@ function rendreGrille() {
 function rendreScores() {
   const zone = $('scores');
   zone.innerHTML = '';
-  const cacas = derniers(etat.players.map((p) => p.victoires));
   etat.players.forEach((p, i) => {
     const bloc = el('div', 'score-joueur ' + COULEUR[i]);
     if (etat.status === 'jeu' && etat.active === i) bloc.classList.add('actif');
     bloc.appendChild(el('span', 'pastille-jeton ' + COULEUR[i]));
     const moi = !salon.estLocal() && i === maPlace ? ' (toi)' : '';
-    bloc.appendChild(el('span', 'nom', avecCaca(p.name + moi, cacas.has(i))));
+    bloc.appendChild(el('span', 'nom', p.name + moi));
+    if (p.defaites) bloc.lastChild.appendChild(badgeDefaites(p, 'defaites-p4'));
     bloc.appendChild(el('strong', 'victoires', String(p.victoires)));
     zone.appendChild(bloc);
   });

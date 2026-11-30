@@ -1,4 +1,5 @@
 import { $, el, toast, initSalon, initRegles } from '../commun/salon.js';
+import { badgeDefaites } from '../commun/dernier.js';
 import * as R from './regles.js';
 import { assurerPseudo, boutonPseudo } from '../commun/pseudo.js';
 
@@ -293,6 +294,7 @@ function rendreAdversaires() {
     b.appendChild(mini);
     b.appendChild(el('span', '', p.trouve ? `✓ ${p.essais.length}/${R.ESSAIS}` : p.fini ? (p.abandon ? 'abandon' : '✗ raté') : `${p.essais.length}/${R.ESSAIS}`));
     if (p.victoires) b.appendChild(el('span', 'trophees-st', `🏆 ${p.victoires}`));
+    if (p.defaites) b.appendChild(badgeDefaites(p, 'trophees-st'));
     zone.appendChild(b);
   });
 }

@@ -1,6 +1,7 @@
 // Moteur de règles du Gwynt, édition Japon (sans affichage).
 // Toutes les actions modifient l'état `s` et renvoient false si elles sont interdites.
 import { CARTES, CLANS, DECKS_DEFAUT, RANGEES, NOMS_RANGEES, ALIAS_CHEF, CHEFS_PASSIFS, CHEFS_A_CHOIX, aPlat, erreurDeck } from './cartes.js';
+import { noterDefaites } from '../commun/dernier.js';
 
 export const TAILLE_MAIN = 10;
 export const ECHANGES_MAX = 2;
@@ -675,6 +676,7 @@ function finManche(s) {
 
   const vivants = s.players.map((p, k) => (p.vies > 0 ? k : -1)).filter((k) => k >= 0);
   if (vivants.length < 2) {
+    if (s.status !== 'fin') noterDefaites(s.players, s.players.map((p) => p.vies)); // 💩 pour le perdant
     s.status = 'fin';
     s.gagnant = vivants.length === 1 ? vivants[0] : -1;
     return;

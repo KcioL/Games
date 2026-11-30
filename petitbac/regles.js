@@ -5,6 +5,7 @@
 // Puis tout le monde vérifie les réponses et peut contester un mot ; la majorité décide.
 // Points : réponse valable 10 ; même réponse qu'un autre joueur 5 ; vide, fausse ou refusée 0.
 // ==========================================================================
+import { noterDefaites } from '../commun/dernier.js';
 
 export const LETTRES_FACILES = 'ABCDEFGHIJLMNOPRSTUV'.split('');
 export const LETTRES_DIFFICILES = 'KQWXYZ'.split('');
@@ -203,6 +204,7 @@ export function compter(s) {
   });
   const fin = s.options.manches && s.manche >= s.options.manches;
   s.status = fin ? 'fin' : 'bilan';
+  if (fin) noterDefaites(s.players, s.players.map((p) => p.score)); // 💩 pour le plus petit score
   s.coup = (s.coup || 0) + 1;
   return true;
 }
@@ -217,6 +219,7 @@ export function mancheSuivante(s) {
 export function terminer(s) {
   if (s.status !== 'bilan') return false;
   s.status = 'fin';
+  noterDefaites(s.players, s.players.map((p) => p.score));
   s.coup = (s.coup || 0) + 1;
   return true;
 }

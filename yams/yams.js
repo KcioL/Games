@@ -1,6 +1,6 @@
 import { $, el, toast, initSalon, initRegles } from '../commun/salon.js';
 import * as R from './regles.js';
-import { derniers, badgeCaca } from '../commun/dernier.js';
+import { badgeDefaites } from '../commun/dernier.js';
 
 const NOMS_BOTS = ['Robotine', 'Bip-Bop', 'Dédé', 'Lucky', 'Yamsy', 'Turbo'];
 const CLE_RECORD = 'jeux-vol:yams-record';
@@ -216,8 +216,7 @@ function rendreFeuille() {
   const n = etat.players.length;
   t.style.setProperty('--nb', n);
   const nouveau = etat.dernier && (!precedent || !precedent.dernier || precedent.dernier.n !== etat.dernier.n) ? etat.dernier : null;
-  // en-tête : les joueurs (💩 pour le plus petit total)
-  const cacas = derniers(etat.players.map(R.total));
+  // en-tête : les joueurs
   const thead = el('thead');
   const tr = el('tr');
   tr.appendChild(cellule('th', 'coin-ym', ''));
@@ -226,8 +225,8 @@ function rendreFeuille() {
     if (i === etat.active && etat.status === 'jeu') th.classList.add('actif');
     if (i === maPlace) th.classList.add('moi');
     th.appendChild(el('span', 'nom-ym', `${p.bot ? '🤖 ' : ''}${p.name}`));
-    if (cacas.has(i)) th.lastChild.appendChild(badgeCaca());
     if (p.victoires) th.appendChild(el('span', 'trophees-ym', `🏆 ${p.victoires}`));
+    if (p.defaites) th.appendChild(badgeDefaites(p, 'trophees-ym'));
     tr.appendChild(th);
   });
   thead.appendChild(tr);
@@ -319,13 +318,11 @@ function rendreFin() {
   const ol = $('fin-classement');
   ol.innerHTML = '';
   ol.hidden = seul;
-  const cacas = derniers(etat.players.map(R.total));
   (etat.classement || []).forEach((i, k) => {
     const p = etat.players[i];
     const li = el('li', g.includes(i) ? 'gagnant' : '');
     li.append(el('span', 'rang', g.includes(i) ? '🏆' : `${k + 1}.`), el('span', 'nom', `${p.bot ? '🤖 ' : ''}${p.name}${i === maPlace && !salon.estLocal() ? ' (toi)' : ''}`),
       el('b', '', `${R.total(p)} pts`));
-    if (cacas.has(i)) li.querySelector('.nom').appendChild(badgeCaca());
     ol.appendChild(li);
   });
   // record de ce téléphone (joueurs humains)

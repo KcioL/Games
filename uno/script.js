@@ -705,10 +705,8 @@ function renderTable() {
   elDiscardPile.appendChild(cardEl);
 
   elOpponents.innerHTML = '';
-  // 💩 : celui qui a le plus de cartes en main (rien si tout le monde en a autant)
-  const nbCartes = players.map((q) => (q && q.hand ? q.hand.length : 0));
-  const maxCartes = Math.max(...nbCartes);
-  const caca = (k) => (players.length > 1 && nbCartes[k] === maxCartes && !nbCartes.every((x) => x === maxCartes) ? ' 💩' : '');
+  // 💩 N : combien de parties ce joueur a fini dernier (le plus de cartes en main quand quelqu'un gagne)
+  const caca = (k) => (players[k] && players[k].defaites ? ` 💩 ${players[k].defaites}` : '');
   
   const numOpponents = players.length - 1;
   let positions = [];
@@ -895,6 +893,14 @@ function playCard(cardIndex) {
     if (currentPlayer.hand.length === 0) {
       gameStatus = 'finished';
       winner = myPlayerId;
+      // 💩 pour celui (ou ceux) qui a le plus de cartes en main
+      const nbCartes = players.map((q, k) => (k === myPlayerId || !q || !q.hand ? -1 : q.hand.length));
+      const maxCartes = Math.max(...nbCartes);
+      const exAequo = nbCartes.filter((x) => x === maxCartes).length;
+      // à plus de 2 : personne si tous les perdants ont autant de cartes
+      if (maxCartes > 0 && (players.length === 2 || exAequo < players.length - 1)) {
+        players.forEach((q, k) => { if (nbCartes[k] === maxCartes) q.defaites = (q.defaites || 0) + 1; });
+      }
       updateFirebaseState();
       actionLocked = false;
       return;

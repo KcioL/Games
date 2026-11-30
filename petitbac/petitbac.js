@@ -1,6 +1,6 @@
 import { $, el, toast, initSalon, initRegles } from '../commun/salon.js';
 import * as R from './regles.js';
-import { derniers, avecCaca } from '../commun/dernier.js';
+import { texteDefaites } from '../commun/dernier.js';
 
 let etat = null;
 let maPlace = 0;
@@ -225,11 +225,10 @@ function rendreBilan() {
   const tete = el('tr');
   ['', fin ? 'Dernière manche' : 'Manche', 'Total'].forEach((h) => tete.appendChild(el('th', '', h)));
   table.appendChild(tete);
-  const cacas = derniers(etat.players.map((p) => p.score));
   cl.forEach((x, rang) => {
     const p = etat.players[x.i];
     const tr = el('tr', x.i === maPlace ? 'moi' : '');
-    tr.append(el('td', 'nom', `${fin ? ['🥇', '🥈', '🥉'][rang] || `${rang + 1}.` : ''} ${avecCaca(p.name, cacas.has(x.i))}`.trim()),
+    tr.append(el('td', 'nom', `${fin ? ['🥇', '🥈', '🥉'][rang] || `${rang + 1}.` : ''} ${p.name}${texteDefaites(p)}`.trim()),
       el('td', '', `+${p.historique[p.historique.length - 1] || 0}`), el('td', 'total', String(p.score)));
     table.appendChild(tr);
   });
@@ -289,12 +288,11 @@ function rendreEntete(avant) {
   else if (etat.status === 'bilan' || etat.status === 'fin') info.textContent = '';
   const zone = $('joueurs');
   zone.innerHTML = '';
-  const cacas = derniers(etat.players.map((p) => p.score));
   etat.players.forEach((p, i) => {
     let t = `${p.score} pts`;
     if (etat.status === 'jeu') t = `${p.reponses.filter((r) => String(r).trim()).length}/${etat.categories.length}`;
     if (etat.status === 'vote') t = p.pret ? '✓ prêt' : 'vérifie…';
-    zone.appendChild(el('span', `puce-pb${i === maPlace ? ' moi' : ''}`, `${avecCaca(i === maPlace ? 'Toi' : p.name, cacas.has(i))} · ${t}`));
+    zone.appendChild(el('span', `puce-pb${i === maPlace ? ' moi' : ''}`, `${i === maPlace ? 'Toi' : p.name}${texteDefaites(p)} · ${t}`));
   });
 }
 

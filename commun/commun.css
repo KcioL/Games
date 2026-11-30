@@ -293,3 +293,7 @@ dialog.dialogue-pseudo .btn-principal { background: var(--or); color: #1B1B1B; }
 .avis-pseudo { display: grid; gap: 10px; justify-items: center; text-align: center; padding: 14px; border-radius: 14px; background: var(--nuit-2); border: 2px solid var(--or); }
 .avis-pseudo[hidden] { display: none; }
 .avis-pseudo p { margin: 0; font-weight: 600; }
+
+/* 💩 N : parties finies dernier (à côté du nom, comme 🏆 N) */
+.defaites { white-space: nowrap; }
+.defaites-plaque, .defaites-p4 { margin-left: .35em; font-size: .85em; font-weight: 700; white-space: nowrap; }

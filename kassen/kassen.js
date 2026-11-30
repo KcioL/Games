@@ -2,7 +2,7 @@ import { $, el, initSalon, initRegles, de } from '../commun/salon.js';
 import { EDITIONS } from './editions.js'; // à importer en premier : charge les cartes du Gwynt et de Kassen
 import { CARTES, CLANS, CAPACITES, RANGEES, NOMS_RANGEES, KANJI_RANGEES, COLLECTIONS, DECKS_DEFAUT, DECK_MIN_UNITES, DECK_MAX_SPECIALES, aPlat, erreurDeck } from './cartes.js';
 import * as M from './moteur.js';
-import { derniers, badgeCaca } from '../commun/dernier.js';
+import { badgeDefaites } from '../commun/dernier.js';
 import { effetLegende, flashCapacite, volDepuis, majMeteoPlateau } from './effets.js';
 import {
   initCompte, compteActuel, enregistrerDeck, connexionEmail, motDePasseOublie, deconnexion, messageErreur,
@@ -1277,8 +1277,7 @@ function infoCamp(zone, j) {
   embleme.style.setProperty('--clan', clan.couleur || '#555');
   const ident = el('span', 'camp-ident');
   ident.append(el('strong', '', p.name + (!salon.estLocal() && j === maPlace ? ' (toi)' : '')), el('span', 'camp-clan', clan.nom || ''));
-  // 💩 : celui qui est derrière (moins de vies, puis moins de force sur le plateau)
-  if (derniers(etat.players.map((q, k) => (q.vies || 0) * 100000 + M.total(etat, k))).has(j)) ident.firstChild.appendChild(badgeCaca());
+  if (p.defaites) ident.firstChild.appendChild(badgeDefaites(p, 'defaites-plaque')); // 💩 : parties perdues
   nom.append(embleme, ident);
   // nom ou logo : la fiche du clan (capacité du clan, capacité de ses cartes, chef)
   nom.addEventListener('click', () => ouvrirClan(j));

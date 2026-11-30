@@ -1,6 +1,7 @@
 // Moteur de règles du Monopoly, édition Tokyo (sans affichage).
 // Toutes les fonctions modifient l'état `s` et renvoient false si l'action est interdite.
 import { CASES, GROUPES, KOBAN, TRANSPORTS, COMPAGNIES, OMIKUJI, MATSURI, casesDuGroupe } from './plateau.js';
+import { noterDefaites } from '../commun/dernier.js';
 
 export const ARGENT_DEPART = 150000;
 export const SALAIRE = 20000;
@@ -592,6 +593,8 @@ export function finPartie(s) {
     return fa - fb || patrimoine(s, b) - patrimoine(s, a);
   });
   s.classement = ordre.map((k) => ({ i: k, valeur: patrimoine(s, k) }));
+  // 💩 : le plus petit patrimoine (les ruinés passent derrière tout le monde)
+  if (s.status !== 'fin') noterDefaites(s.players, s.players.map((p, k) => (p.faillite ? -1e12 : patrimoine(s, k))));
   s.status = 'fin';
   s.phase = 'fin';
   journal(s, `Partie terminée : ${s.players[ordre[0]].name} l'emporte !`);

@@ -1,5 +1,6 @@
 // Règles de l'Undercover (sans affichage) : composition, mots, tours d'indices, votes, Mister White, fin de partie.
 import { THEMES, simplifier } from './mots.js';
+import { noterDefaites } from '../commun/dernier.js';
 
 export const NOMS_ROLES = { civil: 'Civil', undercover: 'Undercover', mrwhite: 'Mister White' };
 export const POINTS = { civil: 2, undercover: 10, mrwhite: 6 };
@@ -221,6 +222,7 @@ function terminer(s, camp) {
     p.gain = gain;
     p.score += gain;
   });
+  noterDefaites(s.players, s.players.map((p) => p.score)); // 💩 pour le plus petit score du salon
 }
 
 export function actTourSuivant(s) {

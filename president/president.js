@@ -1,6 +1,6 @@
 import { $, el, toast, initSalon, initRegles, de } from '../commun/salon.js';
 import * as R from './regles.js';
-import { derniers, badgeCaca } from '../commun/dernier.js';
+import { badgeDefaites } from '../commun/dernier.js';
 
 const NOMS_BOTS = ['Gégé', 'Josiane', 'Le Baron', 'Mamie Lulu', 'Bébert', 'La Comtesse', 'Tonton Raoul'];
 const MAX_JOUEURS = 8;
@@ -339,7 +339,9 @@ function plaqueEl(p, i, avecMain) {
   }
   const txt = el('span', 'plaque-txt');
   txt.appendChild(el('strong', 'nom', p.name + (i === maPlace && !salon.estLocal() ? ' (toi)' : '')));
-  if (derniers(etat.players.map((q) => q.score)).has(i)) txt.lastChild.appendChild(badgeCaca());
+  // 💩 : combien de fois Trou du cul dans cette partie
+  const trous = (p.rangs || []).filter((r) => r === etat.players.length).length;
+  if (trous) txt.lastChild.appendChild(badgeDefaites({ defaites: trous }, 'defaites-plaque'));
   const score = el('span', 'score-total', pts(p.score));
   txt.appendChild(score);
   plaque.append(avatar, txt);
@@ -635,12 +637,10 @@ function rendrePanneaux() {
     $('fin-titre').textContent = `${cl[0].nom} remporte la partie !`;
     const ol = $('fin-liste');
     ol.innerHTML = '';
-    const cacas = derniers(cl.map((x) => x.score));
     cl.forEach((x, k) => {
       const li = el('li', k === 0 ? 'premier' : '');
       li.append(el('span', 'rang', ['🥇', '🥈', '🥉'][k] || `${k + 1}.`), el('span', 'nom', x.nom),
         el('small', 'role', `${x.presidences} fois Président`), el('b', '', pts(x.score)));
-      if (cacas.has(k)) li.querySelector('.nom').appendChild(badgeCaca());
       ol.appendChild(li);
     });
   }
@@ -650,8 +650,7 @@ function rendreScores() {
   t.innerHTML = '';
   const tete = el('tr');
   tete.appendChild(el('th', '', 'Manche'));
-  const cacas = derniers(etat.players.map((p) => p.score));
-  etat.players.forEach((p, i) => { tete.appendChild(el('th', '', p.name)); if (cacas.has(i)) tete.lastChild.appendChild(badgeCaca()); });
+  etat.players.forEach((p) => tete.appendChild(el('th', '', p.name)));
   t.appendChild(tete);
   const nb = Math.max(0, ...etat.players.map((p) => p.rangs.length));
   const n = etat.players.length;
