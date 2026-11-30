@@ -1,5 +1,6 @@
 import { $, el, toast, initSalon, initRegles, de } from '../commun/salon.js';
 import { nouveauPaquet } from '../commun/cartes.js';
+import { derniers, badgeCaca } from '../commun/dernier.js';
 
 const PETITE_BLINDE = 10;
 const GROSSE_BLINDE = 20;
@@ -127,6 +128,8 @@ function poser(p, montant) {
 }
 
 // Joueur humain à sec qui doit choisir : recaver ou passer spectateur
+// 💩 : le moins riche (argent devant lui + ce qu'il a misé dans la main ; une recave compte comme une dette)
+const cacasPoker = () => derniers(etat.players.map((p) => (p.spectateur ? -1e9 : p.chips + (p.engage || 0) - (p.reloads || 0) * RECAVE)));
 const aSec = (p) => !p.bot && !p.spectateur && p.chips < GROSSE_BLINDE;
 const enJeu = (p) => p.etat !== 'couche' && p.etat !== 'spectateur';
 
@@ -752,6 +755,7 @@ function rendrePlaces() {
     avatar.style.setProperty('--teinte', String((i * 67 + 200) % 360));
     const txt = el('span', 'plaque-txt');
     txt.appendChild(el('strong', 'nom', p.name + (moi && !salon.estLocal() ? ' (toi)' : '')));
+    if (cacasPoker().has(i)) txt.lastChild.appendChild(badgeCaca());
     const solde = el('span', 'jetons solde', euros(p.chips));
     const ligne = el('span', 'plaque-ligne');
     ligne.appendChild(solde);

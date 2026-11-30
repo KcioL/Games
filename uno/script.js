@@ -705,6 +705,10 @@ function renderTable() {
   elDiscardPile.appendChild(cardEl);
 
   elOpponents.innerHTML = '';
+  // 💩 : celui qui a le plus de cartes en main (rien si tout le monde en a autant)
+  const nbCartes = players.map((q) => (q && q.hand ? q.hand.length : 0));
+  const maxCartes = Math.max(...nbCartes);
+  const caca = (k) => (players.length > 1 && nbCartes[k] === maxCartes && !nbCartes.every((x) => x === maxCartes) ? ' 💩' : '');
   
   const numOpponents = players.length - 1;
   let positions = [];
@@ -729,9 +733,9 @@ function renderTable() {
     if (activePlayerIndex === oppIndex) {
       nameEl.style.color = '#f1c40f';
       nameEl.style.border = '2px solid #f1c40f';
-      nameEl.textContent = `▶ ${p.name} (${p.hand ? p.hand.length : 0})`;
+      nameEl.textContent = `▶ ${p.name}${caca(oppIndex)} (${p.hand ? p.hand.length : 0})`;
     } else {
-      nameEl.textContent = `${p.name} (${p.hand ? p.hand.length : 0})`;
+      nameEl.textContent = `${p.name}${caca(oppIndex)} (${p.hand ? p.hand.length : 0})`;
     }
     
     const handEl = document.createElement('div');
@@ -753,7 +757,7 @@ function renderTable() {
   const myPlayer = players[myPlayerId];
   if (!myPlayer || !myPlayer.hand) return;
 
-  elActivePlayerName.textContent = `${myPlayer.name} (Toi)`;
+  elActivePlayerName.textContent = `${myPlayer.name}${caca(myPlayerId)} (Toi)`;
   elActiveHand.innerHTML = '';
   
   myPlayer.hand.forEach((card, index) => {

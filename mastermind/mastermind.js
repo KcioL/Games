@@ -1,4 +1,5 @@
 import { $, el, toast, initSalon, initRegles } from '../commun/salon.js';
+import { derniers, badgeCaca } from '../commun/dernier.js';
 import * as R from './regles.js';
 
 const NOMS_BOTS = ['Robotine', 'Cerveau', 'Bip-Bop', 'Sherlock', 'Einstein', 'Logik'];
@@ -316,11 +317,14 @@ function rendreFin() {
   const ol = $('fin-classement');
   ol.innerHTML = '';
   ol.hidden = seul;
+  // 💩 : le moins bon (pas trouvé, ou le plus d'essais)
+  const cacas = derniers(etat.players.map((p) => (p.trouve ? -p.essais.length : -1000)));
   (etat.classement || []).forEach((i, k) => {
     const p = etat.players[i];
     const li = el('li', g.includes(i) ? 'gagnant' : '');
     li.append(el('span', 'rang', g.includes(i) ? '🏆' : `${k + 1}.`), el('span', 'nom', p.name + (i === maPlace ? ' (toi)' : '')),
       el('b', '', p.trouve ? `${p.essais.length} essai${p.essais.length > 1 ? 's' : ''}` : p.abandon ? 'abandon' : 'raté'));
+    if (cacas.has(i)) li.querySelector('.nom').appendChild(badgeCaca());
     ol.appendChild(li);
   });
   $('btn-revanche').textContent = seul ? 'Nouvelle partie' : 'Revanche';

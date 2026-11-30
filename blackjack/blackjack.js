@@ -1,5 +1,6 @@
 import { $, el, initSalon, initRegles, de } from '../commun/salon.js';
 import { nouveauPaquet } from '../commun/cartes.js';
+import { derniers as lesDerniers, badgeCaca } from '../commun/dernier.js';
 
 const MISE_MIN = 10;
 const JETONS_DEPART = 1000;
@@ -487,6 +488,8 @@ function rendreSieges() {
   const n = etat.players.length;
   zone.dataset.nb = String(n);
   const fin = etat.status === 'fin';
+  // 💩 : le moins riche (une recharge compte comme une dette ; un joueur à sec est derrière tout le monde)
+  const cacas = lesDerniers(etat.players.map((p) => (p.spectateur ? -1e9 + (p.elimine || 0) : p.chips - (p.reloads || 0) * JETONS_DEPART)));
   etat.players.forEach((p, i) => {
     const moi = i === maPlace;
     const actif = (etat.status === 'mises' || etat.status === 'jeu') && etat.active === i;
@@ -508,6 +511,7 @@ function rendreSieges() {
     siege.appendChild(mains);
     const plaque = el('div', 'plaque');
     plaque.appendChild(el('strong', 'nom', p.name + (moi && !salon.estLocal() && n > 1 ? ' (toi)' : '')));
+    if (cacas.has(i)) plaque.lastChild.appendChild(badgeCaca());
     const solde = el('span', 'jetons solde', euros(p.chips));
     plaque.appendChild(solde);
     if (p.reloads) plaque.appendChild(el('span', 'recharges', `♻ ${p.reloads}`));

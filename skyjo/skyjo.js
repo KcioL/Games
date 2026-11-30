@@ -1,4 +1,5 @@
 import { $, el, toast, melanger, initSalon, initRegles, de } from '../commun/salon.js';
+import { derniers, badgeCaca } from '../commun/dernier.js';
 
 const SCORE_FIN = 100;
 
@@ -457,6 +458,9 @@ function scoreVisible(grille, court = false) {
   return e;
 }
 
+// le plus gros total de la partie : 💩 (le plus petit total gagne au Skyjo)
+const cacas = () => derniers(etat.players.map((p) => p.total), { petitGagne: true });
+
 function rendreAdversaires() {
   const zone = $('adversaires');
   zone.innerHTML = '';
@@ -469,6 +473,7 @@ function rendreAdversaires() {
     if (etat.finisher === idx) bloc.classList.add('fini');
     const tete = el('div', 'adv-tete');
     const nom = el('strong', '', p.name);
+    if (cacas().has(idx)) nom.appendChild(badgeCaca());
     if (p.victoires) nom.appendChild(el('span', 'trophees', `🏆 ${p.victoires}`));
     tete.appendChild(nom);
     tete.appendChild(el('span', '', `Total de la partie : ${p.total}`));
@@ -511,6 +516,7 @@ function rendreMonJeu() {
   $('mon-nom').textContent = salon.estLocal() ? `Jeu ${de(moi.name)}` : `${moi.name} (toi)`;
   $('mon-score').textContent = `Total de la partie : ${moi.total}`;
   $('mon-visible').replaceWith(Object.assign(scoreVisible(moi.grid), { id: 'mon-visible' }));
+  if (cacas().has(maPlace)) $('mon-nom').appendChild(badgeCaca());
   if (moi.victoires) $('mon-nom').appendChild(el('span', 'trophees', `🏆 ${moi.victoires}`));
   const g = $('ma-grille');
   g.innerHTML = '';
@@ -608,6 +614,7 @@ function rendreBilan() {
     const p = etat.players[i];
     const tr = el('tr', i === maPlace && !salon.estLocal() ? 'moi' : '');
     tr.appendChild(el('td', '', p.name));
+    if (cacas().has(i)) tr.lastChild.appendChild(badgeCaca());
     const sc = b.scores ? b.scores[i] : 0;
     tr.appendChild(el('td', '', (sc > 0 ? '+' : '') + sc + (b.double && i === b.finisher ? ' (×2)' : '')));
     tr.appendChild(el('td', '', String(p.total)));

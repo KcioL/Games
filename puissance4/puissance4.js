@@ -1,4 +1,5 @@
 import { $, el, initSalon, initRegles, de } from '../commun/salon.js';
+import { derniers, avecCaca } from '../commun/dernier.js';
 
 const COLONNES = 7;
 const LIGNES = 6;
@@ -335,12 +336,13 @@ function rendreGrille() {
 function rendreScores() {
   const zone = $('scores');
   zone.innerHTML = '';
+  const cacas = derniers(etat.players.map((p) => p.victoires));
   etat.players.forEach((p, i) => {
     const bloc = el('div', 'score-joueur ' + COULEUR[i]);
     if (etat.status === 'jeu' && etat.active === i) bloc.classList.add('actif');
     bloc.appendChild(el('span', 'pastille-jeton ' + COULEUR[i]));
     const moi = !salon.estLocal() && i === maPlace ? ' (toi)' : '';
-    bloc.appendChild(el('span', 'nom', p.name + moi));
+    bloc.appendChild(el('span', 'nom', avecCaca(p.name + moi, cacas.has(i))));
     bloc.appendChild(el('strong', 'victoires', String(p.victoires)));
     zone.appendChild(bloc);
   });
