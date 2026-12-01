@@ -42,6 +42,7 @@
  * note m (nombre de manches) dans le journal, puis window.suivi.manches(ref, 3) le met à jour.
  * Joueurs : { j: '3+1' } (3 joueurs et 1 bot) à l'action, puis window.suivi.manches(ref, 2, '2+1') ajoute
  * ceux de la manche suivante : j devient « 3+1,2+1 » (un nombre par manche, « +bots » s'il y en a).
+ * Pseudos : { noms: ['Léa', 'Hugo'] } à l'action note la liste des joueurs de la partie (journal/<id>/n = « Léa|Hugo »).
  * Durée et fin : window.suivi.partie(ref, { d: 340, x: true }) note la durée en secondes, et que la partie
  * est allée jusqu'au bout (sinon elle compte comme abandonnée).
  *
@@ -388,10 +389,13 @@
     const file = [];
     enAttente.set(ref, file);
     const j = details && joueursValides(details.j);
+    const noms = details && nomsValides(details.noms);
     // les joueurs, la durée… sont envoyés une fois l'entrée notée (leurs règles demandent qu'elle existe)
     envoyer({ [`${S}/jours/${jour}/journal/${id}`]: entree }).then(() => {
       enAttente.delete(ref);
       if (j) ajouterJoueurs(ref, j);
+      // pseudos des joueurs de la partie, séparés par « | » (envoyés à part : sans la règle, le reste passe)
+      if (noms) envoyer({ [`${S}/jours/${jour}/journal/${id}/n`]: noms });
       file.forEach((f) => f());
     });
     return ref;
@@ -401,6 +405,13 @@
   const enAttente = new WeakMap();
   const quandPret = (ref, f) => { const file = enAttente.get(ref); if (file) file.push(f); else f(); };
 
+  // Pseudos d'une partie : une liste de noms (ou un texte « Léa|Hugo »), 20 caractères chacun, 400 en tout
+  const nomsValides = (noms) => {
+    const liste = (Array.isArray(noms) ? noms : String(noms || '').split('|'))
+      .map((x) => String(x || '').replace(/[|\s]+/g, ' ').trim().slice(0, 20)).filter(Boolean).slice(0, 20);
+    const texte = liste.join('|');
+    return texte.length >= 1 && texte.length <= 400 ? texte : '';
+  };
   const joueursValides = (j) => (typeof j === 'string' && /^[0-9]{1,2}(\+[0-9]{1,2})?$/.test(j) ? j : '');
   function ajouterJoueurs(ref, j) {
     const tout = ref.j ? `${ref.j},${j}` : j;

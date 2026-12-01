@@ -32,7 +32,7 @@ $('opt-petits').addEventListener('change', () => {
 function lire() { try { return JSON.parse(localStorage.getItem(CLE)) || {}; } catch (e) { return {}; } }
 function sauver() {
   const m = lire();
-  const p = { num: partie.num, titre: partie.titre, page: partie.page, url: partie.url, texte: partie.texte, essais: partie.essais, trouve: partie.trouve, abandon: partie.abandon, compte: partie.compte, debut: partie.debut || 0, envoye: !!partie.envoye };
+  const p = { num: partie.num, titre: partie.titre, page: partie.page, url: partie.url, texte: partie.texte, essais: partie.essais, indices: partie.indices || [], trouve: partie.trouve, abandon: partie.abandon, compte: partie.compte, debut: partie.debut || 0, envoye: !!partie.envoye };
   if (partie.mode === 'jour') {
     m.jours = m.jours || {};
     m.jours[partie.num] = p;
@@ -117,9 +117,11 @@ function lemmeDe(m) {
   return m.l;
 }
 // t : les mots proposés (sans accents) et leurs lemmes
+// (les mots révélés par un indice comptent comme des mots trouvés)
 function trouves() {
-  const t = new Set(partie.essais.map(norm));
-  t.lemmes = new Set(partie.essais.map(lemme).filter((i) => i >= 0));
+  const mots = [...partie.essais, ...(partie.indices || [])];
+  const t = new Set(mots.map(norm));
+  t.lemmes = new Set(mots.map(lemme).filter((i) => i >= 0));
   return t;
 }
 const visible = (m, t) => t.has(m.n) || (petitsVisibles() && PETITS.has(m.n)) || (t.lemmes.size > 0 && t.lemmes.has(lemmeDe(m)));
@@ -205,6 +207,7 @@ function noterResultat() {
     if (window.suivi && window.suivi.resultat) window.suivi.resultat('pedantix', {
       n: pseudo(), e: partie.essais.length, s: partie.debut ? (Date.now() - partie.debut) / 1000 : undefined,
       g: partie.trouve ? 'trouve' : 'abandon', m: partie.mode, k: partie.mode === 'jour' ? partie.num : undefined,
+      i: (partie.indices || []).length,
     });
   } catch (e) { /* jamais bloquant */ }
 }
@@ -267,7 +270,7 @@ async function proposer(texte) {
   if (!partie.debut) partie.debut = Date.now();
   partie.dernier = n;
   partie.dernierL = l;
-  if (!partie.compte) { partie.compte = true; compterPartie('pedantix', 'telephone'); }
+  if (!partie.compte) { partie.compte = true; compterPartie('pedantix', 'telephone', 0, '1', [pseudo()]); }
   const nb = combien(n, l);
   setMessage(nb ? `« ${mot} » : ${nb} fois dans l'article !` : `« ${mot} » n'est pas dans l'article.`, !nb);
   verifierVictoire();
@@ -288,6 +291,42 @@ $('saisie').addEventListener('submit', (ev) => {
   $('mot').value = '';
   // mot refusé (faute de frappe) : on le remet dans la case pour le corriger
   if (t.trim()) proposer(t).then((ok) => { if (!ok && !$('mot').value) $('mot').value = t; });
+});
+// ---------- Indice : on dévoile un mot caché de l'article (jamais un mot du titre) ----------
+// le mot caché qui revient le plus souvent (à égalité : le plus rare dans la langue, donc le plus parlant),
+// hors petits mots, mots très courants (« comme », « dont »…) et adverbes en -ment
+function motIndice() {
+  const t = trouves();
+  const titre = partie.morceauxTitre.filter((m) => m.mot);
+  const duTitre = (m) => titre.some((x) => x.n === m.n || (lemmeDe(x) >= 0 && lemmeDe(x) === lemmeDe(m)));
+  const comptes = new Map();
+  partie.morceauxTexte.forEach((m) => {
+    if (!m.mot || m.n.length < 3 || PETITS.has(m.n) || /^\d+$/.test(m.n) || visible(m, t) || duTitre(m)) return;
+    if (m.n.length > 6 && m.n.endsWith('ment')) return;
+    const rang = sem ? sem.trouver(m.mot.toLowerCase()) : -1; // les mots sont rangés du plus courant au plus rare
+    if (rang >= 0 && rang < 300) return;
+    const c = comptes.get(m.n) || { mot: m.mot.toLowerCase(), n: 0, rare: rang < 0 ? 1e9 : rang };
+    c.n += 1;
+    comptes.set(m.n, c);
+  });
+  let meilleur = null;
+  comptes.forEach((c) => { if (!meilleur || c.n > meilleur.n || (c.n === meilleur.n && c.rare > meilleur.rare)) meilleur = c; });
+  return meilleur ? meilleur.mot : null;
+}
+$('btn-indice').addEventListener('click', () => {
+  if (!partie || fini() || !pseudo()) return;
+  const mot = motIndice();
+  if (!mot) { toast('Plus de mot à révéler : il ne reste que le titre !'); return; }
+  partie.indices = [...(partie.indices || []), mot];
+  if (!partie.debut) partie.debut = Date.now();
+  if (!partie.compte) { partie.compte = true; compterPartie('pedantix', 'telephone', 0, '1', [pseudo()]); }
+  partie.dernier = norm(mot);
+  partie.dernierL = lemme(mot);
+  const nb = combien(partie.dernier, partie.dernierL);
+  setMessage(`💡 Indice : « ${mot} » (${nb} fois dans l'article).`);
+  calculerProches();
+  sauver();
+  rendre();
 });
 $('btn-abandon').addEventListener('click', () => {
   if (!partie || fini() || !confirm('Abandonner et voir l\'article ?')) return;
@@ -381,11 +420,12 @@ function rendre() {
   g.hidden = !termine;
   if (termine) {
     g.appendChild(el('h2', '', partie.trouve ? '🎉 Trouvé !' : 'Dommage !'));
-    g.appendChild(el('p', '', partie.trouve ? `C'était « ${partie.titre} », trouvé en ${partie.essais.length} mots.` : `C'était « ${partie.titre} ».`));
+    g.appendChild(el('p', '', partie.trouve ? `C'était « ${partie.titre} », trouvé en ${partie.essais.length} mots${(partie.indices || []).length ? ` (et ${partie.indices.length} indice${partie.indices.length > 1 ? 's' : ''})` : ''}.` : `C'était « ${partie.titre} ».`));
   }
   $('mot').disabled = termine || !pseudo();
   $('btn-envoyer').disabled = termine || !pseudo();
   $('btn-abandon').hidden = termine || !pseudo();
+  $('btn-indice').hidden = termine || !pseudo();
   $('btn-nouveau').hidden = !(termine || partie.mode === 'libre');
   $('btn-nouveau').textContent = partie.mode === 'jour' ? 'Jouer une partie libre' : 'Nouvel article';
 }

@@ -614,7 +614,8 @@ function compterPartieUno(joueurs) {
   if (Date.now() - partieCompteeA < 5000) return;
   partieCompteeA = Date.now();
   const nb = Array.isArray(joueurs) ? Math.min(99, joueurs.length) : 0; // nombre de joueurs, pour le tableau de bord
-  try { if (window.suivi) window.suivi.action(modeLocal ? 'parties-telephone' : 'parties-en-ligne', 'uno', nb ? { j: String(nb) } : undefined); } catch (e) { /* jamais bloquant */ }
+  const noms = Array.isArray(joueurs) ? joueurs.map((p, i) => String((p && p.name) || '').trim() || `Joueur ${i + 1}`) : [];
+  try { if (window.suivi) window.suivi.action(modeLocal ? 'parties-telephone' : 'parties-en-ligne', 'uno', nb ? { j: String(nb), noms } : undefined); } catch (e) { /* jamais bloquant */ }
 }
 
 function startOnlineGameFromFirebase(currentPlayersData) {

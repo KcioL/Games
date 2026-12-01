@@ -52,14 +52,25 @@ export function estNouvellePartie(jeu, avant, apres, local) {
 
 // Compte une partie lancée pour le tableau de bord (voir suivi.js) ; mode : 'en-ligne' ou 'telephone'
 // Renvoie la référence de la partie au journal (pour noter ses manches ensuite), ou null.
-export function compterPartie(jeu, mode, manche = 0, joueurs = '') {
+export function compterPartie(jeu, mode, manche = 0, joueurs = '', noms = []) {
   try {
     const details = {};
     if (manche) details.m = manche;
     if (joueurs) details.j = joueurs;
+    if (noms && noms.length) details.noms = noms;
     if (window.suivi) return window.suivi.action(`parties-${mode}`, jeu, details) || null;
   } catch (e) { /* jamais bloquant */ }
   return null;
+}
+// Pseudos des joueurs de la partie, tels qu'ils sont (« Joueur 2 » aussi), les bots marqués « (bot) »
+export function nomsJoueurs(s) {
+  return (s && Array.isArray(s.players) ? s.players : [])
+    .map((p, i) => ({ p, i }))
+    .filter(({ p }) => p && p.joined !== false && !p.spectateur)
+    .map(({ p, i }) => {
+      const nom = String(p.name || '').trim() || `Joueur ${i + 1}`;
+      return p.bot ? `${nom} (bot)` : nom;
+    });
 }
 // Joueurs encore dans la partie : sans les spectateurs (Poker, Blackjack : à sec), ceux qui ont abandonné
 // (Démineur, Mastermind) ni ceux qui n'ont plus de vies (Gwynt · Kassen). « 3 » ou « 3+1 » (3 joueurs, 1 bot).
@@ -466,7 +477,7 @@ export function initSalon({ jeu, etatInitial, demarrer, afficher, quiDoitJouer, 
         // (une écriture qui change de manche, comme une nouvelle grille, n'est pas un coup joué)
         else if (aCompter && precedent && s.majAt !== precedent.majAt && s.status !== 'waiting' && numeroManche(jeu, s) === precedent.n) {
           aCompter = false;
-          refPartie = compterPartie(jeu, local ? 'telephone' : 'en-ligne', MANCHES[jeu] ? 1 : 0, compoJoueurs(s));
+          refPartie = compterPartie(jeu, local ? 'telephone' : 'en-ligne', MANCHES[jeu] ? 1 : 0, compoJoueurs(s), nomsJoueurs(s));
           if (refPartie) {
             refPartie.debut = Date.now();
             if (MANCHES[jeu]) { refPartie.n = numeroManche(jeu, s); refPartie.attente = false; }

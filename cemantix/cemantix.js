@@ -139,7 +139,7 @@ async function proposer(texte) {
   partie.essais.push(e);
   if (!partie.debut) partie.debut = Date.now();
   partie.dernier = e;
-  if (!partie.compte) { partie.compte = true; compterPartie('cemantix', 'telephone'); }
+  if (!partie.compte) { partie.compte = true; compterPartie('cemantix', 'telephone', 0, '1', [pseudo()]); }
   if (e.r === 0) { partie.trouve = true; noterResultat(); }
   sauver();
   setMessage(autreForme.trim());
