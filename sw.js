@@ -1,6 +1,6 @@
 // Garde le site en mémoire sur l'appareil pour qu'il s'ouvre sans internet.
 // Pour forcer la mise à jour chez tout le monde après une modification, change VERSION.
-const VERSION = 'jeux-vol-v160';
+const VERSION = 'jeux-vol-v161';
 
 const FICHIERS = [
   './', 'index.html', 'menu.css', 'menu.js', 'firebase.js', 'suivi.js', 'manifest.webmanifest',
@@ -65,14 +65,10 @@ async function reseauPuisCache(requete) {
   try {
     // « no-cache » : le navigateur redemande toujours au serveur si le fichier a changé
     // (sinon il peut resservir une ancienne version pendant quelques minutes après une mise à jour du site)
-    // (les pages aussi : sinon une vieille page peut se retrouver avec les nouveaux scripts, et planter)
-    const navigation = requete.mode === 'navigate';
     const reponse = await Promise.race([
-      fetch(navigation ? new Request(requete.url, { cache: 'no-cache', credentials: 'same-origin' }) : new Request(requete, { cache: 'no-cache' })),
+      fetch(requete.mode === 'navigate' ? requete : new Request(requete, { cache: 'no-cache' })),
       new Promise((_, refus) => setTimeout(() => refus(new Error('délai dépassé')), 4000)),
     ]);
-    // une page redirigée (…/pedantix → …/pedantix/) : on renvoie la redirection au navigateur
-    if (navigation && reponse.redirected) return Response.redirect(reponse.url, 302);
     if (reponse && reponse.ok) cache.put(requete, reponse.clone());
     return reponse;
   } catch (e) {
