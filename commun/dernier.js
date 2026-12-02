@@ -77,7 +77,12 @@ function styleLooser() {
 .looser-titre { font: 900 clamp(2.4rem, 12vw, 4.8rem)/1 'Fredoka', system-ui, sans-serif; letter-spacing: .04em; white-space: nowrap; color: #ffd54a;
   text-shadow: 0 4px 0 #b4501e, 0 10px 24px rgba(0, 0, 0, .6); animation: looser-tremble .5s ease-in-out .4s 3; }
 .looser-l { font-size: clamp(4rem, 24vw, 8rem); line-height: 1; animation: looser-l 1s ease-in-out infinite; }
-.looser-noms { font: 700 1.25rem 'Fredoka', system-ui, sans-serif; color: #fff; }
+.looser-noms { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 14px; }
+.looser-nom { display: inline-flex; align-items: center; gap: .3em; padding: 6px 18px 6px 20px; border-radius: 999px;
+  background: #fff; color: #4a2a12; box-shadow: 0 6px 0 #b4501e, 0 12px 28px rgba(0, 0, 0, .5);
+  font: 800 clamp(1.8rem, 9vw, 3rem)/1.15 'Fredoka', system-ui, sans-serif; overflow-wrap: anywhere;
+  animation: looser-saute .6s cubic-bezier(.2, 1.6, .4, 1) .25s both; }
+.looser-nom b { font-size: 1.25em; animation: looser-l 1s ease-in-out infinite; }
 .looser-goutte { position: absolute; top: -10vh; font-size: 2rem; animation: looser-pluie linear forwards; pointer-events: none; }
 @keyframes looser-entre { from { opacity: 0; } }
 @keyframes looser-sort { to { opacity: 0; } }
@@ -112,8 +117,16 @@ export async function afficherLooser(noms) {
   }
   const t = document.createElement('div');
   t.className = 'looser-titre'; t.textContent = 'LOOSER !';
+  // le nom du (ou des) perdant(s), en gros, avec son 💩
   const n = document.createElement('div');
-  n.className = 'looser-noms'; n.textContent = `${noms.join(' et ')} ${CACA}`;
+  n.className = 'looser-noms';
+  noms.forEach((nom) => {
+    const s = document.createElement('span');
+    s.className = 'looser-nom';
+    const c = document.createElement('b'); c.textContent = CACA;
+    s.append(nom, c);
+    n.appendChild(s);
+  });
   boite.append(t, n);
   fond.appendChild(boite);
   for (let k = 0; k < 22; k++) { // la pluie de 💩
