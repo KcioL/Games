@@ -1,6 +1,6 @@
 import { $, el, toast, initSalon, initRegles, de } from '../commun/salon.js';
 import * as R from './regles.js';
-import { badgeDefaites } from '../commun/dernier.js';
+import { badgeDefaites, surveillerDefaites } from '../commun/dernier.js';
 
 const NOMS_BOTS = ['Gégé', 'Josiane', 'Le Baron', 'Mamie Lulu', 'Bébert', 'La Comtesse', 'Tonton Raoul'];
 const MAX_JOUEURS = 8;
@@ -45,6 +45,8 @@ const salon = initSalon({
   },
   demarrer: (s) => R.nouvellePartie(s),
   afficher: (s, place) => {
+    // 💩 : l'écran « LOOSER » pour le nouveau Trou du cul
+    if (s && s.players) surveillerDefaites(s.players.map((p) => ({ name: p.name, defaites: (p.rangs || []).filter((r) => r === s.players.length).length })));
     if (place !== maPlace) selection = [];
     // quelqu'un a joué entre-temps (rapidité, pli ramassé…) : la sélection en cours n'a plus de sens
     if (etat && s.status === 'jeu' && (s.coup !== etat.coup || s.active !== etat.active)) selection = [];

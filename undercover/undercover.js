@@ -1,6 +1,6 @@
 import { $, el, initSalon, initRegles, de } from '../commun/salon.js';
 import { THEMES, chargerThemes } from './mots.js';
-import { texteDefaites } from '../commun/dernier.js';
+import { texteDefaites, surveillerDefaites } from '../commun/dernier.js';
 import {
   NOMS_ROLES, normaliser, compositionDemandee, erreurComposition, nouvellePartie, vivants, peutVoterPour,
   actVu, actIndice, actVote, actEliminer, actDeviner, actTourSuivant, actNouvellePartie,
@@ -77,6 +77,7 @@ const salon = initSalon({
   validerEnLigne: () => erreurComposition(parseInt($('nb-joueurs').value, 10), lireReglages()),
   demarrer: (s) => nouvellePartie(s),
   afficher: (s, place) => {
+    if (s && s.players) surveillerDefaites(s.players); // 💩 : l'écran « LOOSER » pour le dernier
     etat = normaliser(s);
     if (maPlace !== place) { motVisible = false; brouillon = ''; }
     if (dernierePartie !== etat.partie) { dernierePartie = etat.partie; motVisible = false; selectionLocale = -1; brouillon = ''; }

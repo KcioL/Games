@@ -1,5 +1,5 @@
 import { $, el, initSalon, initRegles, de } from '../commun/salon.js';
-import { badgeDefaites } from '../commun/dernier.js';
+import { badgeDefaites, surveillerDefaites } from '../commun/dernier.js';
 
 const COLONNES = 7;
 const LIGNES = 6;
@@ -191,6 +191,7 @@ const salon = initSalon({
   },
   demarrer: (s) => { normaliser(s); nouvelleManche(s); },
   afficher: (s, place) => {
+    if (s && s.players) surveillerDefaites(s.players); // 💩 : l'écran « LOOSER » pour le dernier
     etat = normaliser(s);
     maPlace = place;
     noterChangement();

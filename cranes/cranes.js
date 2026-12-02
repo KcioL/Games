@@ -1,6 +1,6 @@
 import { $, el, toast, initSalon, initRegles, de } from '../commun/salon.js';
 import * as R from './regles.js';
-import { badgeDefaites } from '../commun/dernier.js';
+import { badgeDefaites, surveillerDefaites } from '../commun/dernier.js';
 
 const NOMS_BOTS = ['Barbe-Grise', 'Anne la Rousse', 'Œil-de-Lynx', 'Jack Sabre', 'Mamie Tempête', 'Le Borgne', 'Capitaine Crochu'];
 const MAX_JOUEURS = 8;
@@ -36,6 +36,7 @@ const salon = initSalon({
   },
   demarrer: (s) => R.nouvellePartie(s),
   afficher: (s, place) => {
+    if (s && s.players) surveillerDefaites(s.players); // 💩 : l'écran « LOOSER » pour le dernier
     if (place !== maPlace) { selection = null; annonceChoisie = null; tigresseEnAttente = null; }
     etat = R.normaliser(s);
     maPlace = place;

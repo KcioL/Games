@@ -2,7 +2,7 @@ import { $, el, initSalon, initRegles, de } from '../commun/salon.js';
 import { EDITIONS } from './editions.js'; // à importer en premier : charge les cartes du Gwynt et de Kassen
 import { CARTES, CLANS, CAPACITES, RANGEES, NOMS_RANGEES, KANJI_RANGEES, COLLECTIONS, DECKS_DEFAUT, DECK_MIN_UNITES, DECK_MAX_SPECIALES, aPlat, erreurDeck } from './cartes.js';
 import * as M from './moteur.js';
-import { badgeDefaites } from '../commun/dernier.js';
+import { badgeDefaites, surveillerDefaites } from '../commun/dernier.js';
 import { effetLegende, flashCapacite, volDepuis, majMeteoPlateau } from './effets.js';
 import {
   initCompte, compteActuel, enregistrerDeck, connexionEmail, motDePasseOublie, deconnexion, messageErreur,
@@ -29,6 +29,7 @@ const salon = initSalon({
   }),
   demarrer: (s) => { M.normaliser(s); M.nouvellePartie(s); },
   afficher: (s, place) => {
+    if (s && s.players) surveillerDefaites(s.players); // 💩 : l'écran « LOOSER » pour le dernier
     if (place !== maPlace) selection = null;
     // nouvelle carte jouée ? on note d'où elle part avant de redessiner (sa place dans la main)
     const coup = preparerAnimation(s, place);

@@ -1,5 +1,5 @@
 import { $, el, toast, initSalon, initRegles } from '../commun/salon.js';
-import { badgeDefaites } from '../commun/dernier.js';
+import { badgeDefaites, surveillerDefaites } from '../commun/dernier.js';
 import * as R from './regles.js';
 import { assurerPseudo, boutonPseudo } from '../commun/pseudo.js';
 
@@ -110,6 +110,7 @@ const salon = initSalon({
     R.nouvellePartie(s, tirer(s.longueur));
   },
   afficher: (s, place) => {
+    if (s && s.players) surveillerDefaites(s.players); // 💩 : l'écran « LOOSER » pour le dernier
     precedent = etat && etat.partie === s.partie && place === maPlace ? etat : null;
     if (!precedent) { saisie = ''; finMasquee = false; animerLigne = -1; }
     etat = R.normaliser(s);

@@ -1,6 +1,6 @@
 import { $, el, toast, initSalon, initRegles, de } from '../commun/salon.js';
 import { nouveauPaquet } from '../commun/cartes.js';
-import { noterDefaites, badgeDefaites } from '../commun/dernier.js';
+import { noterDefaites, badgeDefaites, surveillerDefaites } from '../commun/dernier.js';
 
 const PETITE_BLINDE = 10;
 const GROSSE_BLINDE = 20;
@@ -427,6 +427,7 @@ const salon = initSalon({
   },
   demarrer: (s) => { normaliser(s); nouvelleMain(s); },
   afficher: (s, place) => {
+    if (s && s.players) surveillerDefaites(s.players); // 💩 : l'écran « LOOSER » pour le dernier
     if (place !== maPlace) relanceCible = 0;
     etat = normaliser(s);
     maPlace = place;

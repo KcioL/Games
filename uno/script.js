@@ -1,4 +1,6 @@
 const COLORS = ['red', 'blue', 'green', 'yellow'];
+// (script classique : on charge l'outil du 💩 à part)
+import('../commun/dernier.js').then((m) => { window.surveillerDefaites = m.surveillerDefaites; }).catch(() => {});
 const VALUES = ['0', '1', '2', '3', '4', '5', '6', '7', '8', '9', '⊘', '⇄', '+2'];
 
 let deck = [];
@@ -614,8 +616,7 @@ function compterPartieUno(joueurs) {
   if (Date.now() - partieCompteeA < 5000) return;
   partieCompteeA = Date.now();
   const nb = Array.isArray(joueurs) ? Math.min(99, joueurs.length) : 0; // nombre de joueurs, pour le tableau de bord
-  const noms = Array.isArray(joueurs) ? joueurs.map((p, i) => String((p && p.name) || '').trim() || `Joueur ${i + 1}`) : [];
-  try { if (window.suivi) window.suivi.action(modeLocal ? 'parties-telephone' : 'parties-en-ligne', 'uno', nb ? { j: String(nb), noms } : undefined); } catch (e) { /* jamais bloquant */ }
+  try { if (window.suivi) window.suivi.action(modeLocal ? 'parties-telephone' : 'parties-en-ligne', 'uno', nb ? { j: String(nb) } : undefined); } catch (e) { /* jamais bloquant */ }
 }
 
 function startOnlineGameFromFirebase(currentPlayersData) {
@@ -656,6 +657,8 @@ function startOnlineGameFromFirebase(currentPlayersData) {
 }
 
 function renderTable() {
+  // 💩 : l'écran « LOOSER » pour celui qui vient de prendre un 💩
+  if (window.surveillerDefaites) window.surveillerDefaites(players);
   if (gameStatus === 'finished') {
     document.getElementById('win-text').innerHTML = `🎉 ${players[winner].name} a gagné ! 🎉`;
     winScreen.classList.remove('hidden');

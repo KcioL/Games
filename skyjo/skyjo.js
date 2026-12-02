@@ -1,5 +1,5 @@
 import { $, el, toast, melanger, initSalon, initRegles, de } from '../commun/salon.js';
-import { noterDefaites, badgeDefaites } from '../commun/dernier.js';
+import { noterDefaites, badgeDefaites, surveillerDefaites } from '../commun/dernier.js';
 
 const SCORE_FIN = 100;
 
@@ -135,6 +135,7 @@ const salon = initSalon({
     nouvelleManche(s);
   },
   afficher: (s, place) => {
+    if (s && s.players) surveillerDefaites(s.players); // 💩 : l'écran « LOOSER » pour le dernier
     etat = normaliser(s);
     maPlace = place;
     noterChangement();

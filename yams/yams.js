@@ -1,6 +1,6 @@
 import { $, el, toast, initSalon, initRegles } from '../commun/salon.js';
 import * as R from './regles.js';
-import { badgeDefaites } from '../commun/dernier.js';
+import { badgeDefaites, surveillerDefaites } from '../commun/dernier.js';
 
 const NOMS_BOTS = ['Robotine', 'Bip-Bop', 'Dédé', 'Lucky', 'Yamsy', 'Turbo'];
 const CLE_RECORD = 'jeux-vol:yams-record';
@@ -40,6 +40,7 @@ const salon = initSalon({
   },
   demarrer: (s) => R.nouvellePartie(s),
   afficher: (s, place) => {
+    if (s && s.players) surveillerDefaites(s.players); // 💩 : l'écran « LOOSER » pour le dernier
     precedent = etat && etat.partie === s.partie ? etat : null;
     if (!precedent) finMasquee = false;
     etat = R.normaliser(s);

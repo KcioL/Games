@@ -1,6 +1,6 @@
 import { $, el, toast, initSalon, initRegles } from '../commun/salon.js';
 import * as R from './regles.js';
-import { texteDefaites } from '../commun/dernier.js';
+import { texteDefaites, surveillerDefaites } from '../commun/dernier.js';
 
 let etat = null;
 let maPlace = 0;
@@ -51,6 +51,7 @@ const salon = initSalon({
   validerEnLigne: () => (Object.keys(THEMES).length ? '' : 'Les catégories se chargent, réessaie dans une seconde.'),
   demarrer: (s) => R.nouvellePartie(s),
   afficher: (s, place) => {
+    if (s && s.players) surveillerDefaites(s.players); // 💩 : l'écran « LOOSER » pour le dernier
     const avant = etat;
     etat = R.normaliser(s);
     maPlace = place;

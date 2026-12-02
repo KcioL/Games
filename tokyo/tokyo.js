@@ -1,7 +1,7 @@
 import { $, el, toast, initSalon, initRegles, de } from '../commun/salon.js';
 import { CASES, GROUPES, TRANSPORTS, COMPAGNIES } from './plateau.js';
 import * as M from './moteur.js';
-import { texteDefaites } from '../commun/dernier.js';
+import { texteDefaites, surveillerDefaites } from '../commun/dernier.js';
 
 const { yens } = M;
 const COULEURS_JOUEURS = ['#D9412B', '#264A7A', '#5E8C3A', '#C9A24A', '#E58FB0', '#7B4FA0'];
@@ -129,6 +129,7 @@ const salon = initSalon({
     ? '6 places maximum : enlève un bot ou un joueur.' : ''),
   demarrer: (s) => { M.normaliser(s); M.nouvellePartie(s); },
   afficher: (s, place) => {
+    if (s && s.players) surveillerDefaites(s.players); // 💩 : l'écran « LOOSER » pour le dernier
     etat = M.normaliser(s);
     maPlace = place;
     noterChangement();
