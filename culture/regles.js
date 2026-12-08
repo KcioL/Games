@@ -1,17 +1,22 @@
 // ==========================================================================
 // Culture G : règles (sans affichage), utilisables aussi dans Node pour les tests
-// Tout le monde a la même question en même temps et écrit sa réponse. On enchaîne les questions,
-// puis l'hôte corrige tout à la fin (status 'correction'), avec la bonne réponse sous chaque réponse.
-// Les réponses qui ressemblent à la bonne sont cochées d'avance (accents et petites fautes pardonnés).
-// Bonne réponse : 500 points + jusqu'à 500 points de rapidité.
+// Tout le monde a la même question en même temps et peut faire autant de tentatives qu'il veut
+// jusqu'à la fin du chrono. Une tentative est reconnue toute seule si elle ressemble à la bonne réponse
+// (prénom seul, fautes de frappe, accents, nom anglais ou japonais s'il est dans le fichier…).
+// Trouvé : 500 points + jusqu'à 500 points de rapidité. À la fin, un bilan : l'hôte peut accorder
+// (ou retirer) une réponse d'après les tentatives de chacun, puis valide.
 // L'état partagé (salon) :
-//   questions: [{ t: texte, r: bonne réponse, img, cat }] ; q : n° de la question en cours ; duree : secondes
-//   status : 'jeu' → 'correction' → 'fin'
-//   players[i]: { name, score, bonnes, reps: { q0: { txt, ms, ok } }, victoires, defaites }
+//   questions: [{ t: texte, r: bonne réponse, img, cat, amb: [mots trop courants pour suffire seuls] }]
+//   q : n° de la question en cours ; duree : secondes ; voirEssais : tentatives des autres visibles
+//   status : 'jeu' → 'correction' (le bilan) → 'fin' ; phase : 'question' puis 'reponse' (la réponse est montrée
+//   à tout le monde quelques secondes, à la fin du chrono ou quand tout le monde a trouvé)
+//   players[i]: { name, score, bonnes, reps: { q0: { essais: [...], ok, auto, ms } }, victoires, defaites }
 // ==========================================================================
 import { noterDefaites } from '../commun/dernier.js';
 
 const EST_IMAGE = /\.(webp|jpe?g|png|gif|avif)$/i;
+export const MAX_ESSAIS = 30;
+export const PAUSE_REPONSE = 3500; // ms pendant lesquels la réponse reste affichée
 
 // ---------- le fichier des questions ----------
 // [Catégorie]  puis  question | bonne réponse | image (facultatif)
@@ -42,6 +47,101 @@ export function ecrireQuestions(cats, entete = '') {
   return lignes.join('\n').replace(/^\n+/, '');
 }
 
+// ---------- reconnaître une bonne réponse ----------
+const PETITS = new Set(['le', 'la', 'les', 'l', 'de', 'du', 'des', 'd', 'un', 'une', 'the', 'of', 'a', 'an', 'and', 'et', 'en', 'au', 'aux', 's']);
+const ROMAINS = { ii: '2', iii: '3', iv: '4', v: '5', vi: '6', vii: '7', viii: '8', ix: '9', x: '10' };
+const chiffre = (m) => /^\d+$/.test(m);
+// « L'Attaque des Titans IV » → ['attaque', 'des', 'titans', '4'] (l'article du début est retiré)
+export function mots(t) {
+  const m = String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/œ/g, 'oe').replace(/æ/g, 'ae')
+    .replace(/&/g, ' et ').replace(/[^a-z0-9]+/g, ' ').replace(/(\d) (?=\d{3}\b)/g, '$1').trim().split(' ').filter(Boolean)
+    .map((x) => ROMAINS[x] || x.replace(/^(\d+)(e|eme|er|ere|th|st|nd|rd)$/, '$1'));
+  while (m.length > 1 && PETITS.has(m[0])) m.shift();
+  return m;
+}
+// nombre de fautes entre deux mots (deux lettres inversées comptent pour une seule faute)
+function distance(a, b, max) {
+  if (Math.abs(a.length - b.length) > max) return max + 1;
+  let avant = null;
+  let prec = Array.from({ length: b.length + 1 }, (_, j) => j);
+  for (let i = 1; i <= a.length; i++) {
+    const cour = [i];
+    for (let j = 1; j <= b.length; j++) {
+      cour[j] = Math.min(prec[j] + 1, cour[j - 1] + 1, prec[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+      if (avant && i > 1 && j > 1 && a[i - 1] === b[j - 2] && a[i - 2] === b[j - 1]) cour[j] = Math.min(cour[j], avant[j - 2] + 1);
+    }
+    avant = prec;
+    prec = cour;
+  }
+  return prec[b.length];
+}
+// fautes tolérées selon la longueur
+const tolerance = (n) => (n <= 3 ? 0 : n <= 5 ? 1 : n <= 9 ? 2 : 3);
+const procheMot = (a, b) => a === b || (!chiffre(a) && !chiffre(b) && Math.min(a.length, b.length) >= 3 && distance(a, b, tolerance(b.length)) <= tolerance(b.length));
+// les questions sur une personne ou un personnage : le prénom (ou le nom) seul suffit
+const SUR_QUELQUUN = /\b(qui|personnage|acteur|actrice|chanteur|chanteuse|rappeur|joueur|footballeur|tennisman|basketteur|nageur|sprinteur|inventeur|savant|scientifique|mathematicienne|naturaliste|peintre|ecrivain|auteur|auteure|compositeur|realisateur|roi|reine|president|freres|empereur|pharaon|navigateur|general|humoriste|youtubeur|chef|illusionniste|catcheur|personne|heros|heroine|dieu|demon|princesse|star|duo|groupe|dj)\b/;
+export const surQuelquun = (texte) => SUR_QUELQUUN.test(` ${mots(texte).join(' ')} `);
+
+// « itachi » = « Itachi Uchiwa », « pekin » = « Pékin », « gta 5 » = « GTA V », « 90 » = « 90 minutes »…
+// amb : les mots qui ne suffisent pas seuls (un nom de famille partagé, comme « Uchiwa » ou « Ackerman »)
+export function ressemble(essai, bonne, { personne = false, amb = [] } = {}) {
+  const g = mots(essai);
+  if (!g.length) return false;
+  const gc = g.join('');
+  const gSignif = g.filter((m) => !PETITS.has(m) || chiffre(m));
+  const ambigus = new Set(amb);
+  // les variantes : « A / B », et ce qui est entre parenthèses
+  const variantes = [];
+  String(bonne).split(/\s+\/\s+/).forEach((v) => {
+    variantes.push(v);
+    const sans = v.replace(/\([^)]*\)/g, ' ').trim();
+    if (sans && sans !== v) variantes.push(sans);
+    (v.match(/\(([^)]*)\)/g) || []).forEach((p) => variantes.push(p.slice(1, -1)));
+  });
+  return variantes.some((v) => {
+    const b = mots(v);
+    if (!b.length) return false;
+    const bc = b.join('');
+    // tout pareil (aux fautes près, sauf pour un nombre)
+    if (gc === bc) return true;
+    if (!/\d/.test(bc) && bc.length >= 4 && distance(gc, bc, tolerance(bc.length)) <= tolerance(bc.length)) return true;
+    const signif = b.filter((m) => !PETITS.has(m) || chiffre(m));
+    if (!signif.length) return false;
+    const nombres = signif.filter(chiffre);
+    const nombresEssai = gSignif.filter(chiffre);
+    // une réponse qui commence par un nombre (« 90 minutes », « 22 mois ») : le nombre suffit
+    if (chiffre(signif[0]) && nombresEssai.length && nombresEssai.every((n) => nombres.includes(n)) && nombresEssai.includes(signif[0])
+      && gSignif.every((m) => chiffre(m) || signif.some((w) => procheMot(m, w)))) return true;
+    // les nombres doivent être les mêmes (« GTA 5 » ≠ « GTA 6 »)
+    if (nombres.some((n) => !nombresEssai.includes(n)) || nombresEssai.some((n) => !nombres.includes(n))) return false;
+    // chaque mot de la tentative doit être dans la réponse (pas de liste de noms au hasard)
+    if (!gSignif.every((m) => signif.some((w) => procheMot(m, w)))) return false;
+    const trouves = signif.filter((w) => gSignif.some((m) => procheMot(m, w)));
+    // une personne : un seul mot suffit (prénom ou nom), sauf un nom partagé par plusieurs personnages
+    if (personne) return trouves.some((w) => w.length >= 3 && !ambigus.has(w)) || trouves.length >= 2;
+    // un titre, un objet… : l'essentiel des mots
+    return trouves.length / signif.length >= 0.6;
+  });
+}
+// les mots qui apparaissent dans plusieurs réponses différentes (« Uchiwa », « Ackerman »…) : pas assez seuls
+// (deux réponses qui ont une variante en commun, comme « Dark Vador / Anakin Skywalker » et « Anakin Skywalker »,
+// désignent la même personne : leurs mots ne sont pas ambigus entre elles)
+export function motsAmbigus(cats) {
+  const entites = []; // [{ cles: Set, mots: Set }]
+  cats.forEach((c) => c.questions.forEach((q) => {
+    const variantes = q.r.split(/\s+\/\s+/).map((v) => mots(v.replace(/\([^)]*\)/g, ' '))).filter((m) => m.length);
+    const cles = new Set(variantes.map((m) => m.join(' ')));
+    const lesMots = new Set(variantes.flat().filter((m) => m.length >= 3 && !chiffre(m)));
+    const memes = entites.filter((e) => [...cles].some((k) => e.cles.has(k)));
+    const e = { cles, mots: lesMots };
+    memes.forEach((x) => { x.cles.forEach((k) => e.cles.add(k)); x.mots.forEach((m) => e.mots.add(m)); entites.splice(entites.indexOf(x), 1); });
+    entites.push(e);
+  }));
+  const compte = new Map();
+  entites.forEach((e) => e.mots.forEach((m) => compte.set(m, (compte.get(m) || 0) + 1)));
+  return new Set([...compte].filter(([, n]) => n >= 2).map(([m]) => m));
+}
+
 function melanger(l, alea = Math.random) {
   const r = [...l];
   for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(alea() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; }
@@ -49,9 +149,10 @@ function melanger(l, alea = Math.random) {
 }
 // n questions des catégories choisies, mélangées et réparties entre les catégories
 export function tirerQuestions(cats, noms, n, dejaVues = new Set(), alea = Math.random) {
+  const ambigus = motsAmbigus(cats);
   const choisies = cats.filter((c) => !noms || !noms.length || noms.includes(c.nom));
   const piles = melanger(choisies, alea).map((c) => {
-    const neuves = c.questions.filter((q) => !dejaVues.has(q.t));
+    const neuves = c.questions.filter((q) => !dejaVues.has(q.t + q.r));
     return { c, pile: melanger(neuves.length >= Math.min(3, c.questions.length) ? neuves : c.questions, alea) };
   });
   const res = [];
@@ -59,41 +160,13 @@ export function tirerQuestions(cats, noms, n, dejaVues = new Set(), alea = Math.
     piles.forEach(({ c, pile }) => {
       if (res.length >= n || !pile.length) return;
       const q = pile.shift();
-      res.push({ t: q.t, r: q.r, img: q.img || '', cat: c.nom });
+      const amb = [...new Set(q.r.split(/\s+\/\s+/).flatMap((v) => mots(v)))].filter((m) => ambigus.has(m));
+      res.push({ t: q.t, r: q.r, img: q.img || '', cat: c.nom, ...(amb.length ? { amb } : {}) });
     });
   }
   return melanger(res, alea);
 }
-
-// ---------- la réponse écrite ressemble-t-elle à la bonne ? ----------
-const sansAccents = (t) => String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/œ/g, 'oe').replace(/æ/g, 'ae');
-export function normaliserTexte(t) {
-  return sansAccents(t).replace(/[’'`.,;:!?()"«»\-_/]/g, ' ').replace(/\s+/g, ' ').trim()
-    .replace(/^(le|la|les|l|un|une|des|du|de la|de|d|the|a|an) /, '').replace(/ /g, '');
-}
-function distance(a, b, max) {
-  if (Math.abs(a.length - b.length) > max) return max + 1;
-  let prec = Array.from({ length: b.length + 1 }, (_, j) => j);
-  for (let i = 1; i <= a.length; i++) {
-    const cour = [i];
-    for (let j = 1; j <= b.length; j++) cour[j] = Math.min(prec[j] + 1, cour[j - 1] + 1, prec[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
-    prec = cour;
-  }
-  return prec[b.length];
-}
-// « pekin » = « Pékin », « goku » = « Son Goku », « edison » = « Thomas Edison »…
-export function ressemble(txt, bonne) {
-  const t = normaliserTexte(txt);
-  if (!t) return false;
-  const variantes = String(bonne).split(/\s+\/\s+|\(|\)/).map(normaliserTexte).filter((x) => x.length >= 1);
-  return variantes.some((b) => {
-    if (t === b) return true;
-    const tol = b.length <= 4 ? 0 : b.length <= 8 ? 1 : 2;
-    if (distance(t, b, tol) <= tol) return true;
-    // un mot de plus ou de moins : le nom de famille seul, « princesse Peach »…
-    return t.length >= 4 && b.length >= 4 && (b.endsWith(t) || b.startsWith(t) || t.includes(b)) && t.length >= b.length * 0.4;
-  });
-}
+export const reconnue = (question, essai) => ressemble(essai, question.r, { personne: surQuelquun(question.t), amb: question.amb || [] });
 
 // ---------- la partie ----------
 export function normaliser(s) {
@@ -103,6 +176,7 @@ export function normaliser(s) {
     p.bonnes = p.bonnes || 0;
     p.reps = p.reps || {};
     p.victoires = p.victoires || 0;
+    Object.values(p.reps).forEach((r) => { r.essais = r.essais ? Object.values(r.essais) : []; });
   });
   s.questions = s.questions || [];
   return s;
@@ -110,11 +184,16 @@ export function normaliser(s) {
 export const joueurs = (s) => s.players.filter((p) => p.joined !== false);
 export const reponseDe = (p, q) => ((p && p.reps) || {})[`q${q}`] || null;
 export const points = (ms, duree) => 500 + Math.round(500 * Math.max(0, 1 - ms / (duree * 1000)));
+// 500 + rapidité si trouvé tout seul ; 500 si l'hôte l'accorde au bilan
+export const pointsReponse = (s, r) => (!r || !r.ok ? 0 : r.auto ? points(r.ms, s.duree) : 500);
+export const pointsDe = (s, p) => s.questions.reduce((t, _, q) => t + pointsReponse(s, reponseDe(p, q)), 0);
+export const bonnesDe = (s, p) => s.questions.filter((_, q) => { const r = reponseDe(p, q); return r && r.ok; }).length;
 
 export function nouvellePartie(s, questions, maintenant = Date.now()) {
   normaliser(s);
   s.questions = questions;
   s.q = 0;
+  s.phase = 'question';
   s.debut = maintenant;
   s.status = questions.length ? 'jeu' : 'fin';
   s.partie = (s.partie || 0) + 1;
@@ -123,46 +202,61 @@ export function nouvellePartie(s, questions, maintenant = Date.now()) {
   return s;
 }
 
-// un joueur envoie sa réponse (ms : le temps qu'il a mis)
-export function repondre(s, i, q, txt, ms) {
+// une tentative (ms : le temps écoulé depuis le début de la question, chez le joueur)
+export function tenter(s, i, q, txt, ms) {
   normaliser(s);
-  if (s.status !== 'jeu' || s.q !== q) return false;
+  if (s.status !== 'jeu' || s.q !== q || s.phase === 'reponse') return false;
   const p = s.players[i];
-  if (!p || reponseDe(p, q)) return false;
-  const texte = String(txt || '').replace(/\s+/g, ' ').trim().slice(0, 80);
-  p.reps[`q${q}`] = { txt: texte, ms: Math.round(Math.max(0, Math.min(Number(ms) || 0, s.duree * 1000))), ok: ressemble(texte, s.questions[q].r) };
-  if (joueurs(s).every((x) => reponseDe(x, q))) avancer(s);
+  const texte = String(txt || '').replace(/\s+/g, ' ').trim().slice(0, 60);
+  if (!p || !texte) return false;
+  const r = p.reps[`q${q}`] || (p.reps[`q${q}`] = { essais: [], ok: false });
+  if (r.ok || r.essais.length >= MAX_ESSAIS) return false;
+  r.essais.push(texte);
+  if (reconnue(s.questions[q], texte)) {
+    r.ok = true;
+    r.auto = true;
+    r.ms = Math.round(Math.max(0, Math.min(Number(ms) || 0, s.duree * 1000)));
+    p.score = pointsDe(s, p);
+    p.bonnes = bonnesDe(s, p);
+  }
   return s;
 }
-// tout le monde a répondu (ou le temps est écoulé) : la question suivante, ou la correction
+// tout le monde a trouvé ? (on passe alors à la suite sans attendre la fin du chrono)
+export const tousTrouve = (s, q = s.q) => joueurs(s).every((x) => { const y = reponseDe(x, q); return y && y.ok; });
+// fin du chrono (ou tout le monde a trouvé) : on montre la réponse à tout le monde
 export function avancer(s, q = s.q, maintenant = Date.now()) {
   normaliser(s);
-  if (s.status !== 'jeu' || s.q !== q) return false;
-  // ceux qui n'ont rien envoyé (partis, ou trop lents) : pas de réponse
-  joueurs(s).forEach((p) => { if (!reponseDe(p, q)) p.reps[`q${q}`] = { txt: '', ms: s.duree * 1000, ok: false }; });
+  if (s.status !== 'jeu' || s.q !== q || s.phase === 'reponse') return false;
+  s.phase = 'reponse';
+  s.debut = maintenant;
+  return s;
+}
+// puis la question suivante, ou le bilan
+export function suivante(s, q = s.q, maintenant = Date.now()) {
+  normaliser(s);
+  if (s.status !== 'jeu' || s.q !== q || s.phase !== 'reponse') return false;
+  s.phase = 'question';
   if (q + 1 >= s.questions.length) { s.status = 'correction'; return s; }
   s.q = q + 1;
   s.debut = maintenant;
   return s;
 }
-// l'hôte coche ou décoche une réponse
+// au bilan, l'hôte accorde (ou retire) une réponse
 export function basculer(s, i, q) {
   normaliser(s);
   if (s.status !== 'correction') return false;
-  const r = reponseDe(s.players[i], q);
-  if (!r) return false;
+  const p = s.players[i];
+  if (!p) return false;
+  const r = p.reps[`q${q}`] || (p.reps[`q${q}`] = { essais: [], ok: false });
   r.ok = !r.ok;
+  p.score = pointsDe(s, p);
+  p.bonnes = bonnesDe(s, p);
   return s;
 }
-// les points d'un joueur d'après la correction en cours
-export const pointsDe = (s, p) => s.questions.reduce((t, _, q) => { const r = reponseDe(p, q); return t + (r && r.ok ? points(r.ms, s.duree) : 0); }, 0);
 export function validerCorrection(s) {
   normaliser(s);
   if (s.status !== 'correction') return false;
-  s.players.forEach((p) => {
-    p.score = pointsDe(s, p);
-    p.bonnes = s.questions.filter((_, q) => { const r = reponseDe(p, q); return r && r.ok; }).length;
-  });
+  s.players.forEach((p) => { p.score = pointsDe(s, p); p.bonnes = bonnesDe(s, p); });
   s.status = 'fin';
   const cl = classement(s);
   const meilleur = cl.length ? s.players[cl[0]].score : 0;

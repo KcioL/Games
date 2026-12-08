@@ -16,13 +16,15 @@ let CATS = [];        // [{ nom, questions: [...] }]
 let etat = null;
 let maPlace = 0;
 let enRevue = false;  // « Revoir les réponses » après la partie
+let dernierEssai = ''; // ma dernière tentative (pour dire « non, essaie encore »)
+let tousTrouveDepuis = 0;
 
 // ---------- mémoire du téléphone : réglages + questions déjà vues ----------
 const memoire = () => { try { return JSON.parse(localStorage.getItem(CLE)) || {}; } catch (e) { return {}; } };
 const ecrireMemoire = (m) => { try { localStorage.setItem(CLE, JSON.stringify(m)); } catch (e) { /* plein */ } };
 function noterVues(questions) {
   const m = memoire();
-  m.vues = [...new Set([...(m.vues || []), ...questions.map((q) => q.t)])].slice(-400);
+  m.vues = [...new Set([...(m.vues || []), ...questions.map((q) => q.t + q.r)])].slice(-600);
   ecrireMemoire(m);
 }
 
@@ -38,6 +40,7 @@ function sauverReglages() {
   m.cats = categoriesChoisies();
   m.nb = $('opt-nb').value;
   m.temps = $('opt-temps').value;
+  m.essais = $('opt-essais').checked;
   ecrireMemoire(m);
 }
 function afficherCategories() {
@@ -59,7 +62,8 @@ function afficherCategories() {
   });
   majTout();
   if (m.nb) $('opt-nb').value = m.nb;
-  if (m.temps) $('opt-temps').value = m.temps;
+  if (m.temps && [...$('opt-temps').options].some((o) => o.value === m.temps)) $('opt-temps').value = m.temps;
+  if (m.essais === false) $('opt-essais').checked = false;
 }
 $('btn-toutes').addEventListener('click', () => {
   const boutons = [...document.querySelectorAll('#categories .cat-btn')];
@@ -67,7 +71,7 @@ $('btn-toutes').addEventListener('click', () => {
   boutons.forEach((b, k) => b.setAttribute('aria-pressed', String(!tout || k === 0)));
   sauverReglages();
 });
-['opt-nb', 'opt-temps'].forEach((id) => $(id).addEventListener('change', sauverReglages));
+['opt-nb', 'opt-temps', 'opt-essais'].forEach((id) => $(id).addEventListener('change', sauverReglages));
 
 $('btn-creer').disabled = true;
 fetch('questions.txt', { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error('questions'); return r.text(); }).then((t) => {
@@ -89,7 +93,8 @@ const salon = initSalon({
   jeu: 'culture',
   etatInitial: (nom, nb, { local }) => {
     const players = Array.from({ length: local ? 1 : nb }, (_, i) => ({ name: i === 0 ? nom : 'En attente', joined: i === 0, victoires: 0 }));
-    return { players, cats: categoriesChoisies(), nb: parseInt($('opt-nb').value, 10) || 10, duree: parseInt($('opt-temps').value, 10) || 15 };
+    return { players, cats: categoriesChoisies(), nb: parseInt($('opt-nb').value, 10) || 10, duree: parseInt($('opt-temps').value, 10) || 20,
+      voirEssais: $('opt-essais').checked };
   },
   demarrer: (s) => { R.nouvellePartie(s, tirer(s)); },
   afficher: (s, place) => {
@@ -122,7 +127,7 @@ function envoyerResultats(s) {
     try {
       window.suivi.resultat('culture', {
         n: p.name, e: p.bonnes, i: s.questions.length - p.bonnes,
-        s: Object.values(p.reps).reduce((t, r) => t + (r.ms || 0), 0) / 1000,
+        s: Object.values(p.reps).reduce((t, r) => t + (r.ok && r.auto ? r.ms : s.duree * 1000), 0) / 1000,
         g: 'trouve', m: salon.estLocal() ? 'solo' : 'ligne',
       });
     } catch (e) { /* jamais bloquant */ }
@@ -141,18 +146,27 @@ setInterval(() => {
   const reste = Math.max(0, total - ecoule);
   const barre = $('temps');
   barre.style.width = `${(reste / total) * 100}%`;
-  barre.classList.toggle('presse', reste < 4000);
+  barre.classList.toggle('presse', reste < 5000);
+  // fin du chrono : la question suivante (le premier téléphone qui arrive au bout s'en charge) ;
+  // tout le monde a trouvé : on laisse voir le ✅ un instant, puis on passe à la suite
   const q = etat.q;
-  const moi = etat.players[maPlace];
-  // temps écoulé : on envoie ce qui est écrit ; et si quelqu'un ne répond jamais (parti), on passe quand même
-  if (reste <= 0 && moi && !R.reponseDe(moi, q) && uneFois('temps')) { const txt = $('reponse').value; agir((s) => R.repondre(s, maPlace, q, txt, s.duree * 1000)); }
-  if (ecoule > total + 3000 && uneFois('force')) agir((s) => R.avancer(s, q));
+  if (etat.phase === 'reponse') {
+    // la réponse reste affichée un moment, puis la question suivante
+    barre.style.width = '0%';
+    if (ecoule > (solo() ? 2500 : R.PAUSE_REPONSE) && uneFois('suite')) agir((s) => R.suivante(s, q));
+    return;
+  }
+  if (R.tousTrouve(etat)) {
+    if (!tousTrouveDepuis) tousTrouveDepuis = Date.now();
+    if (Date.now() - tousTrouveDepuis > 1600 && uneFois('tous')) agir((s) => R.avancer(s, q));
+  } else tousTrouveDepuis = 0;
+  if (ecoule > total + 400 && uneFois('fin')) agir((s) => R.avancer(s, q));
 }, 100);
 
 // ---------- affichage ----------
 function rendre() {
   if (!etat) return;
-  const cle = `${etat.partie}-${etat.q}-${etat.status}`;
+  const cle = `${etat.partie}-${etat.q}-${etat.status}-${etat.phase}`;
   const nouvelle = cle !== cleMinuteur;
   if (nouvelle) { cleMinuteur = cle; departLocal = Date.now(); }
   const fin = etat.status === 'fin';
@@ -160,6 +174,9 @@ function rendre() {
   $('ecrire').hidden = true;
   $('correction').hidden = true;
   $('revue').hidden = true;
+  $('joueurs').hidden = true;
+  $('reponse-revelee').hidden = true;
+  $('mes-essais').innerHTML = '';
   if (fin) rendreFin();
   if (fin && enRevue) { rendreRevue(); return; }
   if (etat.status === 'correction') { rendreCorrection(); return; }
@@ -168,7 +185,6 @@ function rendre() {
   const question = etat.questions[q];
   if (!question) return;
   const moi = etat.players[maPlace];
-  const ma = R.reponseDe(moi, q);
   $('num').textContent = `Question ${q + 1} / ${etat.questions.length}`;
   $('cat').textContent = question.cat;
   $('mon-score').textContent = '';
@@ -184,16 +200,72 @@ function rendre() {
   }
   const prochaine = etat.questions[q + 1];
   if (prochaine && prochaine.img) { const p = new Image(); p.src = `images/${prochaine.img}`; }
-  // le champ de réponse
+  const r = R.reponseDe(moi, q);
+  const trouve = !!(r && r.ok);
+  const revele = etat.phase === 'reponse';
+  $('mon-score').textContent = `⭐ ${R.pointsDe(etat, moi).toLocaleString('fr-FR')}`;
+  // la fin du chrono : la réponse pour tout le monde
+  $('reponse-revelee').hidden = !revele;
+  if (revele) {
+    const variantes = question.r.split(/\s+\/\s+/);
+    $('reponse-revelee').innerHTML = '';
+    $('reponse-revelee').append(el('span', 'etiquette-rev', 'La réponse'), el('strong', '', typo(variantes[0])));
+    if (variantes.length > 1) $('reponse-revelee').appendChild(el('small', '', `aussi : ${variantes.slice(1).join(' · ')}`));
+    $('info').className = `info-cg ${trouve ? 'ok' : 'ko'}`;
+    $('info').textContent = trouve ? `✅ Trouvé · +${R.pointsReponse(etat, r).toLocaleString('fr-FR')} points` : '❌ Pas trouvé cette fois';
+    const ul = $('mes-essais');
+    ul.innerHTML = '';
+    (r ? r.essais : []).forEach((e, k) => ul.appendChild(el('li', trouve && k === r.essais.length - 1 ? 'bon' : 'rate', e)));
+    rendreJoueurs(q);
+    return;
+  }
+  // le champ de réponse : on garde ce qui est en train d'être écrit
   $('ecrire').hidden = false;
   const champ = $('reponse');
-  if (nouvelle) { champ.value = ''; champ.focus({ preventScroll: true }); }
-  champ.disabled = !!ma;
-  $('ecrire').querySelector('button').disabled = !!ma;
-  if (ma) champ.value = ma.txt;
-  const ont = R.joueurs(etat).filter((p) => R.reponseDe(p, q)).length;
-  const combien = solo() ? '' : `${ont} / ${R.joueurs(etat).length} ont répondu`;
-  $('info').textContent = ma ? `Réponse envoyée ✓${combien ? ` · ${combien}` : ''}` : combien;
+  if (nouvelle) { champ.value = ''; dernierEssai = ''; champ.focus({ preventScroll: true }); }
+  champ.disabled = trouve;
+  $('ecrire').querySelector('button').disabled = trouve;
+  const info = $('info');
+  info.className = 'info-cg';
+  if (trouve) { info.textContent = `✅ Trouvé : « ${r.essais[r.essais.length - 1]} » · +${R.pointsReponse(etat, r).toLocaleString('fr-FR')} points`; info.classList.add('ok'); champ.value = ''; }
+  else if (r && r.essais.length && dernierEssai) { info.textContent = `❌ « ${dernierEssai} » : non, essaie encore !`; info.classList.add('ko'); }
+  else info.textContent = solo() ? 'Autant d\'essais que tu veux jusqu\'à la fin du chrono.' : '';
+  // mes tentatives
+  const ul = $('mes-essais');
+  ul.innerHTML = '';
+  (r ? r.essais : []).forEach((e, k) => ul.appendChild(el('li', trouve && k === r.essais.length - 1 ? 'bon' : 'rate', e)));
+  rendreJoueurs(q);
+}
+
+// la liste des joueurs à côté de la question : qui a trouvé, et leurs tentatives
+function rendreJoueurs(q) {
+  const aside = $('joueurs');
+  aside.hidden = solo();
+  if (solo()) return;
+  const ul = $('liste-joueurs');
+  ul.innerHTML = '';
+  const voir = etat.voirEssais !== false;
+  etat.players.map((p, i) => [p, i]).filter(([p]) => p.joined !== false)
+    .sort(([a], [b]) => R.pointsDe(etat, b) - R.pointsDe(etat, a)).forEach(([p, i]) => {
+      const r = R.reponseDe(p, q);
+      const trouve = !!(r && r.ok);
+      const li = el('li', `${trouve ? 'trouve' : ''}${i === maPlace ? ' moi' : ''}`);
+      const tete = el('div', 'tete-joueur');
+      tete.append(el('span', 'statut', trouve ? '✅' : '⏳'), el('strong', '', p.name + (i === maPlace ? ' (toi)' : '')), el('span', 'pts', R.pointsDe(etat, p).toLocaleString('fr-FR')));
+      li.appendChild(tete);
+      const essais = r ? r.essais : [];
+      if (voir || i === maPlace) {
+        const liste = el('div', 'essais-joueur');
+        essais.slice(-8).forEach((e, k, t) => {
+          const bon = trouve && k === t.length - 1;
+          // la bonne réponse des autres reste cachée jusqu'à la fin du chrono
+          liste.appendChild(el('span', bon ? 'bon' : 'rate', bon && i !== maPlace && etat.phase !== 'reponse' ? 'trouvé !' : e));
+        });
+        if (essais.length > 8) liste.prepend(el('span', 'plus', `+${essais.length - 8}`));
+        if (essais.length) li.appendChild(liste);
+      } else if (essais.length) li.appendChild(el('div', 'essais-joueur', `${essais.length} tentative${essais.length > 1 ? 's' : ''}`));
+      ul.appendChild(li);
+    });
 }
 
 $('ecrire').addEventListener('submit', (e) => {
@@ -203,13 +275,17 @@ $('ecrire').addEventListener('submit', (e) => {
   if (!txt) { $('reponse').focus(); return; }
   const q = etat.q;
   const ms = Date.now() - departLocal;
-  $('reponse').disabled = true;
-  agir((s) => R.repondre(s, maPlace, q, txt, ms));
+  dernierEssai = txt;
+  $('reponse').value = '';
+  $('reponse').focus({ preventScroll: true });
+  agir((s) => R.tenter(s, maPlace, q, txt, ms));
 });
 $('image-q').addEventListener('error', () => { $('image').classList.add('manque'); });
 
 // ---------- la correction : l'hôte coche ou décoche chaque réponse ----------
 function vider(titre) {
+  $('joueurs').hidden = true;
+  $('mes-essais').innerHTML = '';
   $('num').textContent = titre;
   $('cat').textContent = '';
   $('question').textContent = '';
@@ -219,13 +295,15 @@ function vider(titre) {
   $('info').textContent = '';
 }
 function rendreCorrection() {
-  vider('Correction');
+  vider('Bilan');
   const peut = hote();
   const z = $('correction');
   z.hidden = false;
   z.innerHTML = '';
-  z.appendChild(el('p', 'info-cg', peut ? 'Touche une réponse pour la passer de ✅ à ❌ (ou l\'inverse), puis valide en bas.' : 'L\'hôte corrige les réponses…'));
-  // les totaux, d'après la correction en cours
+  z.appendChild(el('p', 'info-cg', peut
+    ? 'Voici les tentatives de chacun. Une réponse refusée mais juste ? Touche-la pour l\'accorder (+500 points). Puis valide en bas.'
+    : 'Celui qui a créé le salon vérifie les réponses…'));
+  // les totaux, d'après le bilan en cours
   if (solo()) z.appendChild(el('p', 'total-cg', `⭐ ${R.pointsDe(etat, etat.players[maPlace]).toLocaleString('fr-FR')} points`));
   else {
     const tot = el('ol', 'scores-cg');
@@ -247,17 +325,22 @@ function rendreCorrection() {
     etat.players.forEach((p, i) => {
       if (p.joined === false) return;
       const r = R.reponseDe(p, k);
-      const b = el('button', `rep-cg${r && r.ok ? ' ok' : ' ko'}`);
+      const essais = r ? r.essais : [];
+      const ok = !!(r && r.ok);
+      const b = el('button', `rep-cg${ok ? ' ok' : ' ko'}`);
       b.type = 'button';
-      b.append(el('span', 'qui', solo() ? '' : p.name), el('span', 'txt', r && r.txt ? r.txt : '— pas de réponse'), el('span', 'marque', r && r.ok ? '✅' : '❌'));
-      b.disabled = !peut || !r;
+      const txt = essais.length ? essais.join(' · ') : '— rien tenté';
+      b.append(el('span', 'qui', solo() ? '' : p.name), el('span', 'txt', txt),
+        el('span', 'marque', ok ? `✅ ${R.pointsReponse(etat, r)}` : (peut ? '➕ accorder' : '❌')));
+      b.disabled = !peut;
+      b.title = ok ? 'Retirer cette réponse' : 'Accorder cette réponse (+500 points)';
       b.addEventListener('click', () => agir((s) => R.basculer(s, i, k)));
       bloc.appendChild(b);
     });
     z.appendChild(bloc);
   });
   if (peut) {
-    const v = el('button', 'btn btn-principal suite-cg', 'Valider les résultats ›');
+    const v = el('button', 'btn btn-principal suite-cg', 'Valider les scores ›');
     v.type = 'button';
     v.addEventListener('click', () => agir((s) => R.validerCorrection(s)));
     z.appendChild(v);
@@ -322,8 +405,9 @@ function rendreRevue() {
   etat.questions.forEach((q, k) => {
     const r = R.reponseDe(moi, k);
     const bon = !!(r && r.ok);
+    const essais = r ? r.essais : [];
     const li = el('li', bon ? 'ok' : 'ko');
-    li.append(el('span', 'revue-q', `${bon ? '✅' : '❌'} ${q.t}`), el('span', 'revue-r', `→ ${q.r}${r && r.txt ? ` (toi : ${r.txt})` : ''}`));
+    li.append(el('span', 'revue-q', `${bon ? '✅' : '❌'} ${q.t}`), el('span', 'revue-r', `→ ${q.r}${essais.length ? ` (toi : ${essais.join(' · ')})` : ''}`));
     liste.appendChild(li);
   });
   zone.appendChild(liste);

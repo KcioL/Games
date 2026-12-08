@@ -47,19 +47,20 @@
           </label>
           <label>Temps pour répondre
             <select id="opt-temps">
-              <option value="10">10 secondes</option><option value="15" selected>15 secondes</option><option value="20">20 secondes</option><option value="30">30 secondes</option>
+              <option value="15">15 secondes</option><option value="20" selected>20 secondes</option><option value="30">30 secondes</option><option value="45">45 secondes</option>
             </select>
           </label>
         </div>
+        <label class="case-cg"><input type="checkbox" id="opt-essais" checked> Voir les tentatives des autres joueurs pendant la question</label>
       </div>
 
       <div class="volet" id="volet-local">
-        <p>Écris ta réponse le plus vite possible. À la fin, tu corriges tes réponses avec la bonne réponse sous chacune : 500 points par bonne réponse, plus jusqu'à 500 points de rapidité.</p>
+        <p>Écris ta réponse : autant d'essais que tu veux jusqu'à la fin du chrono. La bonne réponse est reconnue toute seule (prénom seul, fautes, nom anglais ou japonais…). 500 points, plus jusqu'à 500 points de rapidité.</p>
         <div hidden><select id="local-nb"><option value="1" selected>1</option></select><div id="local-noms"></div></div>
         <button class="btn btn-principal" id="btn-local" disabled>Jouer</button>
       </div>
       <div class="volet" id="volet-ligne" hidden>
-        <p>Tout le monde a la même question en même temps, chacun sur son téléphone, et écrit sa réponse. À la fin, celui qui a créé le salon corrige, comme au petit bac. Un joueur crée le salon (avec les réglages ci-dessus), les autres entrent le code à 4 lettres.</p>
+        <p>Tout le monde a la même question en même temps, chacun sur son téléphone, avec autant d'essais que voulu : le premier à trouver marque le plus de points. À la fin, celui qui a créé le salon peut accorder des réponses. Un joueur crée le salon (avec les réglages ci-dessus), les autres entrent le code à 4 lettres.</p>
         <label>Ton pseudo
           <input id="pseudo" maxlength="16" autocomplete="nickname">
         </label>
@@ -93,6 +94,7 @@
 
   <!-- Jeu -->
   <main id="jeu" class="salle-cg" hidden>
+    <div class="plateau-cg">
     <div class="colonne-cg">
       <div class="haut-cg">
         <span class="num-cg" id="num"></span>
@@ -104,11 +106,18 @@
       <div class="image-cg" id="image" hidden><img id="image-q" alt="Image de la question"></div>
       <form class="ecrire-cg" id="ecrire" autocomplete="off" hidden>
         <input id="reponse" maxlength="80" placeholder="Ta réponse…" autocapitalize="sentences" autocorrect="off" spellcheck="false" aria-label="Ta réponse">
-        <button class="btn btn-principal" type="submit">Valider</button>
+        <button class="btn btn-principal" type="submit">Essayer</button>
       </form>
-      <div class="correction-cg" id="correction" hidden></div>
+      <div class="revelee-cg" id="reponse-revelee" hidden></div>
       <p class="info-cg" id="info" aria-live="polite"></p>
+      <ul class="essais-cg" id="mes-essais"></ul>
+      <div class="correction-cg" id="correction" hidden></div>
       <div class="revue-cg" id="revue" hidden></div>
+    </div>
+    <aside class="joueurs-cg" id="joueurs" hidden>
+      <h2>Joueurs</h2>
+      <ul id="liste-joueurs"></ul>
+    </aside>
     </div>
 
     <!-- fin de partie -->
@@ -130,9 +139,12 @@
     <h3>Jouer</h3>
     <ul>
       <li>Choisis les catégories, le nombre de questions et le temps pour répondre.</li>
-      <li>Pour chaque question, écris ta réponse avant la fin du temps. Dès que tout le monde a répondu, on passe à la suivante.</li>
-      <li>À la fin, c'est la <strong>correction</strong>, comme au petit bac : la bonne réponse s'affiche sous chaque réponse. Celles qui lui ressemblent sont déjà cochées ✅ (accents, majuscules et petites fautes pardonnés). Celui qui a créé le salon (ou toi, seul) touche une réponse pour la passer de ✅ à ❌ ou l'inverse, puis valide.</li>
-      <li>Une bonne réponse rapporte <strong>500 points</strong>, plus jusqu'à <strong>500 points</strong> si tu as répondu vite.</li>
+      <li>Écris ta réponse : tu peux faire <strong>autant d'essais que tu veux</strong> jusqu'à la fin du chrono. Dès que c'est bon, c'est ✅.</li>
+      <li>La bonne réponse est <strong>reconnue toute seule</strong> : accents, majuscules et fautes de frappe pardonnés, le prénom ou le nom seul suffit pour un personnage (« Itachi », « Zoro »), et les autres noms donnés dans le fichier marchent aussi (anglais, japonais…).</li>
+      <li>Trouvé : <strong>500 points</strong>, plus jusqu'à <strong>500 points</strong> si tu as trouvé vite.</li>
+      <li>À la fin du chrono (ou dès que tout le monde a trouvé), <strong>la réponse s'affiche pour tout le monde</strong> quelques secondes, puis question suivante.</li>
+      <li>En ligne, la liste des joueurs montre qui a trouvé et leurs tentatives ratées (sauf si le créateur du salon a décoché « Voir les tentatives des autres »). La bonne réponse d'un joueur n'est jamais montrée aux autres avant la fin du chrono.</li>
+      <li>À la fin, le <strong>bilan</strong> montre la bonne réponse et les tentatives de chacun : celui qui a créé le salon (ou toi, seul) peut accorder une réponse refusée (+500 points), ou en retirer une, puis valide.</li>
       <li><strong>Entre amis en ligne</strong> : le meilleur score gagne 🏆, le dernier prend un 💩.</li>
     </ul>
     <h3>Tes questions</h3>

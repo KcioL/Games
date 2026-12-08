@@ -95,3 +95,40 @@
 .rep-cg.ko { border-color: #7A2533; }
 .rep-cg:disabled { cursor: default; }
 .rep-cg:not(:disabled):hover { background: var(--nuit-3); }
+
+/* ----- les tentatives et la liste des joueurs ----- */
+.case-cg { display: flex !important; align-items: center; gap: 8px; font-size: .92rem; cursor: pointer; }
+.case-cg input { width: 18px; height: 18px; accent-color: var(--or); }
+.plateau-cg { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; max-width: 640px; margin: 0 auto; }
+@media (min-width: 900px) {
+  .plateau-cg:has(.joueurs-cg:not([hidden])) { max-width: 960px; grid-template-columns: minmax(0, 1fr) 280px; align-items: start; }
+  .plateau-cg .colonne-cg { max-width: none; margin: 0; }
+  .joueurs-cg { position: sticky; top: 70px; }
+}
+.essais-cg { list-style: none; margin: -4px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.essais-cg li, .essais-joueur span { padding: 3px 10px; border-radius: 999px; font-size: .88rem; background: var(--nuit-2); color: var(--brume); }
+.essais-cg li.rate, .essais-joueur .rate { text-decoration: line-through; text-decoration-color: rgba(255, 154, 168, .7); }
+.essais-cg li.bon, .essais-joueur .bon { background: #2F7A52; color: #fff; font-weight: 700; }
+.essais-joueur .plus { background: none; padding: 3px 4px; }
+.joueurs-cg { padding: 12px; border-radius: 16px; background: var(--nuit-2); border: 1px solid var(--nuit-3); }
+.joueurs-cg[hidden] { display: none; }
+.joueurs-cg h2 { margin: 0 0 8px; font-size: 1rem; color: var(--brume); }
+.joueurs-cg ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.joueurs-cg li { display: grid; gap: 5px; padding: 8px 10px; border-radius: 12px; background: var(--nuit); border: 2px solid transparent; transition: border-color .2s ease; }
+.joueurs-cg li.trouve { border-color: #2F7A52; }
+.joueurs-cg li.moi { box-shadow: inset 0 0 0 1px var(--or); }
+.tete-joueur { display: grid; grid-template-columns: auto 1fr auto; gap: 8px; align-items: center; }
+.tete-joueur strong { min-width: 0; overflow-wrap: anywhere; }
+.tete-joueur .pts { color: var(--or-clair); font-weight: 700; font-variant-numeric: tabular-nums; }
+.essais-joueur { display: flex; flex-wrap: wrap; gap: 4px; color: var(--brume); font-size: .85rem; }
+.essais-joueur span { font-size: .8rem; padding: 2px 8px; }
+.rep-cg .marque { white-space: nowrap; font-weight: 700; font-size: .9rem; }
+.rep-cg.ko .marque { color: var(--brume); font-weight: 600; }
+/* la réponse, montrée à tous à la fin du chrono */
+.revelee-cg { display: grid; justify-items: center; gap: 2px; padding: 14px; border-radius: 16px; text-align: center;
+  background: linear-gradient(135deg, rgba(62, 158, 102, .25), rgba(62, 158, 102, .08)); border: 2px solid #2F7A52; animation: revele-cg .35s ease both; }
+.revelee-cg[hidden] { display: none; }
+.etiquette-rev { color: #8BE0AE; font-weight: 600; font-size: .85rem; text-transform: uppercase; letter-spacing: .06em; }
+.revelee-cg strong { font-size: 1.5rem; line-height: 1.2; }
+.revelee-cg small { color: var(--brume); }
+@keyframes revele-cg { from { transform: scale(.94); opacity: 0; } }
