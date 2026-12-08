@@ -60,6 +60,29 @@ export function mots(t) {
   return m;
 }
 // nombre de fautes entre deux mots (deux lettres inversées comptent pour une seule faute)
+// les initiales : « Sword Art Online » → sao, « Call of Duty » → cod (ou cd), « Red Dead Redemption 2 » → rdr2,
+// « Hunter x Hunter » → hxh (les nombres restent entiers)
+// (aussi le début d'un titre s'il se termine par son numéro : « Assassin's Creed IV Black Flag » → ac4,
+// « Metal Gear Solid V : The Phantom Pain » → mgs5 ou mgsv ; mais pas « ac » tout court)
+function initiales(v) {
+  const brut = String(v).toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/&/g, ' ').replace(/[^a-z0-9]+/g, ' ').trim().split(' ').filter(Boolean);
+  if (brut.length < 2) return [];
+  const debut = (l) => l.map((m) => (chiffre(m) || ROMAINS[m] ? m : m[0])).join('');
+  const res = new Set();
+  const sansArticle = (l) => { const c = [...l]; while (c.length > 1 && PETITS.has(c[0])) c.shift(); return c; };
+  [brut, brut.map((m) => ROMAINS[m] || m)].forEach((l) => {
+    const numero = (m) => chiffre(m) || ROMAINS[m];
+    [l, sansArticle(l), l.filter((m) => !PETITS.has(m) || chiffre(m))].forEach((liste) => {
+      res.add(debut(liste));
+      // un début de titre qui finit par le numéro (et qui contient tous les numéros du titre)
+      const nums = liste.filter(numero).length;
+      liste.forEach((m, k) => {
+        if (k >= 1 && k < liste.length - 1 && numero(m) && liste.slice(0, k + 1).filter(numero).length === nums) res.add(debut(liste.slice(0, k + 1)));
+      });
+    });
+  });
+  return [...res].filter((x) => x.length >= 2);
+}
 function distance(a, b, max) {
   if (Math.abs(a.length - b.length) > max) return max + 1;
   let avant = null;
@@ -104,6 +127,8 @@ export function ressemble(essai, bonne, { personne = false, amb = [] } = {}) {
     const bc = b.join('');
     // tout pareil (aux fautes près, sauf pour un nombre)
     if (gc === bc) return true;
+    // une abréviation (« sao », « cod », « gta5 », « rdr2 », « lol », « got »…)
+    if (gc.length >= 2 && gc.length <= 8 && initiales(v).includes(gc)) return true;
     if (!/\d/.test(bc) && bc.length >= 4 && distance(gc, bc, tolerance(bc.length)) <= tolerance(bc.length)) return true;
     const signif = b.filter((m) => !PETITS.has(m) || chiffre(m));
     if (!signif.length) return false;
