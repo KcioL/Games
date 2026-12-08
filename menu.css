@@ -154,6 +154,7 @@ h1 {
 .petitbac .pastille { background: repeating-linear-gradient(180deg, #FFFDF5 0 9px, #C9D8F2 9px 10px); box-shadow: inset 6px 0 0 -3px #E05A4E; font-size: 1.6rem; }
 .sutom .pastille { background: linear-gradient(135deg, #E3383F 0 50%, #0E6BA8 50%); color: #fff; font-weight: 800; font-size: 1.7rem; border-radius: 10px; }
 .cemantix .pastille { background: radial-gradient(circle at 50% 30%, #FFB347, #E0445A 60%, #7A1F3D); font-size: 1.6rem; }
+.pays .pastille { background: radial-gradient(circle at 35% 30%, #4FA3E0, #1D5C9E 60%, #0B2740); font-size: 1.9rem; }
 .pedantix .pastille { background: #FBFAF6; color: #202122; font-family: Georgia, "Times New Roman", serif; font-weight: 700; font-size: 1.9rem; box-shadow: inset 0 -10px 0 -6px #3B3E44; }
 .yams .pastille { background: radial-gradient(ellipse at 50% 35%, #2A855C, #164F37 75%); box-shadow: inset 0 0 0 3px #6B4226; color: #FFFDF5; font-size: 2.3rem; line-height: 1; }
 .demineur .pastille { background: repeating-conic-gradient(#AAD751 0 25%, #A2D149 0 50%) 0 0 / 50% 50%; font-size: 1.6rem; }

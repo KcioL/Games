@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Explorateur de pays</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌍</text></svg>">
+  <link rel="apple-touch-icon" href="../icones/apple-touch-icon.png">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <meta name="theme-color" content="#0F1633">
+  <meta name="apple-mobile-web-app-title" content="Jeux">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../commun/commun.css">
+  <link rel="stylesheet" href="pays.css">
+  <script type="module" src="pays.js"></script>
+</head>
+<body>
+  <header class="barre">
+    <a class="retour" href="../" aria-label="Retour aux jeux">←<span class="mot"> Jeux</span></a>
+    <h1>Explorateur de pays</h1>
+    <button class="btn btn-discret" id="btn-regles">Règles</button>
+  </header>
+
+  <main class="salle-ps">
+    <!-- ===== Accueil : le défi du jour, les quiz, l'explorateur ===== -->
+    <section class="ecran-ps" id="ecran-menu">
+      <button class="defi-ps" id="btn-defi" type="button">
+        <span class="defi-icone" aria-hidden="true">🌍</span>
+        <span class="defi-texte">
+          <strong>Défi du jour</strong>
+          <span id="defi-etat">10 questions, les mêmes pour tout le monde</span>
+        </span>
+        <span class="defi-go" aria-hidden="true">›</span>
+      </button>
+
+      <h2 class="titre-ps">Entraînement</h2>
+      <div class="modes-ps" id="modes" role="radiogroup" aria-label="Type de quiz">
+        <button type="button" role="radio" data-mode="drapeaux" aria-checked="true"><span aria-hidden="true">🏳️</span>Drapeaux</button>
+        <button type="button" role="radio" data-mode="capitales" aria-checked="false"><span aria-hidden="true">🏛️</span>Capitales</button>
+        <button type="button" role="radio" data-mode="carte" aria-checked="false"><span aria-hidden="true">🗺️</span>Carte</button>
+        <button type="button" role="radio" data-mode="geo" aria-checked="false"><span aria-hidden="true">🧭</span>Géographie</button>
+        <button type="button" role="radio" data-mode="melange" aria-checked="false"><span aria-hidden="true">🎲</span>Tout mélangé</button>
+      </div>
+
+      <div class="options-ps">
+        <label>Région
+          <select id="opt-region">
+            <option value="monde">Le monde entier</option>
+            <option value="Europe">Europe</option>
+            <option value="Afrique">Afrique</option>
+            <option value="Amériques">Amériques</option>
+            <option value="Asie">Asie</option>
+            <option value="Océanie">Océanie</option>
+          </select>
+        </label>
+        <label>Pays
+          <select id="opt-niveau">
+            <option value="connus">Les plus connus</option>
+            <option value="tous">Tous (195)</option>
+          </select>
+        </label>
+        <label>Réponse
+          <select id="opt-reponse">
+            <option value="qcm">4 choix</option>
+            <option value="ecrire">À écrire</option>
+          </select>
+        </label>
+        <label>Longueur
+          <select id="opt-longueur">
+            <option value="10">10 questions</option>
+            <option value="20">20 questions</option>
+            <option value="serie">Sans faute (jusqu'à l'erreur)</option>
+          </select>
+        </label>
+      </div>
+      <p class="record-ps" id="record"></p>
+      <button class="btn btn-principal jouer-ps" id="btn-jouer" type="button">Jouer</button>
+
+      <button class="explorer-ps" id="btn-explorer" type="button">
+        <span aria-hidden="true">📖</span>
+        <span><strong>Explorer les pays</strong><small>Drapeaux, capitales, population, voisins… de tous les pays du monde</small></span>
+      </button>
+    </section>
+
+    <!-- ===== Une partie ===== -->
+    <section class="ecran-ps" id="ecran-quiz" hidden>
+      <div class="haut-quiz">
+        <button class="btn btn-discret" id="btn-quitter" type="button">✕ Arrêter</button>
+        <span class="progression-ps" id="progression"></span>
+        <span class="score-ps" id="score"></span>
+      </div>
+      <div class="barre-ps"><span id="avance"></span></div>
+      <p class="question-ps" id="question"></p>
+      <div class="visuel-ps" id="visuel"></div>
+      <div class="choix-ps" id="choix"></div>
+      <form class="ecrire-ps" id="ecrire" autocomplete="off" hidden>
+        <input id="reponse" placeholder="Ta réponse…" maxlength="60" autocapitalize="sentences" autocorrect="off" spellcheck="false" aria-label="Ta réponse">
+        <button class="btn btn-principal" type="submit">Valider</button>
+      </form>
+      <p class="retour-ps" id="retour" aria-live="polite"></p>
+      <div class="suite-ps">
+        <button class="btn btn-discret" id="btn-passer" type="button">Je ne sais pas</button>
+        <button class="btn btn-discret" id="btn-fiche" type="button" hidden>📖 La fiche</button>
+        <button class="btn btn-principal" id="btn-suivant" type="button" hidden>Suivant ›</button>
+      </div>
+    </section>
+
+    <!-- ===== Fin de partie ===== -->
+    <section class="ecran-ps" id="ecran-fin" hidden>
+      <div class="fin-ps">
+        <p class="fin-emoji" id="fin-emoji"></p>
+        <h2 id="fin-titre"></h2>
+        <p id="fin-texte"></p>
+      </div>
+      <h3 class="titre-ps" id="titre-erreurs">À revoir</h3>
+      <ul class="erreurs-ps" id="erreurs"></ul>
+      <div class="suite-ps">
+        <button class="btn btn-discret" id="btn-menu" type="button">Menu</button>
+        <button class="btn btn-principal" id="btn-rejouer" type="button">Rejouer</button>
+      </div>
+    </section>
+
+    <!-- ===== L'explorateur ===== -->
+    <section class="ecran-ps" id="ecran-explorer" hidden>
+      <div class="haut-quiz">
+        <button class="btn btn-discret" id="btn-retour-explorer" type="button">‹ Menu</button>
+        <span class="progression-ps" id="nb-pays"></span>
+      </div>
+      <input class="cherche-ps" id="cherche" type="search" placeholder="Chercher un pays, une capitale…" autocomplete="off" aria-label="Chercher">
+      <div class="filtres-ps" id="filtres"></div>
+      <label class="tri-ps">Trier par
+        <select id="tri">
+          <option value="nom">nom</option>
+          <option value="pop">population</option>
+          <option value="sup">superficie</option>
+        </select>
+      </label>
+      <ul class="grille-ps" id="grille"></ul>
+    </section>
+  </main>
+
+  <!-- La fiche d'un pays -->
+  <dialog class="fiche-ps" id="fiche">
+    <div class="fiche-haut">
+      <img id="fiche-drapeau" alt="">
+      <div>
+        <h2 id="fiche-nom"></h2>
+        <p id="fiche-sous"></p>
+      </div>
+    </div>
+    <div class="fiche-carte" id="fiche-carte"></div>
+    <dl class="fiche-infos" id="fiche-infos"></dl>
+    <div class="fiche-voisins" id="fiche-voisins"></div>
+    <p class="fiche-liens"><a id="fiche-wiki" target="_blank" rel="noopener">Lire sur Wikipédia ↗</a></p>
+    <button class="btn fermer" id="fiche-fermer">Fermer</button>
+  </dialog>
+
+  <dialog class="regles" id="regles">
+    <h2>Explorateur de pays</h2>
+    <p>Fais le tour du monde : drapeaux, capitales, cartes et géographie.</p>
+    <h3>Jouer</h3>
+    <ul>
+      <li><strong>Défi du jour</strong> : 10 questions variées, les mêmes pour tout le monde, de plus en plus difficiles. Un nouveau défi chaque jour à minuit.</li>
+      <li><strong>Drapeaux</strong> : à quel pays est ce drapeau ? (ou l'inverse : quel est le drapeau de ce pays ?)</li>
+      <li><strong>Capitales</strong> : la capitale d'un pays, ou le pays d'une capitale.</li>
+      <li><strong>Carte</strong> : quel est ce pays coloré sur la carte ?</li>
+      <li><strong>Géographie</strong> : continents, voisins, le plus grand, le plus peuplé, les monnaies, les pays sans accès à la mer…</li>
+      <li>Choisis la région, les pays (les plus connus ou les 195), la façon de répondre et la longueur. En « Sans faute », la partie continue jusqu'à la première erreur.</li>
+      <li>En mode <strong>À écrire</strong>, les accents et les petites fautes de frappe sont pardonnés (« Pekin », « Etats Unis », « Bresil »…).</li>
+    </ul>
+    <h3>Explorer</h3>
+    <ul>
+      <li>« Explorer les pays » : cherche un pays, une capitale, trie par population ou superficie, et ouvre sa fiche (carte, langues, monnaie, voisins…).</li>
+      <li>À la fin d'une partie, retrouve les pays que tu as ratés pour les revoir.</li>
+    </ul>
+    <p class="astuce">Données : projet « world-countries » (mledoze, licence ODbL) et REST Countries pour la population (chiffres approximatifs) ; drapeaux : flagcdn.com.</p>
+    <button class="btn fermer">Fermer</button>
+  </dialog>
+  <script src="../commun/service-worker.js"></script>
+</body>
+</html>

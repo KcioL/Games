@@ -1,6 +1,6 @@
 // Garde le site en mémoire sur l'appareil pour qu'il s'ouvre sans internet.
 // Pour forcer la mise à jour chez tout le monde après une modification, change VERSION.
-const VERSION = 'jeux-vol-v163';
+const VERSION = 'jeux-vol-v164';
 
 const FICHIERS = [
   './', 'index.html', 'menu.css', 'menu.js', 'firebase.js', 'suivi.js', 'manifest.webmanifest',
@@ -28,6 +28,7 @@ const FICHIERS = [
   'cluedo/', 'cluedo/index.html', 'cluedo/cluedo.js', 'cluedo/cluedo.css', 'cluedo/regles.js', 'cluedo/donnees.js', 'cluedo/plateau.jpg',
   'loupgarou/', 'loupgarou/index.html', 'loupgarou/loupgarou.js', 'loupgarou/loupgarou.css', 'loupgarou/regles.js',
   'undercover/', 'undercover/index.html', 'undercover/undercover.js', 'undercover/undercover.css', 'undercover/mots.js', 'undercover/paires.txt',
+  'pays/', 'pays/index.html', 'pays/pays.js', 'pays/pays.css', 'pays/donnees.json', 'pays/carte.json',
   'tokyo/', 'tokyo/index.html', 'tokyo/tokyo.js', 'tokyo/tokyo.css', 'tokyo/moteur.js', 'tokyo/plateau.js',
 ];
 
