@@ -47,6 +47,9 @@ De quel jeu vidéo vient cette image ? | Spyro | spyro-e620.webp
 De quel jeu vidéo vient cette image ? | Super Mario 64 | super-mario-64-8789.webp
 De quel jeu vidéo vient cette image ? | Batman Arkham knight | batman-arkham-knight-d2c0.webp
 De quel jeu vidéo vient cette image ? | Dark Souls 3 | dark-souls-3-78c0.webp
+De quel jeu vidéo vient cette créature ? | Palworld | palworld-08fe.webp
+De quel jeu vidéo vient cette image ? | 7 Days to die | 7-days-to-die-4938.webp
+De quel jeu vidéo vient cette image ? | A way out | a-way-out-d56f.webp
 
 [Animes & mangas 🍥]
 Comment s'appelle le héros au chapeau de paille de « One Piece » ? | Monkey D. Luffy
@@ -143,6 +146,19 @@ Qui est ce personnage ? | Killua Zoldyck | killua-zoldyck-570a.webp
 Qui est ce personnage ? | Subaru Natsuki | subaru-natsuki-72f3.webp
 Qui est ce personnage ? | Kurapika | kurapika-b122.webp
 Qui est ce personnage ? | Hisoka | hisoka-82a0.webp
+Qui est ce personnage ? | Ryomen Sukuna | ryomen-sukuna-0966.webp
+Qui est ce personnage ? | Gojo Satoru | gojo-satoru-f4f0.webp
+Qui est ce personnage ? | Megumi Fushiguro | megumi-fushiguro-1aba.webp
+Qui est ce personnage ? | Nobara kugisaki | nobara-kugisaki-dd76.webp
+Qui est ce personnage ? | Geto Suguru | geto-suguru-e13a.webp
+Qui est ce personnage ? | Toji Fushiguro | toji-fushiguro-fc4c.webp
+Qui est ce personnage ? | Meruem | meruem-ffa0.webp
+Qui est ce personnage ? | Chrollo Luciifer | chrollo-luciifer-35d2.webp
+Qui est ce personnage ? | Isaac Netero | isaac-netero-3113.webp
+Qui est ce personnage ? | Light Yagami | light-yagami-6f63.webp
+Qui est ce personnage ? | L | l-af7f.webp
+Qui est ce personnage ? | Ryuk | ryuk-7501.webp
+Qui est ce personnage ? | Misa Amane | misa-amane-c1d4.webp
 
 [Cinéma & séries 🎬]
 Qui a réalisé le film « Titanic » (1997) ? | James Cameron
