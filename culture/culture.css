@@ -1,0 +1,97 @@
+/* ==========================================================================
+   Culture G : un plateau de jeu télé ; on écrit, puis on corrige comme au petit bac
+   ========================================================================== */
+.reglages-cg { display: grid; gap: 10px; padding: 12px; border-radius: 14px; background: rgba(255, 255, 255, .03); border: 1px solid var(--nuit-3); }
+.etiquette-cg { margin: 0; font-weight: 700; font-size: .9rem; color: var(--papier) !important; display: flex; justify-content: space-between; align-items: baseline; }
+.lien-cg { border: 0; background: none; color: var(--or-clair); font: inherit; font-weight: 600; font-size: .85rem; cursor: pointer; padding: 0; }
+.categories-cg { display: flex; flex-wrap: wrap; gap: 6px; }
+.chargement-cg { color: var(--brume); font-size: .9rem; }
+.cat-btn {
+  display: inline-flex; align-items: center; gap: 6px; padding: 7px 12px; border-radius: 999px; cursor: pointer;
+  border: 1px solid var(--nuit-3); background: var(--nuit); color: var(--brume); font: inherit; font-size: .92rem; font-weight: 600;
+}
+.cat-btn small { font-size: .72rem; opacity: .7; }
+.cat-btn[aria-pressed="true"] { background: var(--or); border-color: var(--or); color: var(--encre); }
+.lien-editeur { justify-self: center; color: var(--brume); font-size: .9rem; text-decoration: none; padding: 6px; }
+.lien-editeur:hover { color: var(--or-clair); }
+
+/* ----- la partie ----- */
+.salle-cg { padding: 10px 10px 40px; }
+.colonne-cg { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; max-width: 640px; margin: 0 auto; }
+.haut-cg { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-weight: 600; }
+.num-cg { color: var(--brume); font-variant-numeric: tabular-nums; }
+.cat-cg { padding: 3px 10px; border-radius: 999px; background: var(--nuit-3); font-size: .85rem; text-align: center; }
+.cat-cg:empty { display: none; }
+.score-cg { color: var(--or-clair); font-variant-numeric: tabular-nums; }
+.temps-cg { height: 8px; border-radius: 999px; background: var(--nuit-3); overflow: hidden; }
+.temps-cg span { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, var(--vert), var(--or)); transition: width .1s linear; }
+.temps-cg span.presse { background: var(--rouge); }
+.question-cg { margin: 4px 0 0; text-align: center; font-size: 1.3rem; font-weight: 700; line-height: 1.3; }
+.question-cg:empty { display: none; }
+.image-cg { display: grid; place-items: center; }
+.image-cg[hidden] { display: none; }
+.image-cg img { max-width: 100%; max-height: 260px; border-radius: 14px; box-shadow: 0 8px 26px rgba(0, 0, 0, .45); background: var(--nuit-2); }
+.image-cg.manque img { display: none; }
+.image-cg.manque::after { content: "🖼️ image introuvable"; color: var(--brume); font-size: .9rem; }
+
+.info-cg { margin: 0; min-height: 1.3em; text-align: center; color: var(--brume); font-weight: 600; }
+.info-cg.ok { color: #8BE0AE; }
+.info-cg.ko { color: #FF9AA8; }
+.scores-cg { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; }
+.scores-cg li, .podium-cg li { display: grid; grid-template-columns: 2em 1fr auto; align-items: center; gap: 8px; padding: 7px 10px; border-radius: 10px; background: var(--nuit-2); font-variant-numeric: tabular-nums; }
+.scores-cg li.moi { box-shadow: inset 0 0 0 2px var(--or); }
+.rang-cg { color: var(--brume); font-weight: 700; text-align: center; }
+.nom-cg { font-weight: 700; min-width: 0; overflow-wrap: anywhere; }
+.badge-cg { font-weight: 600; font-size: .8rem; color: var(--brume); margin-left: 4px; white-space: nowrap; }
+.suite-cg { justify-self: center; min-width: 220px; }
+.suite-cg[hidden] { display: none; }
+
+/* ----- fin ----- */
+.voile-cg { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; padding: 16px; background: rgba(8, 12, 30, .72); backdrop-filter: blur(3px); }
+.voile-cg[hidden] { display: none; }
+.panneau-cg { width: min(100%, 420px); max-height: calc(100dvh - 32px); overflow: auto; display: grid; gap: 10px; justify-items: center; padding: 20px 18px; border-radius: 20px; background: var(--nuit-2); border: 1px solid var(--nuit-3); text-align: center; animation: arrive-cg .35s ease both; }
+@keyframes arrive-cg { from { transform: translateY(16px) scale(.97); opacity: 0; } }
+.panneau-cg h2 { margin: 0; color: var(--or); }
+.panneau-cg p { margin: 0; color: var(--brume); }
+.fin-emoji { font-size: 3.2rem; line-height: 1; }
+.podium-cg { list-style: none; margin: 0; padding: 0; width: 100%; display: grid; gap: 5px; text-align: left; }
+.podium-cg[hidden] { display: none; }
+.podium-cg li { grid-template-columns: 2em 1fr auto; }
+.podium-cg li.gagnant { box-shadow: inset 0 0 0 2px var(--or); }
+.panneau-cg .btn { width: 100%; }
+.panneau-cg .btn[hidden] { display: none; }
+
+/* ----- revoir les réponses ----- */
+.revue-cg { display: grid; gap: 12px; }
+.revue-cg[hidden] { display: none; }
+.revue-liste { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.revue-liste li { display: grid; gap: 2px; padding: 9px 12px; border-radius: 10px; background: var(--nuit-2); border-left: 4px solid var(--vert); }
+.revue-liste li.ko { border-left-color: var(--rouge); }
+.revue-q { font-weight: 600; }
+.revue-r { color: var(--brume); font-size: .92rem; }
+@media (prefers-reduced-motion: reduce) { .panneau-cg { animation: none; } }
+
+/* ----- la réponse à écrire, la correction ----- */
+.ecrire-cg { display: flex; gap: 8px; }
+.ecrire-cg[hidden] { display: none; }
+.ecrire-cg input { flex: 1 1 0; min-width: 0; padding: 13px 14px; border-radius: 12px; border: 2px solid var(--nuit-3); background: var(--nuit-2); color: var(--papier); font-size: max(16px, 1.1rem); }
+.ecrire-cg input:focus { border-color: var(--or); outline: none; }
+.ecrire-cg input:disabled { opacity: .7; }
+.correction-cg { display: grid; gap: 12px; }
+.correction-cg[hidden] { display: none; }
+.total-cg { margin: 0; text-align: center; font-weight: 700; font-size: 1.2rem; color: var(--or-clair); }
+.bloc-correction { display: grid; gap: 6px; padding: 12px; border-radius: 14px; background: var(--nuit-2); }
+.tete-correction { display: flex; gap: 10px; align-items: center; }
+.tete-correction img { width: 64px; height: 48px; object-fit: cover; border-radius: 8px; flex: none; }
+.tete-correction div { display: grid; gap: 2px; }
+.bonne-cg { color: #8BE0AE; font-weight: 700; }
+.rep-cg {
+  display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; padding: 9px 12px; border-radius: 10px; cursor: pointer;
+  border: 2px solid transparent; background: var(--nuit); color: var(--papier); font: inherit; text-align: left;
+}
+.rep-cg .qui { font-weight: 700; color: var(--brume); font-size: .88rem; }
+.rep-cg .txt { overflow-wrap: anywhere; }
+.rep-cg.ok { border-color: #2F7A52; }
+.rep-cg.ko { border-color: #7A2533; }
+.rep-cg:disabled { cursor: default; }
+.rep-cg:not(:disabled):hover { background: var(--nuit-3); }

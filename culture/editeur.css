@@ -1,0 +1,47 @@
+/* Culture G : l'outil pour ajouter des questions */
+.editeur { display: grid; gap: 14px; max-width: 760px; margin: 0 auto; padding: 12px 10px 48px; }
+.bloc { display: grid; gap: 10px; padding: 16px; border-radius: 16px; background: var(--nuit-2); border: 1px solid var(--nuit-3); }
+.bloc h2 { margin: 0; font-size: 1.15rem; color: var(--or); }
+.bloc label { display: grid; gap: 4px; font-weight: 600; font-size: .9rem; }
+.bloc input, .bloc select {
+  width: 100%; min-width: 0; padding: 10px 12px; border-radius: 10px; border: 2px solid var(--nuit-3); background: var(--nuit); color: var(--papier);
+  font: inherit; font-size: max(16px, 1rem);
+}
+.bloc input:focus, .bloc select:focus { border-color: var(--or); outline: none; }
+.bonne input { border-color: #2F7A52; }
+.astuce-rep { margin: -4px 0 0; color: var(--brume); }
+
+.depot {
+  position: relative; display: grid; place-items: center; gap: 8px; min-height: 150px; padding: 14px; border-radius: 14px; cursor: pointer; text-align: center;
+  border: 2px dashed var(--nuit-3); background: var(--nuit); transition: border-color .15s ease, background .15s ease;
+}
+.depot:hover, .depot:focus-visible, .depot.survol { border-color: var(--or); background: rgba(242, 182, 50, .06); outline: none; }
+.depot img { max-width: 100%; max-height: 240px; border-radius: 10px; }
+.depot-texte { display: grid; gap: 4px; color: var(--brume); }
+.depot-texte strong { color: var(--papier); font-size: 1.05rem; }
+.depot .retirer { position: absolute; top: 6px; right: 6px; background: rgba(15, 22, 51, .85); }
+.file-attente { margin: 0; color: var(--or-clair); font-weight: 600; font-size: .9rem; }
+
+.modeles { display: flex; flex-wrap: wrap; gap: 6px; }
+.modeles button { border: 1px solid var(--nuit-3); background: var(--nuit); color: var(--brume); border-radius: 999px; padding: 5px 10px; font: inherit; font-size: .82rem; cursor: pointer; }
+.modeles button:hover { color: var(--papier); border-color: var(--or); }
+.erreur { margin: 0; min-height: 1.2em; color: #FF9AA8; font-weight: 600; }
+.actions { display: flex; justify-content: flex-end; gap: 8px; }
+.bloc-export { border-color: var(--lisere); }
+.bloc-export p { margin: 0; color: var(--brume); }
+.petit { font-size: .85rem; }
+
+.cherche { margin-bottom: 4px; }
+.compte { color: var(--brume); font-size: .9rem; font-weight: 500; }
+.cat-titre { margin: 10px 0 4px; font-size: 1rem; color: var(--papier); }
+.question-l { display: grid; grid-template-columns: 52px 1fr auto; gap: 10px; align-items: center; padding: 8px 10px; border-radius: 10px; background: var(--nuit); margin-bottom: 4px; }
+.question-l.nouvelle { box-shadow: inset 3px 0 0 var(--or); }
+.question-l.modifiee { box-shadow: inset 3px 0 0 var(--bleu); }
+.question-l .vignette { width: 52px; height: 40px; border-radius: 6px; object-fit: cover; background: var(--nuit-3); display: grid; place-items: center; font-size: 1.1rem; }
+.question-l .txt { min-width: 0; display: grid; gap: 2px; }
+.question-l .txt strong { font-size: .95rem; overflow-wrap: anywhere; }
+.question-l .txt span { font-size: .82rem; color: var(--brume); overflow-wrap: anywhere; }
+.question-l .txt .ok { color: #8BE0AE; }
+.question-l .boutons { display: flex; gap: 2px; }
+.question-l .boutons button { border: 0; background: none; color: var(--brume); font-size: 1.05rem; cursor: pointer; padding: 6px; border-radius: 8px; }
+.question-l .boutons button:hover { background: var(--nuit-3); color: var(--papier); }

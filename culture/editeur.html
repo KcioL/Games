@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Culture G · ajouter des questions</title>
+  <meta name="robots" content="noindex">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>✏️</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../commun/commun.css">
+  <link rel="stylesheet" href="editeur.css">
+  <script type="module" src="editeur.js"></script>
+</head>
+<body>
+  <header class="barre">
+    <a class="retour" href="./" aria-label="Retour au jeu">←<span class="mot"> Culture G</span></a>
+    <h1>Mes questions</h1>
+    <button class="btn btn-discret" id="btn-aide">Aide</button>
+  </header>
+
+  <main class="editeur">
+    <section class="bloc" id="bloc-form">
+      <h2 id="titre-form">Nouvelle question</h2>
+      <!-- l'image : glisser-déposer, cliquer ou coller -->
+      <div class="depot" id="depot" tabindex="0" role="button" aria-label="Ajouter une image">
+        <input type="file" id="fichier" accept="image/*" multiple hidden>
+        <img id="apercu" alt="" hidden>
+        <div class="depot-texte" id="depot-texte">
+          <strong>🖼️ Glisse une image ici</strong>
+          <span>ou clique pour la choisir, ou colle-la (Ctrl+V). Facultatif. Plusieurs images d'un coup : elles passent l'une après l'autre.</span>
+        </div>
+        <button class="btn btn-discret retirer" id="btn-retirer-image" type="button" hidden>✕ Retirer l'image</button>
+      </div>
+      <p class="file-attente" id="file-attente" hidden></p>
+
+      <label>Catégorie
+        <select id="categorie"></select>
+      </label>
+      <label id="ligne-nouvelle-cat" hidden>Nom de la nouvelle catégorie (avec un emoji si tu veux)
+        <input id="nouvelle-cat" maxlength="40" placeholder="Ex. : Pokémon ⚡">
+      </label>
+
+      <label>Question
+        <input id="question" maxlength="200" placeholder="Ex. : De quel jeu vient cette image ?">
+      </label>
+      <div class="modeles" id="modeles">
+        <button type="button">De quel jeu vidéo vient cette image ?</button>
+        <button type="button">De quel anime vient cette image ?</button>
+        <button type="button">De quel film vient cette image ?</button>
+        <button type="button">De quelle série vient cette image ?</button>
+        <button type="button">Qui est ce personnage ?</button>
+        <button type="button">Qui est cette personne ?</button>
+      </div>
+
+      <label class="bonne">✅ Bonne réponse
+        <input id="bonne" maxlength="120" placeholder="Ex. : Son Goku / Goku">
+      </label>
+      <p class="petit astuce-rep">Plusieurs réponses acceptées ? Sépare-les par « / ». Les accents, majuscules et petites fautes ne comptent pas, et l'hôte corrige à la fin de toute façon.</p>
+      <p class="erreur" id="erreur" aria-live="polite"></p>
+      <div class="actions">
+        <button class="btn btn-discret" id="btn-annuler" type="button" hidden>Annuler</button>
+        <button class="btn btn-principal" id="btn-ajouter" type="button">Ajouter la question</button>
+      </div>
+    </section>
+
+    <section class="bloc bloc-export">
+      <h2>Envoyer sur le site</h2>
+      <p id="resume">Aucun changement pour l'instant.</p>
+      <button class="btn btn-principal" id="btn-zip" type="button" disabled>⬇️ Télécharger la mise à jour (zip)</button>
+      <p class="petit">Dézippe-le, puis sur GitHub : « Add file → Upload files » depuis la racine du dépôt, et glisse le dossier <code>culture</code>. Ton travail est gardé sur cet appareil tant que tu ne cliques pas sur « Tout effacer ».</p>
+      <button class="btn btn-discret" id="btn-effacer" type="button" hidden>🗑️ Tout effacer (repartir du fichier du site)</button>
+    </section>
+
+    <section class="bloc">
+      <h2>Les questions <span class="compte" id="compte"></span></h2>
+      <input class="cherche" id="cherche" type="search" placeholder="Chercher une question, une réponse…">
+      <div id="liste"></div>
+    </section>
+  </main>
+
+  <dialog class="regles" id="aide">
+    <h2>Ajouter des questions</h2>
+    <ul>
+      <li>Glisse une image (ou plusieurs), choisis la catégorie, écris la question et la bonne réponse, puis « Ajouter ».</li>
+      <li>Plusieurs réponses acceptées : sépare-les par « / » (ex. : <em>Son Goku / Goku</em>).</li>
+      <li>Les images sont réduites et compressées toutes seules (format WebP, 900 pixels maximum) pour que le jeu reste rapide.</li>
+      <li>Tu peux aussi modifier ✏️ ou supprimer 🗑️ n'importe quelle question de la liste.</li>
+      <li>Quand tu as fini, « Télécharger la mise à jour » te donne un zip avec le nouveau <code>culture/questions.txt</code> et les nouvelles images dans <code>culture/images/</code> : envoie-le sur GitHub comme d'habitude.</li>
+      <li>Ton travail en cours reste sur cet appareil (même si tu fermes la page) jusqu'à ce que tu cliques sur « Tout effacer ».</li>
+      <li>Les photos de personnes, d'animes ou de jeux sont souvent protégées : préfère des images libres (Wikimedia Commons, par exemple) ou tes propres captures.</li>
+    </ul>
+    <button class="btn fermer">Fermer</button>
+  </dialog>
+</body>
+</html>

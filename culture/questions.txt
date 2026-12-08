@@ -1,0 +1,324 @@
+# Questions de Culture G
+# Une ligne par question :  question | bonne réponse | image (facultatif)
+# L'image est un fichier du dossier culture/images/ (par exemple : zelda.webp).
+# Plusieurs réponses acceptées : sépare-les par « / » (ex. : Son Goku / Goku). Les accents, majuscules et petites fautes ne comptent pas.
+# Une ligne [Nom de la catégorie] commence une catégorie. Les lignes qui commencent par # sont ignorées.
+# Astuce : l'outil « ✏️ Ajouter mes questions » (culture/editeur.html) écrit ce fichier pour toi.
+
+[Jeux vidéo 🎮]
+Dans les jeux Nintendo, quel est le métier de Mario ? | Plombier
+Comment s'appelle le frère de Mario ? | Luigi
+Quelle princesse Mario doit-il le plus souvent sauver ? | Peach / Princesse Peach
+Comment s'appelle le roi des Koopas, ennemi juré de Mario ? | Bowser
+Comment s'appelle le petit dinosaure vert ami de Mario ? | Yoshi
+Dans « The Legend of Zelda », comment s'appelle le héros que l'on contrôle ? | Link
+Comment s'appelle le royaume de « The Legend of Zelda » ? | Hyrule
+Quelle est la monnaie dans les jeux « Zelda » ? | Les rubis
+Quel est le nom du hérisson bleu de Sega ? | Sonic
+Quel Pokémon porte le numéro 1 du Pokédex national ? | Bulbizarre
+Dans Minecraft, quel monstre vert explose quand il s'approche de toi ? | Le Creeper
+Dans Minecraft, quel bloc faut-il pour construire un portail vers le Nether ? | L'obsidienne
+Quel studio a créé Minecraft ? | Mojang
+Quelle entreprise a créé la console PlayStation ? | Sony
+Quelle entreprise fabrique la Xbox ? | Microsoft
+En quelle année est sortie la Nintendo Switch ? | 2017
+Dans Pac-Man, combien de fantômes poursuivent Pac-Man ? | 4
+Quel studio a créé la série « Grand Theft Auto » ? | Rockstar Games
+Dans quelle ville imaginaire se déroule « Grand Theft Auto V » ? | Los Santos
+Dans quel jeu de « battle royale » peut-on construire des murs et des rampes pendant le combat ? | Fortnite
+Comment s'appelle le soldat en armure verte héros de la série « Halo » ? | Master Chief
+Dans quelle série de jeux incarne-t-on Kratos, un guerrier spartiate ? | God of War
+Quelle entreprise française a créé « Assassin's Creed » ? | Ubisoft
+Dans Tetris, combien de carrés forment chaque pièce ? | 4
+Quel jeu de Riot Games oppose deux équipes de 5 champions sur une carte à trois voies ? | League of Legends
+Dans « Among Us », comment s'appellent les joueurs qui sabotent le vaisseau ? | Les imposteurs
+Quelle console portable de Nintendo avait deux écrans ? | La Nintendo DS
+Dans « Animal Crossing », quel raton laveur nous vend une maison ? | Tom Nook
+Dans quel jeu affronte-t-on les Zergs et les Protoss ? | StarCraft
+Sur quelle plateforme de jeux la monnaie s'appelle-t-elle les « Robux » ? | Roblox
+Quel studio japonais a créé la série « Final Fantasy » ? | Square Enix
+Dans « Street Fighter », quel personnage en kimono blanc lance le célèbre « Hadoken » ? | Ryu
+
+[Animes & mangas 🍥]
+Comment s'appelle le héros au chapeau de paille de « One Piece » ? | Monkey D. Luffy
+Quel est le grand rêve de Luffy dans « One Piece » ? | Devenir le roi des pirates
+De quel fruit du démon Luffy a-t-il mangé ? | Le Gomu Gomu / Le fruit du Gum-Gum
+Dans « One Piece », quel animal est Chopper, le médecin de l'équipage ? | Un renne / Renne
+Qui est l'auteur de « One Piece » ? | Eiichirō Oda
+Dans « Naruto », quel titre Naruto rêve-t-il d'obtenir ? | Hokage
+Quel démon est scellé à l'intérieur de Naruto ? | Kyûbi / Kurama / Le renard à neuf queues
+Comment s'appelle le héros de « Dragon Ball » ? | Son Goku
+Combien de boules de cristal faut-il réunir pour invoquer le dragon Shenron ? | 7
+Comment s'appelle la célèbre transformation aux cheveux dorés de Goku ? | Super Saiyan
+Qui est l'auteur de « Dragon Ball » ? | Akira Toriyama
+Dans « L'Attaque des Titans », comment s'appelle le héros ? | Eren Jäger
+Comment s'appelle l'élève qui trouve le « Death Note » ? | Light Yagami
+Quel dieu de la mort fait tomber son Death Note sur Terre ? | Ryuk
+Sous quel surnom le monde connaît-il le tueur de « Death Note » ? | Kira
+Quel Pokémon accompagne toujours Sacha dans le dessin animé ? | Pikachu
+Comment s'appelle l'équipe des méchants Jessie et James dans « Pokémon » ? | La Team Rocket / Rocket
+Quel studio a réalisé « Le Voyage de Chihiro » ? | Le Studio Ghibli / Ghibli
+Qui a réalisé « Mon voisin Totoro » ? | Hayao Miyazaki
+Dans « Demon Slayer », comment s'appelle la sœur de Tanjiro devenue démon ? | Nezuko
+Quel anime suit Tanjiro, un jeune garçon qui chasse les démons ? | Demon Slayer
+Dans « My Hero Academia », quel héros transmet son pouvoir à Deku ? | All Might
+Comment s'appelle le pouvoir que Deku reçoit dans « My Hero Academia » ? | One For All
+Dans « Hunter x Hunter », qui est le meilleur ami de Gon ? | Kirua / Killua
+Dans « Fullmetal Alchemist », lequel des deux frères a son âme dans une armure ? | Alphonse
+Quel manga raconte l'histoire de Yuji Itadori, qui avale un doigt de Sukuna ? | Jujutsu Kaisen
+Dans « Chainsaw Man », quel outil Denji fait-il sortir de son corps ? | Des tronçonneuses / Une tronçonneuse
+Comment s'appelle le héros de « Bleach » ? | Ichigo Kurosaki
+Dans « Sailor Moon », quel est le vrai nom de l'héroïne (Bunny en VF) ? | Usagi Tsukino / Usagi
+Dans quel sens se lit traditionnellement un manga japonais ? | De droite à gauche
+Dans « Les Chevaliers du Zodiaque », de quelle constellation Seiya est-il le chevalier ? | Pégase
+Quel sport pratiquent les héros de « Captain Tsubasa » (Olive et Tom) ? | Le football
+
+[Cinéma & séries 🎬]
+Qui a réalisé le film « Titanic » (1997) ? | James Cameron
+Qui a réalisé « E.T. l'extra-terrestre » ? | Steven Spielberg
+Comment s'appelle le jeune sorcier à la cicatrice en forme d'éclair ? | Harry Potter
+Combien de films compte la saga principale « Harry Potter » ? | 8
+Quelle actrice joue Hermione dans les films « Harry Potter » ? | Emma Watson
+Dans « Star Wars », qui est le père de Luke Skywalker ? | Dark Vador / Anakin Skywalker / Darth Vader
+Quel film Pixar raconte l'histoire de jouets qui prennent vie ? | Toy Story
+Quel film d'animation raconte l'histoire d'un rat qui rêve d'être chef à Paris ? | Ratatouille
+Dans « Le Roi Lion », comment s'appelle le père de Simba ? | Mufasa
+Comment s'appelle le royaume d'Elsa dans « La Reine des neiges » ? | Arendelle
+Quel film de Disney met en scène un génie sorti d'une lampe ? | Aladdin
+Dans le premier « Shrek », quel animal bavard accompagne Shrek ? | Un âne
+Dans quelle série des enfants de Hawkins affrontent-ils le « Monde à l'envers » ? | Stranger Things
+Quelle série raconte la lutte de grandes familles pour le Trône de fer ? | Game of Thrones / Le Trône de fer
+Dans « La Casa de Papel », quel est le surnom du cerveau du braquage ? | Le Professeur / Professeur
+Dans « Breaking Bad », quel est le métier de Walter White au début de la série ? | Professeur de chimie / Prof de chimie
+Quelle série coréenne de Netflix met en scène des jeux d'enfants mortels ? | Squid Game
+Quelle série animée raconte la vie d'une famille jaune de Springfield ? | Les Simpson
+Dans « Friends », dans quel café la bande se retrouve-t-elle ? | Central Perk
+Quel film de 1993 met en scène des dinosaures recréés dans un parc ? | Jurassic Park
+Quel super-héros se cache derrière Peter Parker ? | Spider-Man
+Quel est le vrai nom d'Iron Man ? | Tony Stark
+Dans quelle ville vit Batman ? | Gotham City
+Quel film français de 2011 raconte l'amitié entre un riche tétraplégique et son aide à domicile ? | Intouchables
+Qui joue Driss dans « Intouchables » ? | Omar Sy
+Dans « Le Seigneur des anneaux », qui est chargé de porter l'Anneau jusqu'au Mordor ? | Frodon
+Quel acteur incarne le pirate Jack Sparrow ? | Johnny Depp
+Dans « Matrix », quelle pilule Neo choisit-il d'avaler ? | La rouge
+Dans « Retour vers le futur », quelle voiture sert de machine à remonter le temps ? | Une DeLorean
+Comment s'appelle le clown maléfique de « Ça », de Stephen King ? | Grippe-Sou / Pennywise
+
+[Musique 🎵]
+Combien de cordes a une guitare classique ? | 6
+Combien de touches a un piano classique ? | 88
+Combien de notes y a-t-il dans la gamme do, ré, mi, fa, sol, la, si ? | 7
+Combien de musiciens jouent dans un quatuor ? | 4
+Avec quoi joue-t-on du violon ? | Un archet
+Quel groupe britannique chantait « Bohemian Rhapsody » ? | Queen
+De quelle ville anglaise viennent les Beatles ? | Liverpool
+Combien de membres comptaient les Beatles ? | 4
+Qui est surnommé le « King of Pop » ? | Michael Jackson
+Qui est surnommé « le King » du rock'n'roll ? | Elvis Presley
+Quel compositeur, devenu sourd, a pourtant composé la 9e symphonie ? | Ludwig van Beethoven / Beethoven
+Qui a composé « Les Quatre Saisons » ? | Antonio Vivaldi
+Dans quel pays actuel est né Mozart (à Salzbourg) ? | L'Autriche
+Quel chanteur français était surnommé « l'idole des jeunes » ? | Johnny Hallyday
+Qui chante « La Vie en rose » (1947) ? | Édith Piaf
+Quel chanteur belge a chanté « Ne me quitte pas » ? | Jacques Brel
+Quel artiste belge a sorti « Alors on danse » ? | Stromae
+Quelle chanteuse française a chanté « Dernière danse » (2013) ? | Indila
+Quel rappeur français a sorti l'album « Civilisation » en 2021 ? | Orelsan
+Quel DJ français a produit « Titanium » avec Sia ? | David Guetta
+Quel duo électro français jouait avec des casques de robots ? | Daft Punk
+Quel groupe de K-pop a chanté « Dynamite » (2020) ? | BTS
+Quelle chanteuse a sorti l'album « 1989 » ? | Taylor Swift
+Quelle chanteuse est surnommée « Queen B » ? | Beyoncé
+Quelle chanteuse de la Barbade chante « Umbrella » ? | Rihanna
+Quel est le nom de scène du rappeur Marshall Mathers ? | Eminem
+Dans quelle langue est chantée « Despacito » ? | L'espagnol
+Quelle chanteuse a sorti « Bad Guy » en 2019 ? | Billie Eilish
+
+[Inventions & sciences 🔬]
+Qui a mis au point l'ampoule électrique à incandescence vendue au grand public ? | Thomas Edison
+À qui attribue-t-on l'invention du téléphone en 1876 ? | Graham Bell
+Qui a inventé l'imprimerie à caractères mobiles en Europe ? | Gutenberg
+Quel inventeur italien est associé à la naissance de la radio (TSF) ? | Guglielmo Marconi
+Qui a inventé la pile électrique ? | Alessandro Volta
+Quels frères ont inventé le cinématographe ? | Les frères Lumière
+Quels frères ont fait voler le premier avion à moteur en 1903 ? | Les frères Wright
+Quels frères ont fait voler la première montgolfière ? | Les frères Montgolfier
+Qui a inventé l'écriture pour les aveugles ? | Louis Braille
+Qui a formulé la théorie de la relativité ? | Albert Einstein
+Qui a énoncé la loi de la gravitation universelle ? | Isaac Newton
+Quel savant a découvert la pénicilline en 1928 ? | Alexander Fleming
+Quel Français a mis au point le vaccin contre la rage ? | Louis Pasteur
+Quelle scientifique a reçu deux prix Nobel, en physique et en chimie ? | Marie Curie
+Quel naturaliste anglais a proposé la théorie de l'évolution par la sélection naturelle ? | Charles Darwin
+Quelle mathématicienne est souvent considérée comme la première programmeuse ? | Ada Lovelace
+Qui a fondé Microsoft avec Paul Allen ? | Bill Gates
+Qui a fondé Apple avec Steve Wozniak ? | Steve Jobs
+Qui a créé Facebook ? | Mark Zuckerberg
+Qui a été le premier homme à marcher sur la Lune ? | Neil Armstrong
+Qui a été le premier homme à aller dans l'espace ? | Youri Gagarine
+Quelle est la formule chimique de l'eau ? | H₂O / H2O
+Quel est le symbole chimique de l'or ? | Au
+Quelle est la planète la plus proche du Soleil ? | Mercure
+Quelle est la plus grande planète du système solaire ? | Jupiter
+Combien de planètes compte le système solaire ? | 8
+Quel gaz les plantes absorbent-elles pour faire la photosynthèse ? | Le dioxyde de carbone / CO2 / Gaz carbonique
+Quelle est la vitesse de la lumière, environ ? | 300 000 km/s
+Combien d'os compte le squelette d'un adulte ? | 206
+Quelle unité mesure la tension électrique ? | Le volt
+À quelle température l'eau bout-elle au niveau de la mer ? | 100 °C
+
+[Célébrités ⭐]
+Quel est le vrai prénom de Lady Gaga ? | Stefani
+Quel acteur joue Jack dans « Titanic » ? | Leonardo DiCaprio
+Quelle actrice joue Rose dans « Titanic » ? | Kate Winslet
+Quel acteur joue « Mr. Bean » ? | Rowan Atkinson
+Quel acteur est célèbre pour « The Mask » et « Ace Ventura » ? | Jim Carrey
+Quel acteur, ancien gouverneur de Californie, a joué « Terminator » ? | Arnold Schwarzenegger
+Quel ancien catcheur devenu acteur est surnommé « The Rock » ? | Dwayne Johnson
+Quel acteur joue Wolverine dans les films « X-Men » ? | Hugh Jackman
+Quel acteur joue Deadpool ? | Ryan Reynolds
+Quel acteur joue le Joker dans « The Dark Knight » (2008) ? | Heath Ledger
+Quel acteur joue Forrest Gump ? | Tom Hanks
+Quelle actrice française joue Amélie Poulain ? | Audrey Tautou
+Quelle actrice française a reçu l'Oscar pour son rôle d'Édith Piaf dans « La Môme » ? | Marion Cotillard
+Quel acteur joue Obélix dans « Astérix et Obélix : Mission Cléopâtre » (2002) ? | Gérard Depardieu
+Quel humoriste joue avec Kad Merad dans « Bienvenue chez les Ch'tis » ? | Dany Boon
+Quel est le vrai prénom du youtubeur Squeezie ? | Lucas
+Qui a fondé l'entreprise SpaceX ? | Elon Musk
+Qui a fondé Amazon ? | Jeff Bezos
+Quelle star de la télé-réalité a épousé Kanye West en 2014 ? | Kim Kardashian
+Quelle chanteuse colombienne a chanté « Waka Waka » ? | Shakira
+Quel chanteur canadien a été découvert sur YouTube et a chanté « Baby » ? | Justin Bieber
+Quel chanteur jamaïcain est la grande icône du reggae ? | Bob Marley
+Quelle princesse britannique est morte dans un accident à Paris en 1997 ? | Diana
+Quel illusionniste a fait « disparaître » la statue de la Liberté à la télévision en 1983 ? | David Copperfield
+Quel chef écossais présente la version britannique de « Cauchemar en cuisine » ? | Gordon Ramsay
+Qui a écrit la saga « Harry Potter » ? | J. K. Rowling
+
+[Sport ⚽]
+Combien de joueurs une équipe de football a-t-elle sur le terrain ? | 11
+Combien de joueurs une équipe de basket a-t-elle sur le terrain ? | 5
+Combien de joueurs une équipe de volley-ball a-t-elle sur le terrain ? | 6
+Combien de temps dure un match de football, sans les prolongations ? | 90 minutes
+Quel pays a gagné la Coupe du monde de football 2018 ? | La France
+Quel pays a gagné la Coupe du monde de football 2022 ? | L'Argentine
+Quel joueur a été le meilleur buteur de la Coupe du monde 2022 ? | Kylian Mbappé
+Quel Français a marqué deux buts de la tête en finale de la Coupe du monde 1998 ? | Zinédine Zidane
+Quel footballeur portugais est surnommé « CR7 » ? | Cristiano Ronaldo
+Quels pays organisent ensemble la Coupe du monde 2026 avec le Mexique ? | Les États-Unis et le Canada / Canada et États-Unis
+Tous les combien d'années ont lieu les Jeux olympiques d'été ? | 4 ans
+Dans quelle ville ont eu lieu les Jeux olympiques d'été de 2024 ? | Paris
+Combien d'anneaux y a-t-il sur le drapeau olympique ? | 5
+Quel tennisman espagnol a gagné Roland-Garros 14 fois ? | Rafael Nadal
+Sur quelle surface se joue Roland-Garros ? | La terre battue
+Combien de points vaut un essai au rugby à XV ? | 5
+Quelle course cycliste se termine traditionnellement sur les Champs-Élysées ? | Le Tour de France
+Quel sprinteur jamaïcain a couru le 100 m en 9,58 secondes ? | Usain Bolt
+Quel nageur américain a gagné 23 médailles d'or olympiques ? | Michael Phelps
+Quel basketteur est surnommé « King James » ? | LeBron James
+Dans quel sport le Français Teddy Riner est-il champion ? | Le judo
+Quel pays a inventé le judo ? | Le Japon
+Combien de trous compte un parcours de golf classique ? | 18
+Dans quel sport utilise-t-on un volant ? | Le badminton
+Dans quel sport fait-on un « strike » en renversant les 10 quilles d'un coup ? | Le bowling
+Comment s'appelle la finale du championnat de football américain ? | Le Super Bowl
+Combien de sets faut-il gagner pour remporter un match masculin de Grand Chelem ? | 3
+Combien de minutes dure un round de boxe professionnelle masculine ? | 3
+En Formule 1, quel drapeau annonce la fin de la course ? | Le drapeau à damier / Damier
+Comment s'appelle le disque avec lequel on joue au hockey sur glace ? | Le palet
+
+[Histoire 🏛️]
+En quelle année a eu lieu la prise de la Bastille ? | 1789
+Qui a été sacré empereur des Français en 1804 ? | Napoléon Ier / Napoléon / Napoléon Bonaparte
+Quelle bataille de 1815 marque la défaite finale de Napoléon ? | Waterloo
+Quel roi de France était surnommé le « Roi-Soleil » ? | Louis XIV
+Quelle reine de France a été guillotinée en 1793 ? | Marie-Antoinette
+Quelle jeune femme a mené les armées françaises avant d'être brûlée à Rouen en 1431 ? | Jeanne d'Arc
+Quel roi des Francs a été couronné empereur en l'an 800 ? | Charlemagne
+En quelle année Christophe Colomb a-t-il atteint l'Amérique ? | 1492
+Quel navigateur a lancé en 1519 la première expédition autour du monde ? | Fernand de Magellan
+Comment s'appelait le navire des pèlerins arrivés en Amérique en 1620 ? | Le Mayflower
+Quelle civilisation a construit les pyramides de Gizeh ? | L'Égypte antique / Les Égyptiens
+Quel pharaon est célèbre pour son tombeau découvert presque intact en 1922 ? | Toutânkhamon
+Qui a été le premier empereur romain ? | Auguste
+Quelle cité romaine a été ensevelie par l'éruption du Vésuve en 79 ? | Pompéi
+Quel empire a fondé Gengis Khan ? | L'Empire mongol
+En quelle année a commencé la Première Guerre mondiale ? | 1914
+En quelle année s'est terminée la Seconde Guerre mondiale ? | 1945
+Qui a lancé l'Appel du 18 juin 1940 ? | Charles de Gaulle
+En quelle année les Françaises ont-elles voté pour la première fois ? | 1945
+Quel paquebot a coulé en 1912 après avoir heurté un iceberg ? | Le Titanic
+Quel monument a été construit pour l'Exposition universelle de 1889 à Paris ? | La tour Eiffel
+Qui a été le premier président des États-Unis ? | George Washington
+Quel président américain a aboli l'esclavage ? | Abraham Lincoln
+En quelle année l'homme a-t-il marché sur la Lune pour la première fois ? | 1969
+En quelle année est tombé le mur de Berlin ? | 1989
+Qui est devenu président de l'Afrique du Sud en 1994, après la fin de l'apartheid ? | Nelson Mandela
+Qui a écrit « Le Manifeste du parti communiste » avec Friedrich Engels ? | Karl Marx
+Quelle reine a régné sur le Royaume-Uni de 1952 à 2022 ? | Élisabeth II
+Dans quelle ville se trouvaient les tours jumelles détruites le 11 septembre 2001 ? | New York
+
+[Nature & animaux 🐾]
+Quel est le plus grand animal du monde ? | La baleine bleue / Baleine
+Quel est l'animal terrestre le plus rapide ? | Le guépard
+Quel est le plus grand félin du monde ? | Le tigre
+Quel est le plus grand des primates ? | Le gorille
+Quel est le seul mammifère capable de vraiment voler ? | La chauve-souris
+Combien de pattes a une araignée ? | 8
+Combien de pattes a un insecte ? | 6
+Combien de cœurs a une pieuvre ? | 3
+De quelle couleur est le sang d'une pieuvre ? | Bleu
+Combien de bosses a un dromadaire ? | 1
+Comment s'appelle le petit de la vache ? | Le veau
+Comment s'appelle le petit du cheval ? | Le poulain
+Quel animal est le symbole du WWF ? | Le panda géant / Le panda
+Que mange principalement le panda géant ? | Du bambou
+Sur quel continent vivent les kangourous à l'état sauvage ? | L'Océanie / L'Australie
+Quel oiseau qui ne vole pas vit en Antarctique ? | Le manchot empereur / Le manchot
+Quel oiseau pond les plus gros œufs ? | L'autruche
+Quel reptile change de couleur et a des yeux qui bougent séparément ? | Le caméléon
+Quel serpent est le plus long du monde ? | Le python réticulé / Python
+Quel insecte fabrique le miel ? | L'abeille
+Quel arbre donne les glands ? | Le chêne
+Combien de temps dure la gestation d'une éléphante, environ ? | 22 mois
+Comment appelle-t-on un animal qui mange de tout ? | Omnivore
+Quel animal est l'oiseau symbole de la France ? | Le coq
+Quelle est la plus haute montagne du monde ? | L'Everest
+Quel est le plus grand océan du monde ? | Le Pacifique
+Quel est le plus grand désert chaud du monde ? | Le Sahara
+Quel est le plus long fleuve de France ? | La Loire
+Combien de dents a un adulte, dents de sagesse comprises ? | 32
+
+[Culture générale 🧠]
+Qui a peint « La Joconde » ? | Léonard de Vinci
+Dans quel musée peut-on voir « La Joconde » ? | Le Louvre
+Qui a peint le plafond de la chapelle Sixtine ? | Michel-Ange
+Quel peintre néerlandais s'est coupé une partie de l'oreille ? | Vincent van Gogh
+Qui a sculpté « Le Penseur » ? | Auguste Rodin
+Qui a écrit « Les Misérables » ? | Victor Hugo
+Qui a écrit « Le Petit Prince » ? | Antoine de Saint-Exupéry
+Quel écrivain a imaginé « Vingt mille lieues sous les mers » ? | Jules Verne
+Qui a écrit « Roméo et Juliette » ? | William Shakespeare
+Quel auteur a écrit « Le Malade imaginaire » ? | Molière
+Qui a écrit la fable « Le Corbeau et le Renard » ? | Jean de La Fontaine
+Qui a écrit les contes « Cendrillon » et « Le Petit Chaperon rouge » publiés en 1697 ? | Charles Perrault
+Quel célèbre détective a été inventé par Arthur Conan Doyle ? | Sherlock Holmes
+Quel gentleman cambrioleur a été inventé par Maurice Leblanc ? | Arsène Lupin
+Comment s'appelle le chien de Tintin ? | Milou
+Comment s'appelle le petit chien d'Obélix ? | Idéfix
+Dans quelle région vit le village d'Astérix et Obélix ? | L'Armorique / La Bretagne
+Combien de jours compte une année bissextile ? | 366
+Combien y a-t-il de minutes dans une journée ? | 1 440
+Combien de zéros y a-t-il dans un million ? | 6
+Combien de côtés a un hexagone ? | 6
+En chiffres romains, que vaut « X » ? | 10
+Combien de couleurs compte-t-on traditionnellement dans un arc-en-ciel ? | 7
+Combien de cases a un échiquier ? | 64
+Quelle pièce du jeu d'échecs se déplace en « L » ? | Le cavalier
+Quelle est la capitale de l'Australie ? | Canberra
+Quelle langue parle-t-on au Brésil ? | Le portugais
+Quelle est la monnaie du Japon ? | Le yen
+Quel est le plus petit pays du monde ? | Le Vatican
+Dans quelle ville se trouve la statue de la Liberté ? | New York
+Quel pays a offert la statue de la Liberté aux États-Unis ? | La France
