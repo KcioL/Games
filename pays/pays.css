@@ -88,6 +88,11 @@
 .retour-ps.ko { color: #FF9AA8; }
 .suite-ps { display: flex; justify-content: center; flex-wrap: wrap; gap: 8px; }
 .suite-ps .btn[hidden] { display: none; }
+/* « Suivant » grisé pendant le passage automatique, avec une barre qui se remplit */
+#btn-suivant { position: relative; overflow: hidden; }
+#btn-suivant:disabled { background: var(--nuit-3); color: var(--brume); cursor: default; }
+#btn-suivant.auto::after { content: ""; position: absolute; left: 0; bottom: 0; height: 3px; width: 100%; background: var(--or); transform-origin: left; animation: remplit-ps 1.3s linear both; }
+@keyframes remplit-ps { from { transform: scaleX(0); } }
 
 /* ----- fin ----- */
 .fin-ps { text-align: center; padding: 10px 0; }

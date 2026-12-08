@@ -352,12 +352,15 @@ function afficherQuestion() {
   $('btn-passer').hidden = false;
   $('btn-suivant').hidden = true;
   $('btn-fiche').hidden = true;
+  // un tap lancé sur l'ancienne question (« Suivant ») ne doit pas répondre à la nouvelle
+  p.pretA = Date.now() + 600;
 }
 
 let minuteur = null;
 function repondre(ok, bouton) {
   const p = partie;
   if (!p || p.repondu) return;
+  if (bouton !== 'ecrit' && p.pretA && Date.now() < p.pretA) return;
   p.repondu = true;
   const q = p.q;
   clearTimeout(minuteur);
@@ -383,9 +386,20 @@ function repondre(ok, bouton) {
   $('btn-passer').hidden = true;
   $('btn-fiche').hidden = false;
   $('btn-suivant').hidden = false;
+  // bonne réponse : on passe tout seul à la suivante, le bouton est grisé (il se remplit en attendant)
+  $('btn-suivant').disabled = ok;
+  $('btn-suivant').classList.toggle('auto', ok);
   $('btn-suivant').textContent = (p.i >= p.longueur || (p.o.longueur === 'serie' && !p.jour && !ok)) ? 'Voir le résultat ›' : 'Suivant ›';
-  if (ok) minuteur = setTimeout(() => { if (partie === p && p.repondu && !$('fiche').open) questionSuivante(); }, 1300);
+  if (ok) minuteur = setTimeout(suiteAuto, 1300);
   else $('btn-suivant').focus({ preventScroll: true });
+}
+
+// la suite automatique (après une bonne réponse) ; si la fiche est ouverte, on attend qu'elle se ferme
+function suiteAuto() {
+  const p = partie;
+  if (!p || !p.repondu || p.fini || $('ecran-quiz').hidden) return;
+  if ($('fiche').open) { $('btn-suivant').disabled = false; $('btn-suivant').classList.remove('auto'); return; }
+  questionSuivante();
 }
 
 function sauverDefi() {
@@ -591,7 +605,7 @@ $('ecrire').addEventListener('submit', (e) => {
   const t = $('reponse').value.trim();
   if (!t) return;
   const ok = bonneReponse(t, q.reponses);
-  repondre(ok, null);
+  repondre(ok, 'ecrit');
   if (ok && normaliser(t) !== normaliser(q.solution)) $('retour').textContent += ` (« ${q.solution} »)`;
 });
 $('btn-menu').addEventListener('click', () => { montrer('menu'); afficherMenu(); });
@@ -601,7 +615,7 @@ $('btn-retour-explorer').addEventListener('click', () => { montrer('menu'); affi
 $('cherche').addEventListener('input', afficherExplorateur);
 $('tri').addEventListener('change', afficherExplorateur);
 document.addEventListener('keydown', (e) => { // Entrée : question suivante
-  if (e.key === 'Enter' && partie && partie.repondu && !$('ecran-quiz').hidden && !$('fiche').open) { e.preventDefault(); questionSuivante(); }
+  if (e.key === 'Enter' && partie && partie.repondu && !$('btn-suivant').disabled && !$('ecran-quiz').hidden && !$('fiche').open) { e.preventDefault(); questionSuivante(); }
 });
 
 // ---------- démarrage ----------
