@@ -413,50 +413,50 @@ Quelle est la vitesse de la lumière, environ ? | 300 000 km/s
 Combien d'os compte le squelette d'un adulte ? | 206
 Quelle unité mesure la tension électrique ? | Le volt
 À quelle température l'eau bout-elle au niveau de la mer ? | 100 °C
-Quelle est cette invention ? | Bobine Tesla / Bobine de Tesla | ?
-Quelle est cette invention ? | Machine à vapeur | ?
-Quelle est cette invention ? | Phonographe | ?
-Quelle est cette invention ? | Machine Enigma / Enigma | ?
-Quelle est cette invention ? | Télégraphe / Télégraphe Morse | ?
-Quelle est cette invention ? | Minitel | ?
-Quelle est cette invention ? | Presse à imprimer / Imprimerie | ?
-Quelle est cette invention ? | Montgolfière | ?
-Quelle est cette invention ? | Machine à écrire | ?
-Quelle est cette invention ? | Boussole | ?
-Quelle est cette invention ? | Microscope | ?
-Quelle est cette invention ? | Pile voltaïque / Pile de Volta | ?
-Quelle est cette invention ? | Walkman / Baladeur | ?
-Quelle est cette invention ? | Rubik's Cube | ?
-Quelle est cette invention ? | Boulier | ?
-Quelle est cette invention ? | Cinématographe | ?
-Quelle est cette invention ? | Machine à calculer de Pascal / Pascaline | ?
-Qui est cette personne ? | Albert Einstein | ?
-Qui est cette personne ? | Marie Curie | ?
-Qui est cette personne ? | Nikola Tesla | ?
-Qui est cette personne ? | Isaac Newton | ?
-Qui est cette personne ? | Thomas Edison | ?
-Qui est cette personne ? | Stephen Hawking | ?
-Qui est cette personne ? | Charles Darwin | ?
-Qui est cette personne ? | Galilée / Galileo Galilei | ?
-Qui est cette personne ? | Léonard de Vinci / Leonardo da Vinci | ?
-Qui est cette personne ? | Louis Pasteur | ?
-Qui est cette personne ? | Alan Turing | ?
-Qui est cette personne ? | Steve Jobs | ?
-Qui est cette personne ? | Bill Gates | ?
-Qui est cette personne ? | Thomas Pesquet | ?
-Qui est cette personne ? | Neil Armstrong | ?
-Qui est cette personne ? | Youri Gagarine / Yuri Gagarin | ?
-Quel est cet engin spatial ? | La Station spatiale internationale / ISS | ?
-Quel est cet engin spatial ? | Spoutnik / Spoutnik 1 / Sputnik | ?
-Quel est cet engin spatial ? | Le télescope Hubble / Hubble | ?
-Quel est cet engin spatial ? | Le rover Curiosity / Curiosity | ?
-Quelle est cette fusée ? | Saturn V / Saturne V | ?
-Quelle est cette fusée ? | Ariane 5 / Ariane | ?
-Quelle est cette planète ? | Saturne | ?
-Quelle est cette planète ? | Mars | ?
-Quelle est cette planète ? | Jupiter | ?
-Quelle est cette planète ? | Neptune | ?
-Quelle est cette molécule ? | L'ADN / La double hélice d'ADN | ?
+Quelle est cette invention ? | Bobine Tesla / Bobine de Tesla | bobine-tesla-7d34.webp
+Quelle est cette invention ? | Machine à vapeur | machine-a-vapeur-19a1.webp
+Quelle est cette invention ? | Phonographe | phonographe-0d3b.webp
+Quelle est cette invention ? | Machine Enigma / Enigma | machine-enigma-5601.webp
+Quelle est cette invention ? | Télégraphe / Télégraphe Morse | telegraphe-fc91.webp
+Quelle est cette invention ? | Minitel | minitel-5098.webp
+Quelle est cette invention ? | Presse à imprimer / Imprimerie | presse-a-imprimer-997b.webp
+Quelle est cette invention ? | Montgolfière | montgolfiere-8dbf.webp
+Quelle est cette invention ? | Machine à écrire | machine-a-ecrire-d0ed.webp
+Quelle est cette invention ? | Boussole | boussole-59de.webp
+Quelle est cette invention ? | Microscope | microscope-926e.webp
+Quelle est cette invention ? | Pile voltaïque / Pile de Volta | pile-voltaique-a860.webp
+Quelle est cette invention ? | Walkman / Baladeur | walkman-2a18.webp
+Quelle est cette invention ? | Rubik's Cube | rubik-s-cube-4a99.webp
+Quelle est cette invention ? | Boulier | boulier-5d4d.webp
+Quelle est cette invention ? | Cinématographe | cinematographe-60c4.webp
+Quelle est cette invention ? | Machine à calculer de Pascal / Pascaline | machine-a-calculer-de-pascal-01c9.webp
+Qui est cette personne ? | Albert Einstein | albert-einstein-8f4d.webp
+Qui est cette personne ? | Marie Curie | marie-curie-bac0.webp
+Qui est cette personne ? | Nikola Tesla | nikola-tesla-6ee1.webp
+Qui est cette personne ? | Isaac Newton | isaac-newton-4de5.webp
+Qui est cette personne ? | Thomas Edison | thomas-edison-01f6.webp
+Qui est cette personne ? | Stephen Hawking | stephen-hawking-a93b.webp
+Qui est cette personne ? | Charles Darwin | charles-darwin-1bde.webp
+Qui est cette personne ? | Galilée / Galileo Galilei | galilee-373f.webp
+Qui est cette personne ? | Léonard de Vinci / Leonardo da Vinci | leonard-de-vinci-a816.webp
+Qui est cette personne ? | Louis Pasteur | louis-pasteur-3efb.webp
+Qui est cette personne ? | Alan Turing | alan-turing-6164.webp
+Qui est cette personne ? | Steve Jobs | steve-jobs-f28d.webp
+Qui est cette personne ? | Bill Gates | bill-gates-cb0f.webp
+Qui est cette personne ? | Thomas Pesquet | thomas-pesquet-9b21.webp
+Qui est cette personne ? | Neil Armstrong | neil-armstrong-19e3.webp
+Qui est cette personne ? | Youri Gagarine / Yuri Gagarin | youri-gagarine-d734.webp
+Quel est cet engin spatial ? | La Station spatiale internationale / ISS | la-station-spatiale-internationale-e22e.webp
+Quel est cet engin spatial ? | Spoutnik / Spoutnik 1 / Sputnik | spoutnik-5998.webp
+Quel est cet engin spatial ? | Le télescope Hubble / Hubble | le-telescope-hubble-d459.webp
+Quel est cet engin spatial ? | Le rover Curiosity / Curiosity | le-rover-curiosity-7f67.webp
+Quelle est cette fusée ? | Saturn V / Saturne V | saturn-v-d18c.webp
+Quelle est cette fusée ? | Ariane 5 / Ariane | ariane-5-9a19.webp
+Quelle est cette planète ? | Saturne | saturne-266b.webp
+Quelle est cette planète ? | Mars | mars-4804.webp
+Quelle est cette planète ? | Jupiter | jupiter-72d8.webp
+Quelle est cette planète ? | Neptune | neptune-2971.webp
+Quelle est cette molécule ? | L'ADN / La double hélice d'ADN | l-adn-f5b2.webp
 
 [Célébrités ⭐]
 Quel est le vrai prénom de Lady Gaga ? | Stefani
