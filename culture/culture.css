@@ -132,3 +132,4 @@
 .revelee-cg strong { font-size: 1.5rem; line-height: 1.2; }
 .revelee-cg small { color: var(--brume); }
 @keyframes revele-cg { from { transform: scale(.94); opacity: 0; } }
+.ecrire-cg input:read-only { opacity: .6; cursor: default; }

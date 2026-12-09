@@ -171,7 +171,8 @@ function rendre() {
   if (nouvelle) { cleMinuteur = cle; departLocal = Date.now(); }
   const fin = etat.status === 'fin';
   $('fin').hidden = !fin || enRevue;
-  $('ecrire').hidden = true;
+  // le champ reste affiché pendant toute la partie (s'il disparaissait, le clavier du téléphone se fermerait)
+  $('ecrire').hidden = etat.status !== 'jeu' || (fin && enRevue);
   $('correction').hidden = true;
   $('revue').hidden = true;
   $('joueurs').hidden = true;
@@ -211,6 +212,11 @@ function rendre() {
     $('reponse-revelee').innerHTML = '';
     $('reponse-revelee').append(el('span', 'etiquette-rev', 'La réponse'), el('strong', '', typo(variantes[0])));
     if (variantes.length > 1) $('reponse-revelee').appendChild(el('small', '', `aussi : ${variantes.slice(1).join(' · ')}`));
+    // le champ reste là (et le clavier ouvert), mais on ne peut plus rien envoyer
+    $('reponse').readOnly = true;
+    $('reponse').value = '';
+    $('reponse').placeholder = 'Question suivante…';
+    $('ecrire').querySelector('button').disabled = true;
     $('info').className = `info-cg ${trouve ? 'ok' : 'ko'}`;
     $('info').textContent = trouve ? `✅ Trouvé · +${R.pointsReponse(etat, r).toLocaleString('fr-FR')} points` : '❌ Pas trouvé cette fois';
     const ul = $('mes-essais');
@@ -222,9 +228,14 @@ function rendre() {
   // le champ de réponse : on garde ce qui est en train d'être écrit
   $('ecrire').hidden = false;
   const champ = $('reponse');
-  if (nouvelle) { champ.value = ''; dernierEssai = ''; champ.focus({ preventScroll: true }); }
-  champ.disabled = trouve;
+  if (nouvelle) { champ.value = ''; dernierEssai = ''; }
+  // trouvé : le champ ne sert plus pour cette question, mais il garde le curseur (et le clavier reste ouvert)
+  champ.disabled = false;
+  champ.readOnly = trouve;
+  champ.placeholder = trouve ? 'Trouvé ! Attends la question suivante…' : 'Ta réponse…';
   $('ecrire').querySelector('button').disabled = trouve;
+  // nouvelle question : le curseur va tout seul dans le champ
+  if (nouvelle && document.activeElement !== champ) { champ.focus({ preventScroll: true }); requestAnimationFrame(() => champ.focus({ preventScroll: true })); }
   const info = $('info');
   info.className = 'info-cg';
   if (trouve) { info.textContent = `✅ Trouvé : « ${r.essais[r.essais.length - 1]} » · +${R.pointsReponse(etat, r).toLocaleString('fr-FR')} points`; info.classList.add('ok'); champ.value = ''; }
@@ -270,7 +281,7 @@ function rendreJoueurs(q) {
 
 $('ecrire').addEventListener('submit', (e) => {
   e.preventDefault();
-  if (!etat || etat.status !== 'jeu') return;
+  if (!etat || etat.status !== 'jeu' || etat.phase === 'reponse' || $('reponse').readOnly) return;
   const txt = $('reponse').value.trim();
   if (!txt) { $('reponse').focus(); return; }
   const q = etat.q;
