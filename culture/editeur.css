@@ -45,3 +45,8 @@
 .question-l .boutons { display: flex; gap: 2px; }
 .question-l .boutons button { border: 0; background: none; color: var(--brume); font-size: 1.05rem; cursor: pointer; padding: 6px; border-radius: 8px; }
 .question-l .boutons button:hover { background: var(--nuit-3); color: var(--papier); }
+
+.question-l .vignette.attente { background: rgba(242, 182, 50, .15); }
+.question-l .txt .a-completer { color: var(--or-clair); font-size: .8rem; }
+.filtre-attente { justify-self: start; border: 1px dashed var(--or); color: var(--or-clair); }
+.filtre-attente[hidden] { display: none; }

@@ -52,7 +52,7 @@ De quel jeu vidéo vient cette image ? | 7 Days to Die | 7-days-to-die-4938.webp
 De quel jeu vidéo vient cette image ? | A Way Out | a-way-out-d56f.webp
 De quel jeu vidéo vient cette image ? | Resident Evil / Biohazard | resident-evil-7a46.webp
 De quel jeu vidéo vient cette image ? | Outlast | outlast-407f.webp
-De quel jeu vidéo vient cette image ? | Project zomboid | project-zomboid-f476.webp
+De quel jeu vidéo vient cette image ? | Project Zomboid | project-zomboid-f476.webp
 De quel jeu vidéo vient cette image ? | Super Smash Bros / Smash Bros | super-smash-bros-4c57.webp
 De quel jeu vidéo vient cette image ? | Wii Sports Resort | wii-sport-resort-eaed.webp
 De quel jeu vidéo vient cette image ? | Wii Sports | wii-sport-c2b6.webp
@@ -271,39 +271,39 @@ Qui est ce personnage ? | Ragnar Lothbrok / Ragnar | ragnar-lothbrok-278a.webp
 De quelle série vient cette image ? | Game of Thrones / Le Trône de fer | game-og-thrones-25e3.webp
 De quel film vient cette image ? | Harry Potter | harry-potter-09c5.webp
 De quel film vient cette image ? | Forrest Gump | forest-gump-fd92.webp
-De quelle série vient cette image ? | The office | the-office-afb4.webp
-De quelle série vient cette image ? | Black mirror | black-mirror-57b2.webp
-De quelle série vient cette image ? | Stranger things | stranger-things-d65c.webp
+De quelle série vient cette image ? | The Office | the-office-afb4.webp
+De quelle série vient cette image ? | Black Mirror | black-mirror-57b2.webp
+De quelle série vient cette image ? | Stranger Things | stranger-things-d65c.webp
 De quelle série vient cette image ? | The Walking Dead | the-walking-dead-2ab1.webp
 De quelle série vient cette image ? | Prison Break | prison-break-70ba.webp
 De quelle série vient cette image ? | Peaky Blinders | peaky-blinders-d147.webp
-De quelle série vient cette image ? | Breaking bad | breaking-bad-cd28.webp
-De quel film vient cette image ? | Astérix et obélix : Mission Cléopatre | asterix-et-obelix-mission-cleopatre-bd62.webp
+De quelle série vient cette image ? | Breaking Bad | breaking-bad-cd28.webp
+De quel film vient cette image ? | Astérix et Obélix : Mission Cléopâtre / Mission Cléopâtre | asterix-et-obelix-mission-cleopatre-bd62.webp
 De quel film vient cette image ? | OSS 117 | oss-117-6f49.webp
-De quel film vient cette image ? | Il faut sauver le soldat Ryan | il-faut-sauver-le-soldat-ryan-fe07.webp
-De quel film vient cette image ? | Les affranchis | les-affranchis-453c.webp
-De quel film vient cette image ? | Fight club | fight-club-1298.webp
-De quel film vient cette image ? | Retour vers le futur | retour-vers-le-futur-b489.webp
+De quel film vient cette image ? | Il faut sauver le soldat Ryan / Saving Private Ryan | il-faut-sauver-le-soldat-ryan-fe07.webp
+De quel film vient cette image ? | Les Affranchis / Goodfellas | les-affranchis-453c.webp
+De quel film vient cette image ? | Fight Club | fight-club-1298.webp
+De quel film vient cette image ? | Retour vers le futur / Back to the Future | retour-vers-le-futur-b489.webp
 De quelle série vient cette image ? | Friends | friends-9e80.webp
 De quelle série vient cette image ? | Kaamelott | kaamelott-1ff8.webp
-De quelle série vient cette image ? | Malcolm | malcolm-1c80.webp
-De quelle série vient cette image ? | Les simpson | les-simpson-cf13.webp
+De quelle série vient cette image ? | Malcolm / Malcolm in the Middle | malcolm-1c80.webp
+De quelle série vient cette image ? | Les Simpson / The Simpsons | les-simpson-cf13.webp
 De quelle série vient cette image ? | South Park | south-park-e3c6.webp
-De quelle série vient cette image ? | Rick et Morty | rick-et-morty-35ae.webp
+De quelle série vient cette image ? | Rick et Morty / Rick and Morty | rick-et-morty-35ae.webp
 Qui est ce personnage ? | Walter White | walter-white-cb54.webp
 Qui est ce personnage ? | Thomas Shelby | thomas-shelby-bdc0.webp
 Qui est ce personnage ? | Jax Teller | jax-teller-c5f5.webp
-De quelle série vient cette image ? | Sons Of Anarchy | sons-of-anarchy-7163.webp
+De quelle série vient cette image ? | Sons of Anarchy / SOA | sons-of-anarchy-7163.webp
 Qui est ce personnage ? | Tyrion Lannister | tyrion-lannister-4f7b.webp
 Qui est ce personnage ? | Jon Snow | jon-snow-8e2f.webp
 Qui est ce personnage ? | Michael Scott | michael-scott-b46a.webp
 Qui est ce personnage ? | Merlin | merlin-7437.webp
 Qui est ce personnage ? | Sheldon Cooper | sheldon-cooper-2fdf.webp
-De quelle série vient cette image ? | The big bang theorie | the-big-bang-theorie-31d6.webp
+De quelle série vient cette image ? | The Big Bang Theory / TBBT | the-big-bang-theorie-31d6.webp
 Qui est ce personnage ? | Dewey | dewey-a5f5.webp
 Qui est ce personnage ? | Hal | hal-dfee.webp
-Qui est ce personnage ? | Eric Cartman | eric-cartman-16ae.webp
-Qui est ce personnage ? | Apu | apu-ad58.webp
+Qui est ce personnage ? | Eric Cartman / Cartman | eric-cartman-16ae.webp
+Qui est ce personnage ? | Apu / Apu Nahasapeemapetilon | apu-ad58.webp
 Qui est ce personnage ? | Rick Sanchez | rick-sanchez-2b36.webp
 
 [Musique 🎵]
@@ -338,47 +338,47 @@ Quelle chanteuse a sorti « Bad Guy » en 2019 ? | Billie Eilish
 Qui est cette personne ? | Elvis Presley | elvis-presley-b75e.webp
 Qui est cette personne ? | Michael Jackson | michael-jackson-8c73.webp
 Qui est cette personne ? | Freddie Mercury | freddie-mercury-891c.webp
-Qui est cette personne ? | Madona | madona-eba3.webp
+Qui est cette personne ? | Madonna | madona-eba3.webp
 Qui est cette personne ? | Whitney Houston | whitney-houston-038f.webp
 Qui est cette personne ? | Bob Marley | bob-marley-5a45.webp
 Qui est cette personne ? | Céline Dion | celine-dion-65e0.webp
 Qui est cette personne ? | Frank Sinatra | frank-sinatra-1a59.webp
 Qui est cette personne ? | Taylor Swift | taylor-swift-55fe.webp
-Qui est cette personne ? | The weekend | the-weekend-13ef.webp
-Qui est cette personne ? | Beyonce | beyonce-0efd.webp
+Qui est cette personne ? | The Weeknd | the-weekend-13ef.webp
+Qui est cette personne ? | Beyoncé | beyonce-0efd.webp
 Qui est cette personne ? | Rihanna | rihanna-38da.webp
 Qui est cette personne ? | Billie Eilish | billie-eilish-e4c4.webp
 Qui est cette personne ? | Adele | adele-82e4.webp
 Qui est cette personne ? | Bruno Mars | bruno-mars-f8e0.webp
-Qui est cette personne ? | Lady gaga | lady-gaga-1dfe.webp
+Qui est cette personne ? | Lady Gaga | lady-gaga-1dfe.webp
 Qui est cette personne ? | Ed Sheeran | ed-sheeran-4841.webp
 Qui est cette personne ? | Dua Lipa | dua-lipa-082a.webp
 Qui est cette personne ? | Eminem | eminem-5a70.webp
-Qui est cette personne ? | Sabrina Crapenter | sabrina-crapenter-854e.webp
+Qui est cette personne ? | Sabrina Carpenter | sabrina-crapenter-854e.webp
 Qui est cette personne ? | Kurt Cobain | kurt-cobain-bb2b.webp
 Qui est cette personne ? | Chester Bennington | chester-bennington-f585.webp
 Qui est cette personne ? | Ozzy Osbourne | ozzy-osbourne-6f64.webp
 Qui est cette personne ? | Corey Taylor | corey-taylor-f89b.webp
 Qui est cette personne ? | James Hetfield | james-hetfield-3ccb.webp
-Quel est ce groupe ? | Systeme of a down | systeme-of-a-down-652a.webp
+Quel est ce groupe ? | System of a Down / SOAD | systeme-of-a-down-652a.webp
 Quel est ce groupe ? | Slipknot | slipknot-96c4.webp
 Qui est cette personne ? | Johnny Hallyday | johnny-hallyday-0087.webp
 Qui est cette personne ? | Charles Aznavour | charles-aznavour-3c06.webp
-Qui est cette personne ? | Jean-Jacques Goldman | jean-jacques-goldman-57cc.webp
+Qui est cette personne ? | Jean-Jacques Goldman / Goldman | jean-jacques-goldman-57cc.webp
 Qui est cette personne ? | Daniel Balavoine | daniel-balavoine-1f0f.webp
 Qui est cette personne ? | Serge Gainsbourg | serge-gainsbourg-c7ee.webp
-Quel est ce groupe ? | AC/DC | ac-dc-361d.webp
-Quel est ce groupe ? | Guns N' Roses | guns-n-roses-d5d4.webp
-Quel est ce groupe ? | Red Hot Chili Peppers | red-hot-chili-peppers-090d.webp
+Quel est ce groupe ? | AC/DC / ACDC | ac-dc-361d.webp
+Quel est ce groupe ? | Guns N' Roses / Guns and Roses / GNR | guns-n-roses-d5d4.webp
+Quel est ce groupe ? | Red Hot Chili Peppers / RHCP | red-hot-chili-peppers-090d.webp
 Quel est ce groupe ? | Metallica | metallica-93d6.webp
 Quel est ce groupe ? | Iron Maiden | iron-maiden-cb2d.webp
-Quel est ce groupe ? | Linkin park | linkin-park-c61c.webp
+Quel est ce groupe ? | Linkin Park | linkin-park-c61c.webp
 Quel est ce groupe ? | Rammstein | rammstein-8b4f.webp
 Quel est ce groupe ? | Disturbed | disturbed-6e84.webp
 Quel est ce groupe ? | Motionless in white | motionless-in-white-05d0.webp
 Quel est ce groupe ? | Slaughter to Prevail | slaughter-to-prevail-5866.webp
 Quel est ce groupe ? | Three Days Grace | three-days-grace-e50a.webp
-Quel est ce groupe ? | The Offsprings | the-offsprings-8d9b.webp
+Quel est ce groupe ? | The Offspring | the-offsprings-8d9b.webp
 Quel est ce groupe ? | Sum 41 | sum-41-5b44.webp
 
 [Inventions & sciences 🔬]
@@ -413,6 +413,50 @@ Quelle est la vitesse de la lumière, environ ? | 300 000 km/s
 Combien d'os compte le squelette d'un adulte ? | 206
 Quelle unité mesure la tension électrique ? | Le volt
 À quelle température l'eau bout-elle au niveau de la mer ? | 100 °C
+Quelle est cette invention ? | Bobine Tesla / Bobine de Tesla | ?
+Quelle est cette invention ? | Machine à vapeur | ?
+Quelle est cette invention ? | Phonographe | ?
+Quelle est cette invention ? | Machine Enigma / Enigma | ?
+Quelle est cette invention ? | Télégraphe / Télégraphe Morse | ?
+Quelle est cette invention ? | Minitel | ?
+Quelle est cette invention ? | Presse à imprimer / Imprimerie | ?
+Quelle est cette invention ? | Montgolfière | ?
+Quelle est cette invention ? | Machine à écrire | ?
+Quelle est cette invention ? | Boussole | ?
+Quelle est cette invention ? | Microscope | ?
+Quelle est cette invention ? | Pile voltaïque / Pile de Volta | ?
+Quelle est cette invention ? | Walkman / Baladeur | ?
+Quelle est cette invention ? | Rubik's Cube | ?
+Quelle est cette invention ? | Boulier | ?
+Quelle est cette invention ? | Cinématographe | ?
+Quelle est cette invention ? | Machine à calculer de Pascal / Pascaline | ?
+Qui est cette personne ? | Albert Einstein | ?
+Qui est cette personne ? | Marie Curie | ?
+Qui est cette personne ? | Nikola Tesla | ?
+Qui est cette personne ? | Isaac Newton | ?
+Qui est cette personne ? | Thomas Edison | ?
+Qui est cette personne ? | Stephen Hawking | ?
+Qui est cette personne ? | Charles Darwin | ?
+Qui est cette personne ? | Galilée / Galileo Galilei | ?
+Qui est cette personne ? | Léonard de Vinci / Leonardo da Vinci | ?
+Qui est cette personne ? | Louis Pasteur | ?
+Qui est cette personne ? | Alan Turing | ?
+Qui est cette personne ? | Steve Jobs | ?
+Qui est cette personne ? | Bill Gates | ?
+Qui est cette personne ? | Thomas Pesquet | ?
+Qui est cette personne ? | Neil Armstrong | ?
+Qui est cette personne ? | Youri Gagarine / Yuri Gagarin | ?
+Quel est cet engin spatial ? | La Station spatiale internationale / ISS | ?
+Quel est cet engin spatial ? | Spoutnik / Spoutnik 1 / Sputnik | ?
+Quel est cet engin spatial ? | Le télescope Hubble / Hubble | ?
+Quel est cet engin spatial ? | Le rover Curiosity / Curiosity | ?
+Quelle est cette fusée ? | Saturn V / Saturne V | ?
+Quelle est cette fusée ? | Ariane 5 / Ariane | ?
+Quelle est cette planète ? | Saturne | ?
+Quelle est cette planète ? | Mars | ?
+Quelle est cette planète ? | Jupiter | ?
+Quelle est cette planète ? | Neptune | ?
+Quelle est cette molécule ? | L'ADN / La double hélice d'ADN | ?
 
 [Célébrités ⭐]
 Quel est le vrai prénom de Lady Gaga ? | Stefani
@@ -463,14 +507,14 @@ Qui est cette personne ? | Ryan Gosling | ryan-gosling-ddd7.webp
 Qui est cette personne ? | Chris Hemsworth | chris-hemsworth-36fc.webp
 Qui est cette personne ? | Cillian Murphy | cillian-murphy-2cc6.webp
 Qui est cette personne ? | Michael B. Jordan | michael-b-jordan-fd55.webp
-Qui est cette personne ? | Leonardo Di Caprio | leonardo-di-caprio-64d1.webp
+Qui est cette personne ? | Leonardo DiCaprio | leonardo-di-caprio-64d1.webp
 Qui est cette personne ? | Brad Pitt | brad-pitt-034b.webp
 Qui est cette personne ? | Keanu Reeves | keanu-reeves-0080.webp
 Qui est cette personne ? | Tom Cruise | tom-cruise-bdb5.webp
-Qui est cette personne ? | Johnny depp | johnny-depp-bfd0.webp
+Qui est cette personne ? | Johnny Depp | johnny-depp-bfd0.webp
 Qui est cette personne ? | Tom Hardy | tom-hardy-2bcb.webp
 Qui est cette personne ? | Chris Evans | chris-evans-c6ba.webp
-Qui est cette personne ? | Robert Downey Jr. | robert-downey-jr-e735.webp
+Qui est cette personne ? | Robert Downey Jr. / RDJ | robert-downey-jr-e735.webp
 
 [Sport ⚽]
 Combien de joueurs une équipe de football a-t-elle sur le terrain ? | 11
@@ -503,6 +547,64 @@ Combien de sets faut-il gagner pour remporter un match masculin de Grand Chelem 
 Combien de minutes dure un round de boxe professionnelle masculine ? | 3
 En Formule 1, quel drapeau annonce la fin de la course ? | Le drapeau à damier / Damier
 Comment s'appelle le disque avec lequel on joue au hockey sur glace ? | Le palet
+Qui est cette personne ? | Lionel Messi | ?
+Qui est cette personne ? | Cristiano Ronaldo / CR7 | ?
+Qui est cette personne ? | Kylian Mbappé | ?
+Qui est cette personne ? | Zinédine Zidane / Zizou | ?
+Qui est cette personne ? | Pelé | ?
+Qui est cette personne ? | Diego Maradona | ?
+Qui est cette personne ? | Ronaldinho | ?
+Qui est cette personne ? | Neymar | ?
+Qui est cette personne ? | Usain Bolt | ?
+Qui est cette personne ? | Michael Jordan | ?
+Qui est cette personne ? | LeBron James | ?
+Qui est cette personne ? | Kobe Bryant | ?
+Qui est cette personne ? | Victor Wembanyama / Wemby | ?
+Qui est cette personne ? | Tony Parker | ?
+Qui est cette personne ? | Roger Federer | ?
+Qui est cette personne ? | Rafael Nadal | ?
+Qui est cette personne ? | Novak Djokovic | ?
+Qui est cette personne ? | Serena Williams | ?
+Qui est cette personne ? | Teddy Riner | ?
+Qui est cette personne ? | Antoine Dupont | ?
+Qui est cette personne ? | Léon Marchand | ?
+Qui est cette personne ? | Simone Biles | ?
+Qui est cette personne ? | Mohamed Ali / Muhammad Ali / Cassius Clay | ?
+Qui est cette personne ? | Mike Tyson | ?
+Qui est cette personne ? | Conor McGregor | ?
+Qui est cette personne ? | Lewis Hamilton | ?
+Qui est cette personne ? | Ayrton Senna | ?
+Qui est cette personne ? | Michael Schumacher | ?
+Qui est cette personne ? | Tiger Woods | ?
+Quel est ce stade ? | Le Stade de France | ?
+Quel est ce stade ? | Le Parc des Princes | ?
+Quel est ce stade ? | Le Vélodrome / Orange Vélodrome | ?
+Quel est ce stade ? | Le Camp Nou | ?
+Quel est ce stade ? | Le Santiago Bernabéu / Bernabéu | ?
+Quel est ce stade ? | Le Maracanã | ?
+Quel est ce stade ? | Wembley | ?
+Quel est ce trophée ? | La Coupe du monde de football / Coupe du monde | ?
+Quel est ce trophée ? | Le Ballon d'or | ?
+Quel est ce trophée ? | La Ligue des champions / Coupe aux grandes oreilles | ?
+Quel est ce trophée ? | Le bouclier de Brennus / Brennus | ?
+Quel est ce trophée ? | La coupe Stanley / Stanley Cup | ?
+De quel club est ce logo ? | Paris Saint-Germain / PSG | ?
+De quel club est ce logo ? | Olympique de Marseille / OM | ?
+De quel club est ce logo ? | Olympique lyonnais / OL / Lyon | ?
+De quel club est ce logo ? | Real Madrid | ?
+De quel club est ce logo ? | FC Barcelone / Barça / Barcelone | ?
+De quel club est ce logo ? | Manchester United / Man United | ?
+De quel club est ce logo ? | Bayern Munich / Bayern | ?
+De quel club est ce logo ? | Juventus / Juve | ?
+De quel club est ce logo ? | Los Angeles Lakers / Lakers | ?
+De quel club est ce logo ? | Chicago Bulls / Bulls | ?
+Quel est ce sport ? | Le curling | ?
+Quel est ce sport ? | Le cricket | ?
+Quel est ce sport ? | Le water-polo | ?
+Quel est ce sport ? | L'escrime | ?
+Quel est ce sport ? | Le biathlon | ?
+Quel est ce sport ? | La pelote basque | ?
+Quel est ce sport ? | Le sepak takraw | ?
 
 [Histoire 🏛️]
 En quelle année a eu lieu la prise de la Bastille ? | 1789
@@ -534,6 +636,50 @@ Qui est devenu président de l'Afrique du Sud en 1994, après la fin de l'aparth
 Qui a écrit « Le Manifeste du parti communiste » avec Friedrich Engels ? | Karl Marx
 Quelle reine a régné sur le Royaume-Uni de 1952 à 2022 ? | Élisabeth II
 Dans quelle ville se trouvaient les tours jumelles détruites le 11 septembre 2001 ? | New York
+Qui est cette personne ? | Napoléon Bonaparte / Napoléon | ?
+Qui est cette personne ? | Charles de Gaulle | ?
+Qui est cette personne ? | Louis XIV / Le Roi-Soleil | ?
+Qui est cette personne ? | Jules César | ?
+Qui est cette personne ? | Cléopâtre | ?
+Qui est cette personne ? | Jeanne d'Arc | ?
+Qui est cette personne ? | Marie-Antoinette | ?
+Qui est cette personne ? | Henri IV | ?
+Qui est cette personne ? | François Ier | ?
+Qui est cette personne ? | Abraham Lincoln | ?
+Qui est cette personne ? | Winston Churchill | ?
+Qui est cette personne ? | Nelson Mandela | ?
+Qui est cette personne ? | Martin Luther King | ?
+Qui est cette personne ? | Gandhi / Mahatma Gandhi | ?
+Qui est cette personne ? | John F. Kennedy / JFK / Kennedy | ?
+Qui est cette personne ? | Simone Veil | ?
+Qui est cette personne ? | Joséphine Baker | ?
+Qui est cette personne ? | Rosa Parks | ?
+Qui est cette personne ? | Élisabeth II / Elizabeth II | ?
+Qui est cette personne ? | Christophe Colomb | ?
+Qui est cette personne ? | Vercingétorix | ?
+Quel est ce monument ? | Le Colisée | ?
+Quel est ce monument ? | Le Parthénon | ?
+Quel est ce monument ? | La Grande Muraille de Chine / Grande Muraille | ?
+Quel est ce monument ? | Le Machu Picchu | ?
+Quel est ce monument ? | Stonehenge | ?
+Quel est ce monument ? | Le Taj Mahal | ?
+Quel est ce monument ? | Le Mont-Saint-Michel | ?
+Quel est ce monument ? | Le château de Versailles / Versailles | ?
+Quel est ce monument ? | L'Arc de triomphe | ?
+Quel est ce monument ? | La tour de Pise | ?
+Quel est ce monument ? | Pétra | ?
+Quel est ce monument ? | Angkor Vat / Angkor Wat | ?
+Quel est ce monument ? | Le Sphinx de Gizeh / Le Sphinx | ?
+Quel est ce monument ? | Chichén Itzá | ?
+Quel est ce monument ? | Le Kremlin | ?
+Quel est ce monument ? | Big Ben | ?
+Quel événement montre cette photo ? | Le premier pas sur la Lune / Apollo 11 | ?
+Quel événement montre cette photo ? | La chute du mur de Berlin | ?
+Quel événement montre cette photo ? | Le débarquement de Normandie / D-Day / Le Débarquement | ?
+Quel est ce tableau ? | La Liberté guidant le peuple | ?
+Quel est ce tableau ? | Le Radeau de la Méduse | ?
+Quel est ce tableau ? | Le Sacre de Napoléon | ?
+Quelle est cette œuvre ? | La tapisserie de Bayeux | ?
 
 [Nature & animaux 🐾]
 Quel est le plus grand animal du monde ? | La baleine bleue / Baleine

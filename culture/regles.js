@@ -21,6 +21,7 @@ export const PAUSE_REPONSE = 3500; // ms pendant lesquels la réponse reste affi
 // ---------- le fichier des questions ----------
 // [Catégorie]  puis  question | bonne réponse | image (facultatif)
 // (plusieurs réponses acceptées : « Son Goku / Goku »)
+// « | ? » à la place de l'image : une question qui attend son image (elle ne sort pas en jeu tant qu'il n'y en a pas)
 export function lireQuestions(texte) {
   const cats = [];
   let cat = null;
@@ -32,7 +33,9 @@ export function lireQuestions(texte) {
     const morceaux = ligne.split('|').map((x) => x.trim());
     if (!cat || morceaux.length < 2 || !morceaux[0] || !morceaux[1]) return;
     const fin = morceaux[morceaux.length - 1];
-    cat.questions.push({ t: morceaux[0], r: morceaux[1], img: morceaux.length > 2 && EST_IMAGE.test(fin) ? fin : '' });
+    const q = { t: morceaux[0], r: morceaux[1], img: morceaux.length > 2 && EST_IMAGE.test(fin) ? fin : '' };
+    if (morceaux.length > 2 && fin === '?') q.attente = true;
+    cat.questions.push(q);
   });
   return cats.filter((c) => c.questions.length);
 }
@@ -41,7 +44,7 @@ export function ecrireQuestions(cats, entete = '') {
   const lignes = [entete.trim(), ''];
   cats.forEach((c) => {
     lignes.push(`[${c.nom}]`);
-    c.questions.forEach((q) => lignes.push([q.t, q.r, ...(q.img ? [q.img] : [])].join(' | ')));
+    c.questions.forEach((q) => lignes.push([q.t, q.r, ...(q.img ? [q.img] : q.attente ? ['?'] : [])].join(' | ')));
     lignes.push('');
   });
   return lignes.join('\n').replace(/^\n+/, '');
@@ -175,7 +178,9 @@ function melanger(l, alea = Math.random) {
 // n questions des catégories choisies, mélangées et réparties entre les catégories
 export function tirerQuestions(cats, noms, n, dejaVues = new Set(), alea = Math.random) {
   const ambigus = motsAmbigus(cats);
-  const choisies = cats.filter((c) => !noms || !noms.length || noms.includes(c.nom));
+  // les questions qui attendent encore leur image ne sortent pas
+  const jouables = cats.map((c) => ({ ...c, questions: c.questions.filter((q) => !q.attente) })).filter((c) => c.questions.length);
+  const choisies = jouables.filter((c) => !noms || !noms.length || noms.includes(c.nom));
   const piles = melanger(choisies, alea).map((c) => {
     const neuves = c.questions.filter((q) => !dejaVues.has(q.t + q.r));
     return { c, pile: melanger(neuves.length >= Math.min(3, c.questions.length) ? neuves : c.questions, alea) };

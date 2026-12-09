@@ -75,7 +75,8 @@ $('btn-toutes').addEventListener('click', () => {
 
 $('btn-creer').disabled = true;
 fetch('questions.txt', { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new Error('questions'); return r.text(); }).then((t) => {
-  CATS = R.lireQuestions(t);
+  // (les questions qui attendent leur image ne comptent pas)
+  CATS = R.lireQuestions(t).map((c) => ({ ...c, questions: c.questions.filter((q) => !q.attente) })).filter((c) => c.questions.length);
   afficherCategories();
   $('btn-local').disabled = false;
   $('btn-creer').disabled = false;

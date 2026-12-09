@@ -12,7 +12,8 @@ const TAILLE_MAX = 900;
 
 let entete = '';           // les commentaires du début du fichier
 let base = new Set();      // les questions du fichier du site (pour savoir ce qui a changé)
-let baseTextes = new Set();
+let baseIds = new Set();      // question + réponse (beaucoup de questions ont le même texte, « Qui est ce personnage ? »)
+const ident = (q) => `${q.t}\u0001${q.r}`;
 let cats = [];             // les catégories en cours de modification
 let images = new Map();    // nouvelles images : nom -> Blob
 let supprimees = 0;
@@ -21,7 +22,7 @@ let edition = null;        // { c, q } : la question en cours de modification
 let imageForm = null;      // { nom, blob?, url }
 let attente = [];          // images glissées en plusieurs d'un coup, à traiter l'une après l'autre
 
-const cle = (q) => [q.t, q.r, q.img || ''].join('|');
+const cle = (q) => [q.t, q.r, q.img || '', q.attente ? '?' : ''].join('|');
 
 // ---------- brouillon (IndexedDB : les images y tiennent sans problème) ----------
 function bd() {
@@ -59,7 +60,7 @@ async function effacerBrouillon() {
   try { texte = await (await fetch('questions.txt', { cache: 'no-cache' })).text(); } catch (e) { $('erreur').textContent = 'Impossible de lire questions.txt : tu peux quand même ajouter des questions.'; }
   entete = texte.split(/\r?\n/).filter((l, i, t) => l.trim().startsWith('#') && t.slice(0, i).every((x) => !x.trim().startsWith('['))).join('\n');
   const duSite = lireQuestions(texte);
-  duSite.forEach((c) => c.questions.forEach((q) => { base.add(cle(q)); baseTextes.add(q.t); }));
+  duSite.forEach((c) => c.questions.forEach((q) => { base.add(cle(q)); baseIds.add(ident(q)); }));
   source = texte;
   const b = await lireBrouillon();
   if (b && b.cats && b.cats.length && b.source === texte) {
@@ -71,11 +72,11 @@ async function effacerBrouillon() {
     // le fichier du site a changé depuis (mise à jour envoyée, ou modifié à la main) :
     // on repart du site et on garde seulement les questions ajoutées ici qui n'y sont pas encore
     cats = duSite;
-    const avant = new Set(lireQuestions(b.source || '').flatMap((c) => c.questions.map((q) => q.t)));
+    const avant = new Set(lireQuestions(b.source || '').flatMap((c) => c.questions.map(ident)));
     const imgs = new Map(b.images || []);
     let gardees = 0;
     b.cats.forEach((c) => c.questions.forEach((q) => {
-      if (avant.has(q.t) || baseTextes.has(q.t)) return;
+      if (avant.has(ident(q)) || baseIds.has(ident(q))) return;
       let cat = cats.find((x) => x.nom === c.nom);
       if (!cat) { cat = { nom: c.nom, questions: [] }; cats.push(cat); }
       cat.questions.push(q);
@@ -187,6 +188,7 @@ $('btn-ajouter').addEventListener('click', () => {
   const q = { ...f, img };
   if (edition) {
     const ancienne = cats[edition.c].questions[edition.q];
+    if (ancienne.attente && !img) q.attente = true; // toujours pas d'image : elle reste « à compléter »
     if (ancienne.img && ancienne.img !== img && images.has(ancienne.img)) images.delete(ancienne.img);
     cats[edition.c].questions.splice(edition.q, 1);
     if (cats[edition.c] === cat) cat.questions.splice(edition.q, 0, q); else cat.questions.push(q);
@@ -219,7 +221,7 @@ function modifier(c, k) {
   $('bonne').value = q.r;
   imageForm = q.img ? { nom: q.img, url: urlImage(q.img) } : null;
   montrerImage();
-  $('titre-form').textContent = 'Modifier la question';
+  $('titre-form').textContent = q.attente ? '🖼️ Ajoute l\'image de cette question' : 'Modifier la question';
   $('btn-ajouter').textContent = 'Enregistrer';
   $('btn-annuler').hidden = false;
   $('bloc-form').scrollIntoView({ behavior: 'smooth' });
@@ -239,25 +241,28 @@ function supprimer(c, k) {
 
 // ---------- la liste ----------
 $('cherche').addEventListener('input', rendreListe);
+let seulementAttente = false;
+$('filtre-attente').addEventListener('click', () => { seulementAttente = !seulementAttente; rendreListe(); });
 function rendreListe() {
   const t = $('cherche').value.trim().toLowerCase();
   const zone = $('liste');
   zone.innerHTML = '';
   let total = 0;
   cats.forEach((c, ci) => {
-    const qs = c.questions.map((q, k) => [q, k]).filter(([q]) => !t || [q.t, q.r].some((x) => x.toLowerCase().includes(t)));
+    const qs = c.questions.map((q, k) => [q, k]).filter(([q]) => (!t || [q.t, q.r].some((x) => x.toLowerCase().includes(t))) && (!seulementAttente || q.attente));
     total += c.questions.length;
     if (!qs.length) return;
     zone.appendChild(el('h3', 'cat-titre', `${c.nom} · ${c.questions.length}`));
     // les dernières ajoutées en haut
     qs.reverse().forEach(([q, k]) => {
-      const nouvelle = !baseTextes.has(q.t);
+      const nouvelle = !baseIds.has(ident(q));
       const ligne = el('div', `question-l${nouvelle ? ' nouvelle' : !base.has(cle(q)) ? ' modifiee' : ''}`);
       let v;
-      if (q.img) { v = el('img', 'vignette'); v.src = urlImage(q.img); v.alt = ''; v.loading = 'lazy'; } else v = el('span', 'vignette', '❓');
+      if (q.img) { v = el('img', 'vignette'); v.src = urlImage(q.img); v.alt = ''; v.loading = 'lazy'; } else v = el('span', `vignette${q.attente ? ' attente' : ''}`, q.attente ? '🖼️' : '❓');
       const txt = el('div', 'txt');
       txt.append(el('strong', '', q.t));
       txt.appendChild(el('span', 'ok', `✅ ${q.r}`));
+      if (q.attente) txt.appendChild(el('span', 'a-completer', '🖼️ image à ajouter : ✏️ puis glisse l\'image (pas encore dans le jeu)'));
       const boutons = el('div', 'boutons');
       const m = el('button', '', '✏️'); m.title = 'Modifier'; m.addEventListener('click', () => modifier(ci, k));
       const s = el('button', '', '🗑️'); s.title = 'Supprimer'; s.addEventListener('click', () => supprimer(ci, k));
@@ -267,12 +272,15 @@ function rendreListe() {
     });
   });
   $('compte').textContent = `(${total})`;
+  const nbAttente = cats.reduce((n, c) => n + c.questions.filter((q) => q.attente).length, 0);
+  $('filtre-attente').hidden = !nbAttente && !seulementAttente;
+  $('filtre-attente').textContent = seulementAttente ? '← Toutes les questions' : `🖼️ Questions qui attendent leur image (${nbAttente})`;
   majResume();
 }
 function changements() {
   let ajoutees = 0;
   let modifiees = 0;
-  cats.forEach((c) => c.questions.forEach((q) => { if (!baseTextes.has(q.t)) ajoutees += 1; else if (!base.has(cle(q))) modifiees += 1; }));
+  cats.forEach((c) => c.questions.forEach((q) => { if (!baseIds.has(ident(q))) ajoutees += 1; else if (!base.has(cle(q))) modifiees += 1; }));
   return { ajoutees, modifiees };
 }
 function majResume() {
