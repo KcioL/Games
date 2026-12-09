@@ -6,6 +6,7 @@
 import { $, el, toast, initSalon, initRegles } from '../commun/salon.js';
 import { badgeDefaites, surveillerDefaites } from '../commun/dernier.js';
 import { boutonPseudo } from '../commun/pseudo.js';
+import { decompte, enDecompte } from '../commun/decompte.js';
 import * as R from './regles.js';
 
 const CLE = 'jeux-vol:culture';
@@ -142,6 +143,7 @@ const faites = new Set(); // chaque action automatique n'est demandée qu'une fo
 const uneFois = (nom) => { const k = `${cleMinuteur}:${nom}`; if (faites.has(k)) return false; faites.add(k); return true; };
 setInterval(() => {
   if (!etat || etat.status !== 'jeu' || $('jeu').hidden) return;
+  if (Date.now() < departLocal) { $('temps').style.width = '100%'; $('temps').classList.remove('presse'); return; } // compte à rebours
   const total = etat.duree * 1000;
   const ecoule = Date.now() - departLocal;
   const reste = Math.max(0, total - ecoule);
@@ -169,7 +171,12 @@ function rendre() {
   if (!etat) return;
   const cle = `${etat.partie}-${etat.q}-${etat.status}-${etat.phase}`;
   const nouvelle = cle !== cleMinuteur;
-  if (nouvelle) { cleMinuteur = cle; departLocal = Date.now(); }
+  if (nouvelle) {
+    cleMinuteur = cle;
+    departLocal = Date.now();
+    // une nouvelle partie (ou « Rejouer ») : 3, 2, 1… et le chrono ne part qu'après
+    if (etat.status === 'jeu' && etat.q === 0 && etat.phase === 'question') departLocal = decompte(`${etat.createdAt || ''}-${etat.partie}`);
+  }
   const fin = etat.status === 'fin';
   $('fin').hidden = !fin || enRevue;
   // le champ reste affiché pendant toute la partie (s'il disparaissait, le clavier du téléphone se fermerait)
@@ -283,6 +290,7 @@ function rendreJoueurs(q) {
 $('ecrire').addEventListener('submit', (e) => {
   e.preventDefault();
   if (!etat || etat.status !== 'jeu' || etat.phase === 'reponse' || $('reponse').readOnly) return;
+  if (enDecompte()) return;
   const txt = $('reponse').value.trim();
   if (!txt) { $('reponse').focus(); return; }
   const q = etat.q;

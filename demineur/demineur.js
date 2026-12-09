@@ -1,5 +1,6 @@
 import { $, el, toast, initSalon, initRegles } from '../commun/salon.js';
 import { badgeDefaites, surveillerDefaites } from '../commun/dernier.js';
+import { decompte } from '../commun/decompte.js';
 import * as R from './regles.js';
 
 let etat = null;
@@ -304,10 +305,19 @@ $('btn-rejouer').addEventListener('click', () => {
 $('btn-voir').addEventListener('click', () => { finMasquee = true; $('fin').hidden = true; });
 
 // ---------- Affichage ----------
+const departsPrevus = new Set();
 function rendre() {
   if (!etat || !etat.players[maPlace] || !etat.grille) return;
   // course : mon chrono part quand la grille s'affiche chez moi
-  if (course() && etat.status === 'jeu' && moi().etat === 'jeu' && !moi().debut) agir((s) => R.commencer(s, maPlace));
+  // (après un compte à rebours 3, 2, 1 : tout le monde part en même temps)
+  if (course() && etat.status === 'jeu' && moi().etat === 'jeu' && !moi().debut) {
+    const cle = `${etat.createdAt || ''}-${etat.partie || 0}-${maPlace}`;
+    if (!departsPrevus.has(cle)) {
+      departsPrevus.add(cle);
+      const fin = decompte(cle, 'La course commence…');
+      setTimeout(() => agir((s) => R.commencer(s, maPlace)), Math.max(0, fin - Date.now()));
+    }
+  }
   if (!precedent) derniereAction = -1;
   construireGrille();
   rendreGrille();

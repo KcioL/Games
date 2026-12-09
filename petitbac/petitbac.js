@@ -1,6 +1,7 @@
 import { $, el, toast, initSalon, initRegles } from '../commun/salon.js';
 import * as R from './regles.js';
 import { texteDefaites, surveillerDefaites } from '../commun/dernier.js';
+import { decompte } from '../commun/decompte.js';
 
 let etat = null;
 let maPlace = 0;
@@ -81,7 +82,7 @@ setInterval(() => {
   if (duree && !etat.stop && maintenant - debutLocal > duree) agir((s) => (s.status === 'jeu' && s.partie === etat.partie && s.manche === etat.manche ? R.stop(s, -1) : false));
   if (!etat.stop) {
     if (duree) {
-      const reste = Math.max(0, Math.ceil((duree - (maintenant - debutLocal)) / 1000));
+      const reste = Math.max(0, Math.min(duree / 1000, Math.ceil((duree - (maintenant - debutLocal)) / 1000)));
       $('info').textContent = `Temps restant : ${Math.floor(reste / 60)}:${String(reste % 60).padStart(2, '0')}`;
     }
     return;
@@ -300,7 +301,14 @@ function rendreEntete(avant) {
 function rendre(avant) {
   if (!etat || !etat.players[maPlace]) return;
   // nouvelle manche, nouveau STOP : on note l'heure (sur ce téléphone)
-  if (etat.status === 'jeu' && cleManche() !== mancheVue) { mancheVue = cleManche(); debutLocal = Date.now(); stopVu = null; verrouille = false; }
+  if (etat.status === 'jeu' && cleManche() !== mancheVue) {
+    mancheVue = cleManche();
+    debutLocal = Date.now();
+    stopVu = null;
+    verrouille = false;
+    // nouvelle manche : 3, 2, 1… avant de découvrir la lettre (le temps ne compte qu'après)
+    if (!etat.stop) debutLocal = decompte(`${etat.createdAt || ''}-${cleManche()}`, etat.manche > 1 ? `Manche ${etat.manche}…` : 'Prépare tes stylos…');
+  }
   if (etat.status === 'jeu' && etat.stop && etat.stop.n !== stopVu) {
     stopVu = etat.stop.n;
     stopLocal = Date.now();

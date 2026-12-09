@@ -6,6 +6,7 @@
 import { $, el, toast, initSalon, initRegles } from '../commun/salon.js';
 import { badgeDefaites, surveillerDefaites } from '../commun/dernier.js';
 import { boutonPseudo } from '../commun/pseudo.js';
+import { decompte, enDecompte } from '../commun/decompte.js';
 import { imageDrapeau, bonneReponse, chargerPays, chargerCarte, dessinerCarte, tirerQuestions, depuisEtat } from './questions.js';
 import * as R from './ligne.js';
 
@@ -89,9 +90,9 @@ function envoyerResultats(s) {
     if (!p || p.joined === false || !Object.keys(p.reps || {}).length) return;
     try {
       window.suivi.resultat('pays', {
-        n: p.name, e: p.bonnes, i: s.questions.length - p.bonnes, k: p.score,
+        n: p.name, e: p.bonnes, i: s.questions.length - p.bonnes,
         s: Object.values(p.reps).reduce((t, r) => t + (r.ok ? r.ms : s.duree * 1000), 0) / 1000,
-        g: 'ligne', m: `${salon.estLocal() ? 'chrono' : 'amis'}-${(s.o && s.o.mode) || 'melange'}`,
+        g: 'trouve', m: salon.estLocal() ? 'chrono' : 'amis', // (le mode : 2 à 10 lettres, sans tiret)
       });
     } catch (e) { /* jamais bloquant */ }
   });
@@ -104,6 +105,7 @@ const faites = new Set(); // chaque action automatique n'est demandée qu'une fo
 const uneFois = (nom) => { const k = `${cleMinuteur}:${nom}`; if (faites.has(k)) return false; faites.add(k); return true; };
 setInterval(() => {
   if (!etat || etat.status !== 'jeu' || $('jeu').hidden) return;
+  if (Date.now() < departLocal) { $('temps').style.width = '100%'; $('temps').classList.remove('presse'); return; } // compte à rebours
   const total = etat.duree * 1000;
   const ecoule = Date.now() - departLocal;
   const reste = Math.max(0, total - ecoule);
@@ -159,7 +161,12 @@ function rendre(forceVisuel = false) {
   if (!etat) return;
   const cle = `${etat.partie}-${etat.q}-${etat.status}-${etat.phase}`;
   const nouvelle = cle !== cleMinuteur;
-  if (nouvelle) { cleMinuteur = cle; departLocal = Date.now(); }
+  if (nouvelle) {
+    cleMinuteur = cle;
+    departLocal = Date.now();
+    // une nouvelle partie (ou « Rejouer ») : 3, 2, 1… et le chrono ne part qu'après
+    if (etat.status === 'jeu' && etat.q === 0 && etat.phase === 'question') departLocal = decompte(`${etat.createdAt || ''}-${etat.partie}`);
+  }
   const fin = etat.status === 'fin';
   $('fin').hidden = !fin;
   if (fin) { rendreFin(); return; }
@@ -316,7 +323,7 @@ function rendreJoueurs(q, choix, revele) {
 
 // ---------- répondre ----------
 function choisir(k) {
-  if (!etat || etat.status !== 'jeu' || etat.phase !== 'question') return;
+  if (!etat || etat.status !== 'jeu' || etat.phase !== 'question' || enDecompte()) return;
   if (Date.now() < Number($('choix').dataset.pret || 0)) return;
   const q = etat.q;
   if (R.reponseDe(etat.players[maPlace], q)) return;
@@ -326,6 +333,7 @@ function choisir(k) {
 $('ecrire').addEventListener('submit', (ev) => {
   ev.preventDefault();
   if (!etat || etat.status !== 'jeu' || etat.phase !== 'question' || $('reponse').readOnly) return;
+  if (enDecompte()) return;
   const txt = $('reponse').value.trim();
   if (!txt) { $('reponse').focus(); return; }
   const q = etat.q;
