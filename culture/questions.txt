@@ -271,6 +271,40 @@ Qui est ce personnage ? | Ragnar Lothbrok / Ragnar | ragnar-lothbrok-278a.webp
 De quelle série vient cette image ? | Game of Thrones / Le Trône de fer | game-og-thrones-25e3.webp
 De quel film vient cette image ? | Harry Potter | harry-potter-09c5.webp
 De quel film vient cette image ? | Forrest Gump | forest-gump-fd92.webp
+De quelle série vient cette image ? | The office | the-office-afb4.webp
+De quelle série vient cette image ? | Black mirror | black-mirror-57b2.webp
+De quelle série vient cette image ? | Stranger things | stranger-things-d65c.webp
+De quelle série vient cette image ? | The Walking Dead | the-walking-dead-2ab1.webp
+De quelle série vient cette image ? | Prison Break | prison-break-70ba.webp
+De quelle série vient cette image ? | Peaky Blinders | peaky-blinders-d147.webp
+De quelle série vient cette image ? | Breaking bad | breaking-bad-cd28.webp
+De quel film vient cette image ? | Astérix et obélix : Mission Cléopatre | asterix-et-obelix-mission-cleopatre-bd62.webp
+De quel film vient cette image ? | OSS 117 | oss-117-6f49.webp
+De quel film vient cette image ? | Il faut sauver le soldat Ryan | il-faut-sauver-le-soldat-ryan-fe07.webp
+De quel film vient cette image ? | Les affranchis | les-affranchis-453c.webp
+De quel film vient cette image ? | Fight club | fight-club-1298.webp
+De quel film vient cette image ? | Retour vers le futur | retour-vers-le-futur-b489.webp
+De quelle série vient cette image ? | Friends | friends-9e80.webp
+De quelle série vient cette image ? | Kaamelott | kaamelott-1ff8.webp
+De quelle série vient cette image ? | Malcolm | malcolm-1c80.webp
+De quelle série vient cette image ? | Les simpson | les-simpson-cf13.webp
+De quelle série vient cette image ? | South Park | south-park-e3c6.webp
+De quelle série vient cette image ? | Rick et Morty | rick-et-morty-35ae.webp
+Qui est ce personnage ? | Walter White | walter-white-cb54.webp
+Qui est ce personnage ? | Thomas Shelby | thomas-shelby-bdc0.webp
+Qui est ce personnage ? | Jax Teller | jax-teller-c5f5.webp
+De quelle série vient cette image ? | Sons Of Anarchy | sons-of-anarchy-7163.webp
+Qui est ce personnage ? | Tyrion Lannister | tyrion-lannister-4f7b.webp
+Qui est ce personnage ? | Jon Snow | jon-snow-8e2f.webp
+Qui est ce personnage ? | Michael Scott | michael-scott-b46a.webp
+Qui est ce personnage ? | Merlin | merlin-7437.webp
+Qui est ce personnage ? | Sheldon Cooper | sheldon-cooper-2fdf.webp
+De quelle série vient cette image ? | The big bang theorie | the-big-bang-theorie-31d6.webp
+Qui est ce personnage ? | Dewey | dewey-a5f5.webp
+Qui est ce personnage ? | Hal | hal-dfee.webp
+Qui est ce personnage ? | Eric Cartman | eric-cartman-16ae.webp
+Qui est ce personnage ? | Apu | apu-ad58.webp
+Qui est ce personnage ? | Rick Sanchez | rick-sanchez-2b36.webp
 
 [Musique 🎵]
 Combien de cordes a une guitare classique ? | 6
@@ -301,6 +335,51 @@ Quelle chanteuse de la Barbade chante « Umbrella » ? | Rihanna
 Quel est le nom de scène du rappeur Marshall Mathers ? | Eminem
 Dans quelle langue est chantée « Despacito » ? | L'espagnol
 Quelle chanteuse a sorti « Bad Guy » en 2019 ? | Billie Eilish
+Qui est cette personne ? | Elvis Presley | elvis-presley-b75e.webp
+Qui est cette personne ? | Michael Jackson | michael-jackson-8c73.webp
+Qui est cette personne ? | Freddie Mercury | freddie-mercury-891c.webp
+Qui est cette personne ? | Madona | madona-eba3.webp
+Qui est cette personne ? | Whitney Houston | whitney-houston-038f.webp
+Qui est cette personne ? | Bob Marley | bob-marley-5a45.webp
+Qui est cette personne ? | Céline Dion | celine-dion-65e0.webp
+Qui est cette personne ? | Frank Sinatra | frank-sinatra-1a59.webp
+Qui est cette personne ? | Taylor Swift | taylor-swift-55fe.webp
+Qui est cette personne ? | The weekend | the-weekend-13ef.webp
+Qui est cette personne ? | Beyonce | beyonce-0efd.webp
+Qui est cette personne ? | Rihanna | rihanna-38da.webp
+Qui est cette personne ? | Billie Eilish | billie-eilish-e4c4.webp
+Qui est cette personne ? | Adele | adele-82e4.webp
+Qui est cette personne ? | Bruno Mars | bruno-mars-f8e0.webp
+Qui est cette personne ? | Lady gaga | lady-gaga-1dfe.webp
+Qui est cette personne ? | Ed Sheeran | ed-sheeran-4841.webp
+Qui est cette personne ? | Dua Lipa | dua-lipa-082a.webp
+Qui est cette personne ? | Eminem | eminem-5a70.webp
+Qui est cette personne ? | Sabrina Crapenter | sabrina-crapenter-854e.webp
+Qui est cette personne ? | Kurt Cobain | kurt-cobain-bb2b.webp
+Qui est cette personne ? | Chester Bennington | chester-bennington-f585.webp
+Qui est cette personne ? | Ozzy Osbourne | ozzy-osbourne-6f64.webp
+Qui est cette personne ? | Corey Taylor | corey-taylor-f89b.webp
+Qui est cette personne ? | James Hetfield | james-hetfield-3ccb.webp
+Quel est ce groupe ? | Systeme of a down | systeme-of-a-down-652a.webp
+Quel est ce groupe ? | Slipknot | slipknot-96c4.webp
+Qui est cette personne ? | Johnny Hallyday | johnny-hallyday-0087.webp
+Qui est cette personne ? | Charles Aznavour | charles-aznavour-3c06.webp
+Qui est cette personne ? | Jean-Jacques Goldman | jean-jacques-goldman-57cc.webp
+Qui est cette personne ? | Daniel Balavoine | daniel-balavoine-1f0f.webp
+Qui est cette personne ? | Serge Gainsbourg | serge-gainsbourg-c7ee.webp
+Quel est ce groupe ? | AC/DC | ac-dc-361d.webp
+Quel est ce groupe ? | Guns N' Roses | guns-n-roses-d5d4.webp
+Quel est ce groupe ? | Red Hot Chili Peppers | red-hot-chili-peppers-090d.webp
+Quel est ce groupe ? | Metallica | metallica-93d6.webp
+Quel est ce groupe ? | Iron Maiden | iron-maiden-cb2d.webp
+Quel est ce groupe ? | Linkin park | linkin-park-c61c.webp
+Quel est ce groupe ? | Rammstein | rammstein-8b4f.webp
+Quel est ce groupe ? | Disturbed | disturbed-6e84.webp
+Quel est ce groupe ? | Motionless in white | motionless-in-white-05d0.webp
+Quel est ce groupe ? | Slaughter to Prevail | slaughter-to-prevail-5866.webp
+Quel est ce groupe ? | Three Days Grace | three-days-grace-e50a.webp
+Quel est ce groupe ? | The Offsprings | the-offsprings-8d9b.webp
+Quel est ce groupe ? | Sum 41 | sum-41-5b44.webp
 
 [Inventions & sciences 🔬]
 Qui a mis au point l'ampoule électrique à incandescence vendue au grand public ? | Thomas Edison
@@ -362,6 +441,36 @@ Quelle princesse britannique est morte dans un accident à Paris en 1997 ? | Dia
 Quel illusionniste a fait « disparaître » la statue de la Liberté à la télévision en 1983 ? | David Copperfield
 Quel chef écossais présente la version britannique de « Cauchemar en cuisine » ? | Gordon Ramsay
 Qui a écrit la saga « Harry Potter » ? | J. K. Rowling
+Qui est cette personne ? | Sydney Sweeney | sydney-sweeney-bb27.webp
+Qui est cette personne ? | Madison Beer | madison-beer-a1af.webp
+Qui est cette personne ? | Jon Bernthal | jon-bernthal-4bda.webp
+Qui est cette personne ? | Tom Holland | tom-holland-e8fd.webp
+Qui est cette personne ? | Tobey Maguire | tobey-maguire-1174.webp
+Qui est cette personne ? | Zendaya | zendaya-868c.webp
+Qui est cette personne ? | Emma Watson | emma-watson-1e4b.webp
+Qui est cette personne ? | Margot Robbie | margot-robbie-2a31.webp
+Qui est cette personne ? | Ana de Armas | ana-de-armas-f30a.webp
+Qui est cette personne ? | Sadie Sink | sadie-sink-9484.webp
+Qui est cette personne ? | Emma Stone | emma-stone-1546.webp
+Qui est cette personne ? | Scarlett Johansson | scarlett-johansson-9e12.webp
+Qui est cette personne ? | Gal Gadot | gal-gadot-2a1a.webp
+Qui est cette personne ? | Megan Fox | megan-fox-56cb.webp
+Qui est cette personne ? | Natalie Portman | natalie-portman-d8d7.webp
+Qui est cette personne ? | Jessica Alba | jessica-alba-5334.webp
+Qui est cette personne ? | Henry Cavill | henry-cavill-3537.webp
+Qui est cette personne ? | Timothée Chalamet | timothee-chalamet-db98.webp
+Qui est cette personne ? | Ryan Gosling | ryan-gosling-ddd7.webp
+Qui est cette personne ? | Chris Hemsworth | chris-hemsworth-36fc.webp
+Qui est cette personne ? | Cillian Murphy | cillian-murphy-2cc6.webp
+Qui est cette personne ? | Michael B. Jordan | michael-b-jordan-fd55.webp
+Qui est cette personne ? | Leonardo Di Caprio | leonardo-di-caprio-64d1.webp
+Qui est cette personne ? | Brad Pitt | brad-pitt-034b.webp
+Qui est cette personne ? | Keanu Reeves | keanu-reeves-0080.webp
+Qui est cette personne ? | Tom Cruise | tom-cruise-bdb5.webp
+Qui est cette personne ? | Johnny depp | johnny-depp-bfd0.webp
+Qui est cette personne ? | Tom Hardy | tom-hardy-2bcb.webp
+Qui est cette personne ? | Chris Evans | chris-evans-c6ba.webp
+Qui est cette personne ? | Robert Downey Jr. | robert-downey-jr-e735.webp
 
 [Sport ⚽]
 Combien de joueurs une équipe de football a-t-elle sur le terrain ? | 11
