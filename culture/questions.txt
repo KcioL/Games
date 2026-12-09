@@ -547,64 +547,66 @@ Combien de sets faut-il gagner pour remporter un match masculin de Grand Chelem 
 Combien de minutes dure un round de boxe professionnelle masculine ? | 3
 En Formule 1, quel drapeau annonce la fin de la course ? | Le drapeau à damier / Damier
 Comment s'appelle le disque avec lequel on joue au hockey sur glace ? | Le palet
-Qui est cette personne ? | Lionel Messi | ?
-Qui est cette personne ? | Cristiano Ronaldo / CR7 | ?
-Qui est cette personne ? | Kylian Mbappé | ?
-Qui est cette personne ? | Zinédine Zidane / Zizou | ?
-Qui est cette personne ? | Pelé | ?
-Qui est cette personne ? | Diego Maradona | ?
-Qui est cette personne ? | Ronaldinho | ?
-Qui est cette personne ? | Neymar | ?
-Qui est cette personne ? | Usain Bolt | ?
-Qui est cette personne ? | Michael Jordan | ?
-Qui est cette personne ? | LeBron James | ?
-Qui est cette personne ? | Kobe Bryant | ?
-Qui est cette personne ? | Victor Wembanyama / Wemby | ?
-Qui est cette personne ? | Tony Parker | ?
-Qui est cette personne ? | Roger Federer | ?
-Qui est cette personne ? | Rafael Nadal | ?
-Qui est cette personne ? | Novak Djokovic | ?
-Qui est cette personne ? | Serena Williams | ?
-Qui est cette personne ? | Teddy Riner | ?
-Qui est cette personne ? | Antoine Dupont | ?
-Qui est cette personne ? | Léon Marchand | ?
-Qui est cette personne ? | Simone Biles | ?
-Qui est cette personne ? | Mohamed Ali / Muhammad Ali / Cassius Clay | ?
-Qui est cette personne ? | Mike Tyson | ?
-Qui est cette personne ? | Conor McGregor | ?
-Qui est cette personne ? | Lewis Hamilton | ?
-Qui est cette personne ? | Ayrton Senna | ?
-Qui est cette personne ? | Michael Schumacher | ?
-Qui est cette personne ? | Tiger Woods | ?
-Quel est ce stade ? | Le Stade de France | ?
-Quel est ce stade ? | Le Parc des Princes | ?
-Quel est ce stade ? | Le Vélodrome / Orange Vélodrome | ?
-Quel est ce stade ? | Le Camp Nou | ?
-Quel est ce stade ? | Le Santiago Bernabéu / Bernabéu | ?
-Quel est ce stade ? | Le Maracanã | ?
-Quel est ce stade ? | Wembley | ?
-Quel est ce trophée ? | La Coupe du monde de football / Coupe du monde | ?
-Quel est ce trophée ? | Le Ballon d'or | ?
-Quel est ce trophée ? | La Ligue des champions / Coupe aux grandes oreilles | ?
-Quel est ce trophée ? | Le bouclier de Brennus / Brennus | ?
-Quel est ce trophée ? | La coupe Stanley / Stanley Cup | ?
-De quel club est ce logo ? | Paris Saint-Germain / PSG | ?
-De quel club est ce logo ? | Olympique de Marseille / OM | ?
-De quel club est ce logo ? | Olympique lyonnais / OL / Lyon | ?
-De quel club est ce logo ? | Real Madrid | ?
-De quel club est ce logo ? | FC Barcelone / Barça / Barcelone | ?
-De quel club est ce logo ? | Manchester United / Man United | ?
-De quel club est ce logo ? | Bayern Munich / Bayern | ?
-De quel club est ce logo ? | Juventus / Juve | ?
-De quel club est ce logo ? | Los Angeles Lakers / Lakers | ?
-De quel club est ce logo ? | Chicago Bulls / Bulls | ?
-Quel est ce sport ? | Le curling | ?
-Quel est ce sport ? | Le cricket | ?
-Quel est ce sport ? | Le water-polo | ?
-Quel est ce sport ? | L'escrime | ?
-Quel est ce sport ? | Le biathlon | ?
-Quel est ce sport ? | La pelote basque | ?
-Quel est ce sport ? | Le sepak takraw | ?
+Qui est cette personne ? | Lionel Messi | lionel-messi-5a3e.webp
+Qui est cette personne ? | Cristiano Ronaldo / CR7 | cristiano-ronaldo-0991.webp
+Qui est cette personne ? | Kylian Mbappé | kylian-mbappe-8c26.webp
+Qui est cette personne ? | Zinédine Zidane / Zizou | zinedine-zidane-4351.webp
+Qui est cette personne ? | Pelé | pele-e38a.webp
+Qui est cette personne ? | Diego Maradona | diego-maradona-c193.webp
+Qui est cette personne ? | Ronaldinho | ronaldinho-4022.webp
+Qui est cette personne ? | Neymar | neymar-e7f2.webp
+Qui est cette personne ? | Usain Bolt | usain-bolt-0b2c.webp
+Qui est cette personne ? | Michael Jordan | michael-jordan-0d6e.webp
+Qui est cette personne ? | LeBron James | lebron-james-e01b.webp
+Qui est cette personne ? | Kobe Bryant | kobe-bryant-7c92.webp
+Qui est cette personne ? | Victor Wembanyama / Wemby | victor-wembanyama-0291.webp
+Qui est cette personne ? | Tony Parker | tony-parker-b272.webp
+Qui est cette personne ? | Roger Federer | roger-federer-9954.webp
+Qui est cette personne ? | Rafael Nadal | rafael-nadal-246c.webp
+Qui est cette personne ? | Novak Djokovic | novak-djokovic-ead0.webp
+Qui est cette personne ? | Serena Williams | serena-williams-b995.webp
+Qui est cette personne ? | Teddy Riner | teddy-riner-e46a.webp
+Qui est cette personne ? | Antoine Dupont | antoine-dupont-8b59.webp
+Qui est cette personne ? | Léon Marchand | leon-marchand-55ba.webp
+Qui est cette personne ? | Simone Biles | simone-biles-398b.webp
+Qui est cette personne ? | Mohamed Ali / Muhammad Ali / Cassius Clay | mohamed-ali-8e4c.webp
+Qui est cette personne ? | Mike Tyson | mike-tyson-7af3.webp
+Qui est cette personne ? | Conor McGregor | conor-mcgregor-5800.webp
+Qui est cette personne ? | Lewis Hamilton | lewis-hamilton-289f.webp
+Qui est cette personne ? | Ayrton Senna | ayrton-senna-f802.webp
+Qui est cette personne ? | Michael Schumacher | michael-schumacher-b43e.webp
+Qui est cette personne ? | Tiger Woods | tiger-woods-9894.webp
+Quel est ce stade ? | Le Stade de France | le-stade-de-france-e36a.webp
+Quel est ce stade ? | Le Parc des Princes | le-parc-des-princes-2b4f.webp
+Quel est ce stade ? | Le Vélodrome / Orange Vélodrome | le-velodrome-2c6e.webp
+Quel est ce stade ? | Le Camp Nou | le-camp-nou-a4be.webp
+Quel est ce stade ? | Le Santiago Bernabéu / Bernabéu | le-santiago-bernabeu-b446.webp
+Quel est ce stade ? | Le Maracanã | le-maracana-9227.webp
+Quel est ce stade ? | Wembley | wembley-48c4.webp
+Quel est ce trophée ? | La Coupe du monde de football / Coupe du monde | la-coupe-du-monde-de-football-61b0.webp
+Quel est ce trophée ? | Le Ballon d'or | le-ballon-d-or-8c66.webp
+Quel est ce trophée ? | La Ligue des champions / Coupe aux grandes oreilles | la-ligue-des-champions-4136.webp
+Quel est ce trophée ? | Le bouclier de Brennus / Brennus | le-bouclier-de-brennus-3369.webp
+Quel est ce trophée ? | La coupe Stanley / Stanley Cup | la-coupe-stanley-f711.webp
+De quel club est ce logo ? | Olympique de Marseille / OM | olympique-de-marseille-4694.webp
+De quel club est ce logo ? | Real Madrid | real-madrid-3ba1.webp
+De quel club est ce logo ? | FC Barcelone / Barça / Barcelone | fc-barcelone-2320.webp
+De quel club est ce logo ? | Juventus / Juve | juventus-8f6b.webp
+De quel club est ce logo ? | Los Angeles Lakers / Lakers | los-angeles-lakers-a53b.webp
+De quel club est ce logo ? | Chicago Bulls / Bulls | chicago-bulls-128d.webp
+Quel est ce sport ? | Le curling | le-curling-4b1f.webp
+Quel est ce sport ? | Le cricket | le-cricket-8212.webp
+Quel est ce sport ? | Le water-polo | le-water-polo-3ba3.webp
+Quel est ce sport ? | L'escrime | l-escrime-4aca.webp
+Quel est ce sport ? | Le biathlon | le-biathlon-47c8.webp
+Quel est ce sport ? | La pelote basque | la-pelote-basque-1a47.webp
+Quel est ce sport ? | Le sepak takraw | le-sepak-takraw-fca3.webp
+Qui est cette personne ? | Dan carter | dan-carter-749a.webp
+Qui est cette personne ? | Jonny Wilkinson | jonny-wilkinson-e022.webp
+Qui est cette personne ? | Marc Marquez | marc-marquez-c23f.webp
+Qui est cette personne ? | Valentino Rossi | valentino-rossi-3cc3.webp
+Qui est cette personne ? | Fabio Quartararo | fabio-quartararo-db54.webp
+Qui est cette personne ? | Johann Zarco | johann-zarco-d6ba.webp
 
 [Histoire 🏛️]
 En quelle année a eu lieu la prise de la Bastille ? | 1789
