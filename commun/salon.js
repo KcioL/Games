@@ -57,7 +57,7 @@ export function compterPartie(jeu, mode, manche = 0, joueurs = '', noms = []) {
     const details = {};
     if (manche) details.m = manche;
     if (joueurs) details.j = joueurs;
-    if (noms && noms.length) details.noms = noms;
+    if (noms && noms.length) details.noms = noms; // pseudos des joueurs (tableau de bord : « Toutes les parties »)
     if (window.suivi) return window.suivi.action(`parties-${mode}`, jeu, details) || null;
   } catch (e) { /* jamais bloquant */ }
   return null;

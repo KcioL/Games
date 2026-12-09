@@ -287,7 +287,7 @@ async function lancer(o) {
     pool = poolDe(o.region, o.niveau);
   }
   if (partie.questions.some((q) => q && q.type === 'carte') || o.mode === 'carte' || o.mode === 'melange') await chargerCarte().catch(() => {});
-  compterPartie('pays', 'telephone');
+  compterPartie('pays', 'telephone', 0, '1', [pseudo()]);
   montrer('quiz');
   questionSuivante();
 }

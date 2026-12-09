@@ -214,7 +214,7 @@ function noterResultat() {
 
 $('mode-libre').parentElement.after(boutonPseudo());
 // pas de pseudo, pas de partie : il apparaît dans les résultats du tableau de bord
-$('colle').before(avisPseudo());
+($('colle') || $('saisie')).before(avisPseudo());
 // la barre où on tape reste collée sous la barre du haut : on mesure celle-ci (elle change de hauteur en tournant le téléphone)
 const barre = document.querySelector('.barre');
 const mesurer = () => document.documentElement.style.setProperty('--barre', `${barre ? barre.offsetHeight : 0}px`);
@@ -228,6 +228,7 @@ window.addEventListener('scroll', () => {
   requestAnimationFrame(() => {
     ombreEnAttente = false;
     const c = $('colle');
+    if (!c) return;
     c.classList.toggle('colle', c.getBoundingClientRect().top <= (barre ? barre.offsetHeight : 0) + 1 && window.scrollY > 0);
   });
 }, { passive: true });
@@ -313,7 +314,13 @@ function motIndice() {
   comptes.forEach((c) => { if (!meilleur || c.n > meilleur.n || (c.n === meilleur.n && c.rare > meilleur.rare)) meilleur = c; });
   return meilleur ? meilleur.mot : null;
 }
-($('btn-indice') || document.createElement('button')).addEventListener('click', () => { // (bouton absent d'une ancienne page : rien ne casse)
+// (une ancienne page, encore en mémoire du navigateur, n'a pas le bouton : on l'ajoute)
+if (!$('btn-indice')) {
+  const b = el('button', 'btn btn-discret', '💡 Révéler un mot');
+  b.id = 'btn-indice'; b.type = 'button';
+  $('btn-abandon').before(b);
+}
+$('btn-indice').addEventListener('click', () => {
   if (!partie || fini() || !pseudo()) return;
   const mot = motIndice();
   if (!mot) { toast('Plus de mot à révéler : il ne reste que le titre !'); return; }
