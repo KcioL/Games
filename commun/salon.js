@@ -22,12 +22,13 @@ export const $ = (id) => document.getElementById(id);
 // ou d'une main (la manche suivante ne compte pas comme une nouvelle partie) : seul « termine » compte.
 // Puissance 4 : « Nouvelle manche » garde les victoires, c'est la même partie (aucune fin de partie).
 // Démineur : « Rejouer » et le smiley donnent une nouvelle grille, comptée comme une manche de la même partie.
-const FINS_DE_PARTIE = { president: ['termine'], cranes: ['termine'], blackjack: ['termine'], poker: ['termine'], puissance4: [], demineur: [] };
+// Culture G, Explorateur de pays : « Rejouer » / « Nouvelle partie (mêmes joueurs) » relance un quiz, compté comme une manche.
+const FINS_DE_PARTIE = { president: ['termine'], cranes: ['termine'], blackjack: ['termine'], poker: ['termine'], puissance4: [], demineur: [], culture: [], pays: [] };
 // Jeux en plusieurs manches (ou mains) : le champ de l'état qui tient le numéro de la manche en cours.
 // Le nombre de manches de chaque partie est noté au journal du tableau de bord.
 const MANCHES = {
   president: 'manche', cranes: 'manche', kassen: 'manche', petitbac: 'manche', puissance4: 'manche',
-  blackjack: 'manche', skyjo: 'round', poker: 'mainNo', demineur: 'partie',
+  blackjack: 'manche', skyjo: 'round', poker: 'mainNo', demineur: 'partie', culture: 'partie', pays: 'partie',
 };
 // Jeux où le « numéro de partie » de l'état est en fait celui de la manche (une grille au Démineur)
 const PARTIE_EST_MANCHE = (jeu) => MANCHES[jeu] === 'partie';

@@ -42,6 +42,9 @@ function montrer(ecran) {
   window.scrollTo({ top: 0 });
 }
 
+// Suivi (tableau de bord) de la partie en solo : sa référence au journal, ses manches, son début
+let suiviSolo = null;
+let rejoue = false;
 async function lancer(o) {
   if (!pseudo()) { const n = await assurerPseudo(); if (!n) return; }
   const jour = o.mode === 'jour';
@@ -60,7 +63,14 @@ async function lancer(o) {
     pool = poolDe(o.region, o.niveau);
   }
   if (partie.questions.some((q) => q && q.type === 'carte') || o.mode === 'carte' || o.mode === 'melange') await chargerCarte().catch(() => {});
-  compterPartie('pays', 'telephone');
+  // tableau de bord : « Rejouer » ajoute une manche à la partie en cours au lieu d'en compter une nouvelle
+  if (rejoue && suiviSolo) {
+    suiviSolo.manches++;
+    try { if (window.suivi && window.suivi.manches) window.suivi.manches(suiviSolo.ref, suiviSolo.manches, '1'); } catch (e) { /* jamais bloquant */ }
+  } else {
+    suiviSolo = { ref: compterPartie('pays', 'telephone', 1, '1', [pseudo()]), manches: 1, debut: Date.now() };
+  }
+  rejoue = false;
   montrer('quiz');
   questionSuivante();
 }
@@ -201,6 +211,7 @@ function terminer() {
     ecrireMemoire(m);
   }
   noterResultat(p.erreurs.length === 0 && sur ? 'trouve' : p.i > 0 ? 'trouve' : 'abandon');
+  try { if (suiviSolo && window.suivi && window.suivi.partie) window.suivi.partie(suiviSolo.ref, { d: (Date.now() - suiviSolo.debut) / 1000, x: true }); } catch (e) { /* jamais bloquant */ }
   const part = sur ? p.score / sur : null;
   $('fin-emoji').textContent = part === null ? (p.score >= 20 ? '🏆' : p.score >= 10 ? '🎉' : '🌍') : part === 1 ? '🏆' : part >= 0.8 ? '🎉' : part >= 0.5 ? '👍' : '🧭';
   $('fin-titre').textContent = sur ? `${p.score} / ${sur}` : `${p.score} bonne${p.score > 1 ? 's' : ''} réponse${p.score > 1 ? 's' : ''} d'affilée`;
@@ -382,7 +393,7 @@ $('ecrire').addEventListener('submit', (e) => {
   if (ok && normaliser(t) !== normaliser(q.solution)) $('retour').textContent += ` (« ${q.solution} »)`;
 });
 $('btn-menu').addEventListener('click', () => { montrer('menu'); afficherMenu(); });
-$('btn-rejouer').addEventListener('click', () => lancer(partie ? partie.o : options()));
+$('btn-rejouer').addEventListener('click', () => { rejoue = !!partie && !partie.jour; lancer(partie ? partie.o : options()); });
 $('btn-explorer').addEventListener('click', () => { montrer('explorer'); afficherExplorateur(); chargerCarte().catch(() => {}); });
 $('btn-retour-explorer').addEventListener('click', () => { montrer('menu'); afficherMenu(); });
 $('cherche').addEventListener('input', afficherExplorateur);
