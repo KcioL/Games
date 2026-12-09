@@ -30,6 +30,7 @@ const FICHIERS = [
   'undercover/', 'undercover/index.html', 'undercover/undercover.js', 'undercover/undercover.css', 'undercover/mots.js', 'undercover/paires.txt',
   'culture/', 'culture/index.html', 'culture/culture.js', 'culture/culture.css', 'culture/regles.js', 'culture/questions.txt',
   'pays/', 'pays/index.html', 'pays/pays.js', 'pays/pays.css', 'pays/donnees.json', 'pays/carte.json',
+  'pays/questions.js', 'pays/amis.html', 'pays/amis.js', 'pays/amis.css', 'pays/ligne.js',
   'tokyo/', 'tokyo/index.html', 'tokyo/tokyo.js', 'tokyo/tokyo.css', 'tokyo/moteur.js', 'tokyo/plateau.js',
 ];
 

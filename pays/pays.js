@@ -6,53 +6,21 @@
 import { $, el, toast, initRegles, compterPartie } from '../commun/salon.js';
 import { numeroDuJour } from '../commun/mots/semantique.js';
 import { pseudo, assurerPseudo, boutonPseudo } from '../commun/pseudo.js';
+import { CONTINENTS, PAYS, PAR_CODE, CARTE, hasard, choisirHasard, pioche, drapeau, imageDrapeau, normaliser, bonneReponse,
+  chargerPays, chargerCarte, dessinerCarte, DEFI, piocherType, poolDe, fabriquerQuestion } from './questions.js';
 
 initRegles();
 
 const CLE = 'jeux-vol:pays';
-const CONTINENTS = ['Afrique', 'Amérique du Nord', 'Amérique du Sud', 'Asie', 'Europe', 'Océanie'];
 const NOMS_MODES = { drapeaux: 'Drapeaux', capitales: 'Capitales', carte: 'Carte', geo: 'Géographie', melange: 'Tout mélangé', jour: 'Défi du jour' };
-// capitales trop discutées pour en faire une question
-const SANS_QUESTION_CAPITALE = new Set(['ISR', 'PSE']);
 const WIKI = { GEO: 'Géorgie (pays)', GRD: 'Grenade (pays)', DMA: 'Dominique (pays)', MUS: 'Maurice (pays)', LUX: 'Luxembourg (pays)',
   DJI: 'Djibouti (pays)', COG: 'République du Congo', COD: 'République démocratique du Congo', PSE: 'Palestine (État)', IRL: 'Irlande (pays)',
   FSM: 'États fédérés de Micronésie', SGP: 'Singapour', VAT: 'Vatican', MCO: 'Monaco' };
 
-let PAYS = [];          // les 195 pays
-let PAR_CODE = {};      // 'FRA' -> pays
-let CARTE = null;       // { vb, p: {code: chemin}, b: {code: [x, y, l, h]}, c: {code: [x, y]} }
-let chargementCarte = null;
 
 // ---------- petits outils ----------
 const memoire = () => { try { return JSON.parse(localStorage.getItem(CLE)) || {}; } catch (e) { return {}; } };
 const ecrireMemoire = (m) => { try { localStorage.setItem(CLE, JSON.stringify(m)); } catch (e) { /* plein */ } };
-function hasard(graine) { // mulberry32 : le même défi pour tout le monde
-  let a = graine >>> 0;
-  return () => {
-    a = (a + 0x6D2B79F5) >>> 0;
-    let t = a;
-    t = Math.imul(t ^ (t >>> 15), t | 1);
-    t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-    return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-  };
-}
-let alea = Math.random;
-const pioche = (liste) => liste[Math.floor(alea() * liste.length)];
-function melanger(liste) {
-  const l = [...liste];
-  for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(alea() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; }
-  return l;
-}
-const drapeau = (p, largeur = 320) => `https://flagcdn.com/w${largeur}/${p.a2}.png`;
-function imageDrapeau(p, classe = '', largeur = 320) {
-  const i = el('img', classe);
-  i.src = drapeau(p, largeur);
-  i.srcset = `${drapeau(p, largeur * 2)} 2x`;
-  i.alt = '';
-  i.loading = 'lazy';
-  i.decoding = 'async';
-  return i;
-}
 const nombre = (n) => Math.round(n).toLocaleString('fr-FR');
 function population(n) {
   if (!n) return 'inconnue';
@@ -61,205 +29,10 @@ function population(n) {
   return nombre(n);
 }
 // pour comparer une réponse écrite : sans accents, sans majuscules, sans tirets ni article au début
-function normaliser(t) {
-  return String(t).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/œ/g, 'oe').replace(/[’'`.\-_,()]/g, ' ')
-    .replace(/\s+/g, ' ').trim().replace(/^(le|la|les|l|the|el) /, '').replace(/^(republique|royaume|etat|ile|iles) (du |de la |des |de |d )?/, (m) => m);
-}
-function distance(a, b, max) {
-  if (Math.abs(a.length - b.length) > max) return max + 1;
-  let prec = Array.from({ length: b.length + 1 }, (_, j) => j);
-  for (let i = 1; i <= a.length; i++) {
-    const cour = [i];
-    let mini = i;
-    for (let j = 1; j <= b.length; j++) {
-      cour[j] = Math.min(prec[j] + 1, cour[j - 1] + 1, prec[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
-      mini = Math.min(mini, cour[j]);
-    }
-    if (mini > max) return max + 1;
-    prec = cour;
-  }
-  return prec[b.length];
-}
-function bonneReponse(texte, reponses) {
-  const t = normaliser(texte);
-  if (!t) return false;
-  return reponses.some((r) => {
-    const n = normaliser(r);
-    const tolerance = n.length <= 4 ? 0 : n.length <= 8 ? 1 : 2;
-    return t === n || distance(t, n, tolerance) <= tolerance;
-  });
-}
-
-// ---------- chargement ----------
-async function chargerPays() {
-  const r = await fetch('donnees.json');
-  PAYS = await r.json();
-  PAR_CODE = Object.fromEntries(PAYS.map((p) => [p.c, p]));
-}
-function chargerCarte() {
-  if (!chargementCarte) chargementCarte = fetch('carte.json').then((r) => r.json()).then((c) => { CARTE = c; return c; });
-  return chargementCarte;
-}
-
-// ---------- la carte ----------
-let cheminsSvg = '';
-// une carte du monde cadrée sur un pays, colorié en doré (avec un rond s'il est minuscule)
-function dessinerCarte(boite, code) {
-  if (!CARTE) { boite.textContent = 'Chargement de la carte…'; return; }
-  if (!cheminsSvg) cheminsSvg = Object.entries(CARTE.p).map(([c, d]) => `<path data-c="${c}" d="${d}"/>`).join('');
-  const [, , L, H] = CARTE.vb.split(' ').map(Number);
-  const b = CARTE.b[code];
-  const centre = b ? [b[0] + b[2] / 2, b[1] + b[3] / 2] : (CARTE.c[code] || [L / 2, H / 2]);
-  const w = b ? b[2] : 0.5;
-  const h = b ? b[3] : 0.5;
-  const RATIO = 1.6;
-  let largeur = Math.max(w * 2.6, h * 2.6 * RATIO, 26);
-  largeur = Math.min(largeur, L);
-  const hauteur = largeur / RATIO;
-  const x = centre[0] - largeur / 2;
-  const y = centre[1] - hauteur / 2;
-  const petit = Math.max(w, h) < largeur / 22;
-  boite.innerHTML = `<svg class="carte-svg" viewBox="${x.toFixed(1)} ${y.toFixed(1)} ${largeur.toFixed(1)} ${hauteur.toFixed(1)}" role="img" aria-label="Carte">
-    <rect x="${x - 50}" y="${y - 50}" width="${largeur + 100}" height="${hauteur + 100}" class="mer"/>${cheminsSvg}</svg>`;
-  const svg = boite.firstElementChild;
-  const cible = svg.querySelector(`[data-c="${code}"]`);
-  if (cible) { cible.classList.add('cible'); svg.appendChild(cible); }
-  if (petit || !cible) {
-    const r = largeur / 32;
-    const rond = document.createElementNS('http://www.w3.org/2000/svg', 'circle');
-    rond.setAttribute('cx', centre[0]); rond.setAttribute('cy', centre[1]); rond.setAttribute('r', r);
-    rond.setAttribute('class', 'repere');
-    svg.appendChild(rond);
-  }
-}
-
-// ---------- les questions ----------
-// pool : les pays de la partie (région + niveau) ; tous : les 195, pour compléter les mauvaises réponses
-let pool = [];
-const parContinent = (cont, sauf) => PAYS.filter((p) => p.cont === cont && !sauf.includes(p.c));
-// 3 mauvais pays, de préférence du même continent (plus dur), sinon n'importe où
-function intrus(cible, n = 3, filtre = () => true) {
-  const sauf = [cible.c];
-  let l = melanger(parContinent(cible.cont, sauf).filter(filtre));
-  if (l.length < n) l = l.concat(melanger(PAYS.filter((p) => !sauf.includes(p.c) && !l.includes(p) && filtre(p))));
-  return l.slice(0, n);
-}
-const choixPays = (bon, autres) => melanger([{ texte: bon.n, ok: true, pays: bon }, ...autres.map((p) => ({ texte: p.n, ok: false, pays: p }))]);
-
-const TYPES = {
-  drapeau: {
-    ok: () => true,
-    faire: (c) => ({ texte: 'À quel pays est ce drapeau ?', visuel: { drapeau: c }, choix: choixPays(c, intrus(c)), reponses: [c.n, ...c.alt], solution: c.n }),
-  },
-  drapeauInverse: {
-    qcm: true,
-    ok: () => true,
-    faire: (c) => ({ texte: `Quel est le drapeau de ce pays : ${c.n} ?`, choix: choixPays(c, intrus(c)).map((x) => ({ ...x, drapeau: true })), solution: c.n }),
-  },
-  capitale: {
-    ok: (c) => !SANS_QUESTION_CAPITALE.has(c.c),
-    faire: (c) => {
-      const autres = intrus(c, 3, (p) => !SANS_QUESTION_CAPITALE.has(p.c) && p.cap !== c.cap);
-      return { texte: `Quelle est la capitale de ce pays : ${c.n} ?`, visuel: { drapeau: c, petit: true },
-        choix: melanger([{ texte: c.cap, ok: true, pays: c }, ...autres.map((p) => ({ texte: p.cap, ok: false, pays: p }))]),
-        reponses: [c.cap, ...c.capAlt], solution: c.cap };
-    },
-  },
-  capitaleInverse: {
-    ok: (c) => !SANS_QUESTION_CAPITALE.has(c.c),
-    faire: (c) => ({ texte: `${c.cap} est la capitale de quel pays ?`, choix: choixPays(c, intrus(c, 3, (p) => p.cap !== c.cap)), reponses: [c.n, ...c.alt], solution: c.n }),
-  },
-  carte: {
-    ok: () => true,
-    faire: (c) => ({ texte: 'Quel est ce pays en doré sur la carte ?', visuel: { carte: c }, choix: choixPays(c, intrus(c)), reponses: [c.n, ...c.alt], solution: c.n }),
-  },
-  continent: {
-    qcm: true,
-    ok: () => true,
-    faire: (c) => ({ texte: `Sur quel continent se trouve ce pays : ${c.n} ?`, visuel: { drapeau: c, petit: true },
-      choix: CONTINENTS.map((k) => ({ texte: k, ok: k === c.cont, pays: c })), solution: c.cont }),
-  },
-  voisin: {
-    qcm: true,
-    ok: (c) => c.vois.length > 0,
-    faire: (c) => {
-      const v = PAR_CODE[pioche(c.vois)];
-      const autres = intrus(c, 3, (p) => !c.vois.includes(p.c));
-      return { texte: `Lequel de ces pays est un voisin de ce pays : ${c.n} ?`, choix: choixPays(v, autres), solution: v.n, cible: v, aussi: c };
-    },
-  },
-  plusGrand: { qcm: true, ok: () => true, faire: (c) => plusQue(c, 'sup', 'Lequel de ces pays est le plus grand (en superficie) ?') },
-  plusPeuple: { qcm: true, ok: (c) => c.pop > 0, faire: (c) => plusQue(c, 'pop', 'Lequel de ces pays a le plus d\'habitants ?') },
-  monnaie: {
-    qcm: true,
-    ok: (c) => c.mon.length > 0,
-    faire: (c) => {
-      const vues = new Set([c.mon[0]]);
-      const autres = [];
-      for (const p of melanger([...parContinent(c.cont, [c.c]), ...PAYS])) {
-        if (p.mon[0] && !vues.has(p.mon[0]) && !c.mon.includes(p.mon[0])) { vues.add(p.mon[0]); autres.push(p.mon[0]); }
-        if (autres.length === 3) break;
-      }
-      return { texte: `Quelle est la monnaie de ce pays : ${c.n} ?`, visuel: { drapeau: c, petit: true },
-        choix: melanger([{ texte: c.mon[0], ok: true, pays: c }, ...autres.map((m) => ({ texte: m, ok: false, pays: c }))]), solution: c.mon[0] };
-    },
-  },
-  enclave: {
-    qcm: true,
-    ok: (c) => c.enclave,
-    faire: (c) => ({ texte: 'Lequel de ces pays n\'a aucun accès à la mer ?', choix: choixPays(c, intrus(c, 3, (p) => !p.enclave)), solution: c.n }),
-  },
-};
-// 4 pays bien différents (le premier dépasse le deuxième d'au moins 25 %) ; la bonne réponse est le plus grand
-function plusQue(c, champ, texte) {
-  for (let essai = 0; essai < 30; essai++) {
-    const groupe = [c, ...intrus(c, 3, (p) => p[champ] > 0)].sort((a, b) => b[champ] - a[champ]);
-    if (groupe[0][champ] >= groupe[1][champ] * 1.25) {
-      return { texte, choix: choixPays(groupe[0], groupe.slice(1)), solution: groupe[0].n, cible: groupe[0], champ };
-    }
-  }
-  const groupe = [c, ...intrus(c, 3, (p) => p[champ] > 0)].sort((a, b) => b[champ] - a[champ]);
-  return { texte, choix: choixPays(groupe[0], groupe.slice(1)), solution: groupe[0].n, cible: groupe[0], champ };
-}
-const MODES = {
-  drapeaux: [['drapeau', 3], ['drapeauInverse', 1]],
-  capitales: [['capitale', 3], ['capitaleInverse', 2]],
-  carte: [['carte', 1]],
-  geo: [['continent', 2], ['voisin', 3], ['plusGrand', 2], ['plusPeuple', 2], ['monnaie', 2], ['enclave', 1]],
-  melange: [['drapeau', 3], ['capitale', 2], ['capitaleInverse', 1], ['carte', 3], ['continent', 1], ['voisin', 2], ['plusGrand', 1], ['plusPeuple', 1], ['monnaie', 1], ['enclave', 1]],
-};
-// le défi du jour : 10 questions, de plus en plus dures (pays connus puis tous)
-const DEFI = ['drapeau', 'capitale', 'carte', 'continent', 'drapeauInverse', 'voisin', 'capitaleInverse', 'plusPeuple', 'carte', 'drapeau'];
-
-function piocherType(mode, ecrire, region) {
-  let liste = MODES[mode].filter(([t]) => !(region !== 'monde' && t === 'continent'));
-  if (ecrire && liste.some(([t]) => !TYPES[t].qcm)) liste = liste.filter(([t]) => !TYPES[t].qcm || mode === 'geo');
-  const total = liste.reduce((s, [, p]) => s + p, 0);
-  let x = alea() * total;
-  for (const [t, p] of liste) { x -= p; if (x < 0) return t; }
-  return liste[0][0];
-}
-function poolDe(region, niveau) {
-  return PAYS.filter((p) => (region === 'monde' || p.cont === region || (region === 'Amériques' && p.cont.startsWith('Amérique')))
-    && (niveau === 'tous' || p.connu));
-}
-// une question d'un type donné, sur un pays pas encore vu dans la partie (si possible)
-function fabriquerQuestion(type, liste, deja) {
-  const T = TYPES[type];
-  let candidats = liste.filter((p) => T.ok(p) && !deja.has(p.c));
-  if (!candidats.length) candidats = liste.filter((p) => T.ok(p));
-  if (!candidats.length) return null;
-  const c = pioche(candidats);
-  const q = T.faire(c);
-  q.type = type;
-  q.qcm = !!T.qcm;
-  q.cible = q.cible || c;
-  deja.add(c.c);
-  return q;
-}
 
 // ---------- la partie ----------
 let partie = null;
+let pool = []; // les pays de la partie (région + niveau)
 const options = () => ({ mode: document.querySelector('#modes [aria-checked="true"]').dataset.mode, region: $('opt-region').value,
   niveau: $('opt-niveau').value, reponse: $('opt-reponse').value, longueur: $('opt-longueur').value });
 const cleRecord = (o) => `${o.mode}|${o.region}|${o.niveau}|${o.reponse}|${o.longueur}`;
@@ -272,7 +45,7 @@ function montrer(ecran) {
 async function lancer(o) {
   if (!pseudo()) { const n = await assurerPseudo(); if (!n) return; }
   const jour = o.mode === 'jour';
-  alea = jour ? hasard(numeroDuJour() * 7919 + 17) : Math.random;
+  choisirHasard(jour ? hasard(numeroDuJour() * 7919 + 17) : Math.random);
   const longueur = jour ? DEFI.length : o.longueur === 'serie' ? Infinity : Number(o.longueur);
   partie = { o, jour, num: jour ? numeroDuJour() : 0, longueur, i: 0, score: 0, serie: 0, meilleureSerie: 0, erreurs: [], deja: new Set(),
     debut: Date.now(), questions: [], fini: false };
@@ -287,7 +60,7 @@ async function lancer(o) {
     pool = poolDe(o.region, o.niveau);
   }
   if (partie.questions.some((q) => q && q.type === 'carte') || o.mode === 'carte' || o.mode === 'melange') await chargerCarte().catch(() => {});
-  compterPartie('pays', 'telephone', 0, '1', [pseudo()]);
+  compterPartie('pays', 'telephone');
   montrer('quiz');
   questionSuivante();
 }

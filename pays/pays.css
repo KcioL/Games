@@ -155,3 +155,7 @@ dialog.fiche-ps .fermer { margin-top: 14px; background: var(--nuit-3); width: 10
   .question-ps { font-size: 1.4rem; }
 }
 @media (prefers-reduced-motion: reduce) { .defi-icone, .carte-svg .repere { animation: none; } }
+
+/* sur l'accueil de l'Explorateur : le lien vers le jeu entre amis */
+.explorer-ps.amis-ps { text-decoration: none; border-style: solid;
+  background: linear-gradient(135deg, rgba(61, 125, 216, .35), rgba(61, 125, 216, .12)); border: 1px solid rgba(61, 125, 216, .6); }

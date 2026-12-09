@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Explorateur de pays · entre amis</title>
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌍</text></svg>">
+  <link rel="apple-touch-icon" href="../icones/apple-touch-icon.png">
+  <link rel="manifest" href="../manifest.webmanifest">
+  <meta name="theme-color" content="#0F1633">
+  <meta name="apple-mobile-web-app-title" content="Jeux">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../commun/commun.css">
+  <link rel="stylesheet" href="pays.css">
+  <link rel="stylesheet" href="amis.css">
+  <script type="module" src="amis.js"></script>
+</head>
+<body>
+  <header class="barre">
+    <a class="retour" href="./" aria-label="Retour à l'Explorateur de pays">←<span class="mot"> Pays</span></a>
+    <h1>Pays entre amis</h1>
+    <span class="info-salon" id="info-salon" hidden><span class="etiquette">Salon </span><strong id="code-affiche"></strong></span>
+    <button class="btn btn-discret" id="btn-regles">Règles</button>
+    <button class="btn btn-discret" id="btn-quitter" hidden>Quitter</button>
+  </header>
+
+  <!-- Accueil -->
+  <section class="ecran" id="lobby">
+    <div class="carte-salon">
+      <div class="onglets" role="tablist">
+        <button role="tab" aria-selected="false" data-volet="volet-local">Seul (avec chrono)</button>
+        <button role="tab" aria-selected="true" data-volet="volet-ligne">Entre amis en ligne</button>
+      </div>
+
+      <!-- les réglages (pour « Seul », et pour celui qui crée le salon) -->
+      <div class="reglages-am">
+        <div class="modes-ps" id="modes" role="radiogroup" aria-label="Type de quiz">
+          <button type="button" role="radio" data-mode="drapeaux" aria-checked="true"><span aria-hidden="true">🏳️</span>Drapeaux</button>
+          <button type="button" role="radio" data-mode="capitales" aria-checked="false"><span aria-hidden="true">🏛️</span>Capitales</button>
+          <button type="button" role="radio" data-mode="carte" aria-checked="false"><span aria-hidden="true">🗺️</span>Carte</button>
+          <button type="button" role="radio" data-mode="geo" aria-checked="false"><span aria-hidden="true">🧭</span>Géographie</button>
+          <button type="button" role="radio" data-mode="melange" aria-checked="false"><span aria-hidden="true">🎲</span>Tout mélangé</button>
+        </div>
+        <div class="options-ps">
+          <label>Région
+            <select id="opt-region">
+              <option value="monde">Le monde entier</option>
+              <option value="Europe">Europe</option>
+              <option value="Afrique">Afrique</option>
+              <option value="Amériques">Amériques</option>
+              <option value="Asie">Asie</option>
+              <option value="Océanie">Océanie</option>
+            </select>
+          </label>
+          <label>Pays
+            <select id="opt-niveau">
+              <option value="connus">Les plus connus</option>
+              <option value="tous">Tous (195)</option>
+            </select>
+          </label>
+          <label>Réponse
+            <select id="opt-reponse">
+              <option value="qcm">4 choix</option>
+              <option value="ecrire">À écrire</option>
+            </select>
+          </label>
+          <label>Questions
+            <select id="opt-nb">
+              <option value="10" selected>10</option><option value="15">15</option><option value="20">20</option><option value="30">30</option>
+            </select>
+          </label>
+          <label>Temps par question
+            <select id="opt-temps">
+              <option value="10">10 secondes</option><option value="15" selected>15 secondes</option><option value="20">20 secondes</option><option value="30">30 secondes</option>
+            </select>
+          </label>
+        </div>
+        <label class="case-am"><input type="checkbox" id="opt-essais" checked> Voir les essais ratés des autres (réponses à écrire)</label>
+      </div>
+
+      <div class="volet" id="volet-local" hidden>
+        <p>Les mêmes quiz que l'Explorateur, mais avec un chrono et des points de rapidité.</p>
+        <div hidden><select id="local-nb"><option value="1" selected>1</option></select><div id="local-noms"></div></div>
+        <button class="btn btn-principal" id="btn-local" disabled>Jouer</button>
+      </div>
+      <div class="volet" id="volet-ligne">
+        <p>Tout le monde a la même question en même temps, chacun sur son téléphone : bonne réponse = 500 points, plus jusqu'à 500 points de rapidité. Un joueur crée le salon (avec les réglages ci-dessus), les autres entrent le code à 4 lettres.</p>
+        <label>Ton pseudo
+          <input id="pseudo" maxlength="16" autocomplete="nickname">
+        </label>
+        <label>Joueurs
+          <select id="nb-joueurs">
+            <option value="2" selected>2</option><option value="3">3</option><option value="4">4</option><option value="5">5</option>
+            <option value="6">6</option><option value="7">7</option><option value="8">8</option><option value="10">10</option><option value="12">12</option>
+          </select>
+        </label>
+        <button class="btn btn-principal" id="btn-creer" disabled>Créer un salon</button>
+        <div class="separateur">ou</div>
+        <div class="ligne">
+          <input id="code-salon" maxlength="4" placeholder="CODE" aria-label="Code du salon" autocomplete="off">
+          <button class="btn" id="btn-rejoindre">Rejoindre</button>
+        </div>
+      </div>
+      <button class="btn" id="btn-reprendre" hidden></button>
+    </div>
+  </section>
+
+  <!-- Attente -->
+  <section class="ecran" id="attente" hidden>
+    <div class="carte-salon">
+      <h2>En attente des joueurs</h2>
+      <p>Donne ce code aux autres :</p>
+      <div class="code-grand" id="code-grand"></div>
+      <ul class="liste-places" id="liste-places"></ul>
+    </div>
+  </section>
+
+  <!-- Jeu -->
+  <main id="jeu" class="salle-am" hidden>
+    <div class="plateau-am">
+      <div class="colonne-am">
+        <div class="haut-am">
+          <span class="num-am" id="num"></span>
+          <span class="score-am" id="mon-score"></span>
+        </div>
+        <div class="temps-am" aria-hidden="true"><span id="temps"></span></div>
+        <p class="question-ps" id="question"></p>
+        <div class="visuel-ps" id="visuel"></div>
+        <div class="revelee-am" id="reponse-revelee" hidden></div>
+        <div class="choix-ps" id="choix"></div>
+        <form class="ecrire-ps" id="ecrire" autocomplete="off" hidden>
+          <input id="reponse" placeholder="Ta réponse…" maxlength="60" autocapitalize="sentences" autocorrect="off" spellcheck="false" aria-label="Ta réponse">
+          <button class="btn btn-principal" type="submit">Essayer</button>
+        </form>
+        <p class="info-am" id="info" aria-live="polite"></p>
+        <ul class="essais-am" id="mes-essais"></ul>
+      </div>
+      <aside class="joueurs-am" id="joueurs" hidden>
+        <h2>Joueurs</h2>
+        <ul id="liste-joueurs"></ul>
+      </aside>
+    </div>
+
+    <!-- fin de partie -->
+    <div class="voile-am" id="fin" hidden>
+      <div class="panneau-am">
+        <p class="fin-emoji" id="fin-emoji"></p>
+        <h2 id="fin-titre"></h2>
+        <p id="fin-texte"></p>
+        <ol class="podium-am" id="fin-classement"></ol>
+        <button class="btn btn-principal" id="btn-rejouer" type="button">Rejouer</button>
+        <a class="btn btn-discret" href="./">Retour à l'Explorateur</a>
+      </div>
+    </div>
+  </main>
+
+  <dialog class="regles" id="regles">
+    <h2>Pays entre amis</h2>
+    <ul>
+      <li>Les mêmes quiz que l'Explorateur de pays (drapeaux, capitales, carte, géographie), à plusieurs : tout le monde a <strong>la même question en même temps</strong>, chacun sur son téléphone, avec le même chrono.</li>
+      <li><strong>4 choix</strong> : une seule réponse par question, réfléchis bien. <strong>À écrire</strong> : autant d'essais que tu veux jusqu'à la fin du chrono (accents et petites fautes pardonnés). Certaines questions de géographie (continent, voisins…) gardent leurs 4 choix.</li>
+      <li>Bonne réponse : <strong>500 points</strong>, plus jusqu'à <strong>500 points</strong> si tu réponds vite.</li>
+      <li>À la fin du chrono (ou dès que tout le monde a répondu), la bonne réponse s'affiche pour tous, puis question suivante.</li>
+      <li>Le meilleur score gagne 🏆, le dernier prend un 💩.</li>
+    </ul>
+    <p class="astuce">Données : projet « world-countries » (mledoze, licence ODbL) et REST Countries ; drapeaux : flagcdn.com.</p>
+    <button class="btn fermer">Fermer</button>
+  </dialog>
+  <script src="../commun/service-worker.js"></script>
+</body>
+</html>

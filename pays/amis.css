@@ -1,0 +1,80 @@
+/* ==========================================================================
+   Explorateur de pays, entre amis : le chrono, la liste des joueurs, la réponse pour tous, la fin
+   (les drapeaux, la carte et les choix viennent de pays.css)
+   ========================================================================== */
+.reglages-am { display: grid; gap: 10px; padding: 12px; border-radius: 14px; background: rgba(255, 255, 255, .03); border: 1px solid var(--nuit-3); }
+.reglages-am .modes-ps { grid-template-columns: repeat(auto-fit, minmax(90px, 1fr)); }
+.reglages-am .modes-ps button { padding: 8px 4px; font-size: .88rem; }
+.reglages-am .modes-ps button span { font-size: 1.3rem; }
+.reglages-am .options-ps { grid-template-columns: 1fr 1fr !important; }
+.reglages-am .options-ps label { font-weight: 600; }
+.reglages-am .options-ps label:last-child { grid-column: 1 / -1; }
+.carte-salon label.case-am { display: flex; align-items: center; gap: 8px; font-size: .88rem; font-weight: 500; color: var(--brume); cursor: pointer; }
+.carte-salon .case-am input { width: 18px !important; height: 18px; flex: none; padding: 0; accent-color: var(--or); }
+.volet[hidden] { display: none; }
+
+.salle-am { padding: 10px 10px 40px; }
+.plateau-am { display: grid; grid-template-columns: minmax(0, 1fr); gap: 14px; max-width: 640px; margin: 0 auto; }
+@media (min-width: 900px) {
+  .plateau-am:has(.joueurs-am:not([hidden])) { max-width: 960px; grid-template-columns: minmax(0, 1fr) 280px; align-items: start; }
+  .joueurs-am { position: sticky; top: 70px; }
+}
+.colonne-am { display: grid; grid-template-columns: minmax(0, 1fr); gap: 12px; }
+.haut-am { display: flex; align-items: center; justify-content: space-between; gap: 8px; font-weight: 600; }
+.num-am { color: var(--brume); font-variant-numeric: tabular-nums; }
+.score-am { color: var(--or-clair); font-variant-numeric: tabular-nums; }
+.temps-am { height: 8px; border-radius: 999px; background: var(--nuit-3); overflow: hidden; }
+.temps-am span { display: block; height: 100%; width: 100%; background: linear-gradient(90deg, var(--vert), var(--or)); transition: width .1s linear; }
+.temps-am span.presse { background: var(--rouge); }
+.info-am { margin: 0; min-height: 1.3em; text-align: center; color: var(--brume); font-weight: 600; }
+.info-am.ok { color: #8BE0AE; }
+.info-am.ko { color: #FF9AA8; }
+.qui-am { display: block; font-size: .78rem; font-weight: 500; opacity: .9; margin-top: 4px; }
+.choix-ps.drapeaux .qui-am { margin-top: 2px; }
+.ecrire-ps input:read-only { opacity: .6; }
+
+/* la réponse, montrée à tous à la fin du chrono */
+.revelee-am { display: grid; justify-items: center; gap: 2px; padding: 12px; border-radius: 16px; text-align: center;
+  background: linear-gradient(135deg, rgba(62, 158, 102, .25), rgba(62, 158, 102, .08)); border: 2px solid #2F7A52; animation: revele-am .35s ease both; }
+.revelee-am[hidden] { display: none; }
+.revelee-am span { color: #8BE0AE; font-weight: 600; font-size: .85rem; text-transform: uppercase; letter-spacing: .06em; }
+.revelee-am strong { font-size: 1.4rem; line-height: 1.2; }
+@keyframes revele-am { from { transform: scale(.94); opacity: 0; } }
+
+/* mes essais et ceux des autres */
+.essais-am { list-style: none; margin: -4px 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; }
+.essais-am li, .essais-joueur span { padding: 3px 10px; border-radius: 999px; font-size: .88rem; background: var(--nuit-2); color: var(--brume); }
+.essais-am li.rate, .essais-joueur .rate { text-decoration: line-through; text-decoration-color: rgba(255, 154, 168, .7); }
+.essais-am li.bon, .essais-joueur .bon { background: #2F7A52; color: #fff; font-weight: 700; }
+.joueurs-am { padding: 12px; border-radius: 16px; background: var(--nuit-2); border: 1px solid var(--nuit-3); }
+.joueurs-am[hidden] { display: none; }
+.joueurs-am h2 { margin: 0 0 8px; font-size: 1rem; color: var(--brume); }
+.joueurs-am ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+.joueurs-am li { display: grid; gap: 5px; padding: 8px 10px; border-radius: 12px; background: var(--nuit); border: 2px solid transparent; }
+.joueurs-am li.trouve { border-color: #2F7A52; }
+.joueurs-am li.rate { border-color: #7A2533; }
+.joueurs-am li.moi { box-shadow: inset 0 0 0 1px var(--or); }
+.tete-joueur { display: grid; grid-template-columns: 1.6em 1fr auto; gap: 6px; align-items: center; }
+.tete-joueur strong { min-width: 0; overflow-wrap: anywhere; }
+.tete-joueur .pts { color: var(--or-clair); font-weight: 700; font-variant-numeric: tabular-nums; }
+.essais-joueur { display: flex; flex-wrap: wrap; gap: 4px; color: var(--brume); font-size: .82rem; }
+.essais-joueur span { font-size: .8rem; padding: 2px 8px; }
+
+/* fin */
+.voile-am { position: fixed; inset: 0; z-index: 30; display: grid; place-items: center; padding: 16px; background: rgba(8, 12, 30, .72); backdrop-filter: blur(3px); }
+.voile-am[hidden] { display: none; }
+.panneau-am { width: min(100%, 420px); max-height: calc(100dvh - 32px); overflow: auto; display: grid; gap: 10px; justify-items: center; padding: 20px 18px; border-radius: 20px; background: var(--nuit-2); border: 1px solid var(--nuit-3); text-align: center; }
+.panneau-am h2 { margin: 0; color: var(--or); }
+.panneau-am p { margin: 0; color: var(--brume); }
+.panneau-am .btn { width: 100%; text-align: center; text-decoration: none; }
+.panneau-am .btn[hidden] { display: none; }
+.podium-am { list-style: none; margin: 0; padding: 0; width: 100%; display: grid; gap: 5px; text-align: left; }
+.podium-am[hidden] { display: none; }
+.podium-am li { display: grid; grid-template-columns: 2em 1fr auto; align-items: center; gap: 8px; padding: 7px 10px; border-radius: 10px; background: var(--nuit); }
+.podium-am li.gagnant { box-shadow: inset 0 0 0 2px var(--or); }
+.podium-am .badge { font-weight: 600; font-size: .8rem; color: var(--brume); margin-left: 4px; white-space: nowrap; }
+
+/* mon choix, en attendant la réponse */
+.choix-btn.choisi { box-shadow: inset 0 0 0 3px var(--or); opacity: 1 !important; }
+.choix-btn:disabled:not(.choisi):not(.bon) { opacity: .55; }
+
