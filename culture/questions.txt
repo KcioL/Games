@@ -32,7 +32,7 @@ Quelle entreprise française a créé « Assassin's Creed » ? | Ubisoft
 Dans Tetris, combien de carrés forment chaque pièce ? | 4
 Quel jeu de Riot Games oppose deux équipes de 5 champions sur une carte à trois voies ? | League of Legends
 Dans « Among Us », comment s'appellent les joueurs qui sabotent le vaisseau ? | Les imposteurs
-Quelle console portable de Nintendo avait deux écrans ? | La Nintendo DS
+Quelle console portable de Nintendo avait deux écrans ? | La Nintendo DS / DS
 Dans « Animal Crossing », quel raton laveur nous vend une maison ? | Tom Nook
 Dans quel jeu affronte-t-on les Zergs et les Protoss ? | StarCraft
 Sur quelle plateforme de jeux la monnaie s'appelle-t-elle les « Robux » ? | Roblox
@@ -40,7 +40,7 @@ Quel studio japonais a créé la série « Final Fantasy » ? | Square Enix
 Dans « Street Fighter », quel personnage en kimono blanc lance le célèbre « Hadoken » ? | Ryu
 De quel jeu vidéo vient cette image ? | Elden Ring | elden-ring-db00.webp
 De quel jeu vidéo vient cette image ? | Fallout 4 | fallout-4-cc92.webp
-De quel jeu vidéo vient cette image ? | Call of Duty / COD | call-of-duty-6ff7.webp
+De quel jeu vidéo vient cette image ? | Call of Duty / COD / Black ops | call-of-duty-6ff7.webp
 De quel jeu vidéo vient cette image ? | GTA V / Grand Theft Auto V | gta-v-d46b.webp
 De quel jeu vidéo vient cette image ? | GTA VI / Grand Theft Auto VI | gta-vi-c1d4.webp
 De quel jeu vidéo vient cette image ? | Spyro / Spyro the Dragon | spyro-e620.webp
@@ -62,7 +62,7 @@ De quel jeu vidéo vient cette image ? | Subnautica | subnautica-fcd4.webp
 De quel jeu vidéo vient cette image ? | The Blood of Dawnwalker / Dawnwalker | the-blood-of-dawnwalker-254a.webp
 De quel jeu vidéo vient cette image ? | Assassin's Creed IV Black Flag / Black Flag / AC4 | assassin-s-creed-iv-black-flag-2ecc.webp
 De quel jeu vidéo vient cette image ? | The Crew Motorfest / The Crew / Motorfest | the-crew-motorfest-c05e.webp
-De quel jeu vidéo vient cette image ? | Forza Horizon 5 | forza-horizon-5-6b53.webp
+De quel jeu vidéo vient cette image ? | Forza Horizon 5 / Forza | forza-horizon-5-6b53.webp
 De quel jeu vidéo vient cette image ? | The Elder Scrolls V : Skyrim / Skyrim | the-elder-scrolls-v-skyrim-3a48.webp
 De quel jeu vidéo vient cette image ? | Rainbow Six Siege / R6 | rainbow-six-siege-1afc.webp
 De quel jeu vidéo vient cette image ? | XCOM 2 | xcom-2-b07f.webp
@@ -72,7 +72,7 @@ De quel jeu vidéo vient cette image ? | DayZ | dayz-6213.webp
 De quel jeu vidéo vient cette image ? | Ratchet & Clank | ratchet-and-clank-3399.webp
 De quel jeu vidéo vient cette image ? | Crash Bandicoot / Crash | crash-bandicoot-9349.webp
 De quel jeu vidéo vient cette image ? | Kingdom Come : Deliverance | kingdom-come-delivrance-1bb5.webp
-De quel jeu vidéo vient cette image ? | Detroit : Become Human / Detroit | detroit-become-human-5d2a.webp
+De quel jeu vidéo vient cette image ? | Detroit : Become Human / Detroit | detroit-become-human-5dcd.webp
 Qui est ce personnage ? | Connor / Conor | conor-ce51.webp
 De quel jeu vidéo vient cette image ? | Clair Obscur : Expedition 33 / Expedition 33 | clair-obscur-expedition-33-596a.webp
 De quel jeu vidéo vient cette image ? | Metro Exodus | metro-exodus-e532.webp
@@ -92,7 +92,7 @@ Qui est ce personnage ? | Solid Snake / Snake | solid-snake-d2f5.webp
 De quel jeu vidéo vient cette image ? | Metal Gear Solid V : The Phantom Pain / MGS 5 / The Phantom Pain | metal-gear-solid-v-phantom-pain-3510.webp
 De quel jeu vidéo vient cette image ? | Uncharted | uncharted-f3a5.webp
 Qui est ce personnage ? | Nathan Drake | nathan-drake-0d02.webp
-Qui est ce personnage ? | Leon S. Kennedy / Leon Kennedy | leon-s-kennedy-9420.webp
+Qui est ce personnage ? | Leon S. Kennedy / Leon Kennedy / Leon / Kennedy | leon-s-kennedy-9420.webp
 Qui est ce personnage ? | Joel / Joel Miller | joel-the-last-of-us-1de6.webp
 De quel jeu vidéo vient cette image ? | The Last of Us | the-last-of-us-05df.webp
 De quel jeu vidéo vient cette image ? | The Witcher 3 / Witcher 3 | the-witcher-3-3b4b.webp
@@ -132,7 +132,7 @@ Dans « My Hero Academia », quel héros transmet son pouvoir à Deku ? | All Mi
 Comment s'appelle le pouvoir que Deku reçoit dans « My Hero Academia » ? | One For All
 Dans « Hunter x Hunter », qui est le meilleur ami de Gon ? | Kirua / Killua
 Dans « Fullmetal Alchemist », lequel des deux frères a son âme dans une armure ? | Alphonse
-Quel manga raconte l'histoire de Yuji Itadori, qui avale un doigt de Sukuna ? | Jujutsu Kaisen
+Quel manga raconte l'histoire de Yuji Itadori, qui avale un doigt de Sukuna ? | Jujutsu Kaisen / jjk
 Dans « Chainsaw Man », quel outil Denji fait-il sortir de son corps ? | Des tronçonneuses / Une tronçonneuse
 Comment s'appelle le héros de « Bleach » ? | Ichigo Kurosaki
 Dans « Sailor Moon », quel est le vrai nom de l'héroïne (Bunny en VF) ? | Usagi Tsukino / Usagi
@@ -232,7 +232,7 @@ Dans le premier « Shrek », quel animal bavard accompagne Shrek ? | Un âne
 Dans quelle série des enfants de Hawkins affrontent-ils le « Monde à l'envers » ? | Stranger Things
 Quelle série raconte la lutte de grandes familles pour le Trône de fer ? | Game of Thrones / Le Trône de fer
 Dans « La Casa de Papel », quel est le surnom du cerveau du braquage ? | Le Professeur / Professeur
-Dans « Breaking Bad », quel est le métier de Walter White au début de la série ? | Professeur de chimie / Prof de chimie
+Dans « Breaking Bad », quel est le métier de Walter White au début de la série ? | Professeur de chimie / Prof de chimie / Professeur
 Quelle série coréenne de Netflix met en scène des jeux d'enfants mortels ? | Squid Game
 Quelle série animée raconte la vie d'une famille jaune de Springfield ? | Les Simpson
 Dans « Friends », dans quel café la bande se retrouve-t-elle ? | Central Perk
@@ -481,7 +481,7 @@ Quelle est cette molécule ? | L'ADN / La double hélice d'ADN | l-adn-f5b2.webp
 
 [Célébrités ⭐]
 Quel est le vrai prénom de Lady Gaga ? | Stefani
-Quel acteur joue Jack dans « Titanic » ? | Leonardo DiCaprio
+Quel acteur joue Jack dans « Titanic » ? | Leonardo DiCaprio / Di Caprio
 Quelle actrice joue Rose dans « Titanic » ? | Kate Winslet
 Quel acteur joue « Mr. Bean » ? | Rowan Atkinson
 Quel acteur est célèbre pour « The Mask » et « Ace Ventura » ? | Jim Carrey
@@ -528,7 +528,7 @@ Qui est cette personne ? | Ryan Gosling | ryan-gosling-ddd7.webp
 Qui est cette personne ? | Chris Hemsworth | chris-hemsworth-36fc.webp
 Qui est cette personne ? | Cillian Murphy | cillian-murphy-2cc6.webp
 Qui est cette personne ? | Michael B. Jordan | michael-b-jordan-fd55.webp
-Qui est cette personne ? | Leonardo DiCaprio | leonardo-di-caprio-64d1.webp
+Qui est cette personne ? | Leonardo DiCaprio / Di Caprio | leonardo-di-caprio-64d1.webp
 Qui est cette personne ? | Brad Pitt | brad-pitt-034b.webp
 Qui est cette personne ? | Keanu Reeves | keanu-reeves-0080.webp
 Qui est cette personne ? | Tom Cruise | tom-cruise-bdb5.webp
@@ -584,7 +584,7 @@ Qui est cette personne ? | Victor Wembanyama / Wemby | victor-wembanyama-0291.we
 Qui est cette personne ? | Tony Parker | tony-parker-b272.webp
 Qui est cette personne ? | Roger Federer | roger-federer-9954.webp
 Qui est cette personne ? | Rafael Nadal | rafael-nadal-246c.webp
-Qui est cette personne ? | Novak Djokovic | novak-djokovic-ead0.webp
+Qui est cette personne ? | Novak Djokovic / Djoko | novak-djokovic-ead0.webp
 Qui est cette personne ? | Serena Williams | serena-williams-b995.webp
 Qui est cette personne ? | Teddy Riner | teddy-riner-e46a.webp
 Qui est cette personne ? | Antoine Dupont | antoine-dupont-8b59.webp
@@ -644,7 +644,7 @@ Quelle civilisation a construit les pyramides de Gizeh ? | L'Égypte antique / L
 Quel pharaon est célèbre pour son tombeau découvert presque intact en 1922 ? | Toutânkhamon
 Qui a été le premier empereur romain ? | Auguste
 Quelle cité romaine a été ensevelie par l'éruption du Vésuve en 79 ? | Pompéi
-Quel empire a fondé Gengis Khan ? | L'Empire mongol
+Quel empire a fondé Gengis Khan ? | L'Empire mongol / Mongol
 En quelle année a commencé la Première Guerre mondiale ? | 1914
 En quelle année s'est terminée la Seconde Guerre mondiale ? | 1945
 Qui a lancé l'Appel du 18 juin 1940 ? | Charles de Gaulle
@@ -740,7 +740,7 @@ Combien de dents a un adulte, dents de sagesse comprises ? | 32
 Qui a peint « La Joconde » ? | Léonard de Vinci
 Dans quel musée peut-on voir « La Joconde » ? | Le Louvre
 Qui a peint le plafond de la chapelle Sixtine ? | Michel-Ange
-Quel peintre néerlandais s'est coupé une partie de l'oreille ? | Vincent van Gogh
+Quel peintre néerlandais s'est coupé une partie de l'oreille ? | Vincent van Gogh / Van Gogh
 Qui a sculpté « Le Penseur » ? | Auguste Rodin
 Qui a écrit « Les Misérables » ? | Victor Hugo
 Qui a écrit « Le Petit Prince » ? | Antoine de Saint-Exupéry
