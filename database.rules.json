@@ -1,0 +1,510 @@
+{
+  "rules": {
+    ".read": false,
+    ".write": false,
+    "uno": {
+      ".read": "query.orderByChild == 'majAt' && query.endAt <= now - 86400000",
+      ".indexOn": [
+        "majAt"
+      ],
+      "$code": {
+        ".read": "$code.matches(/^[A-Z0-9]{4}$/)",
+        ".write": "$code.matches(/^[A-Z0-9]{4}$/)",
+        ".validate": "newData.hasChildren(['status', 'players', 'createdAt']) && newData.child('status').isString() && newData.child('createdAt').isNumber()"
+      }
+    },
+    "bataille": {
+      ".read": "query.orderByChild == 'majAt' && query.endAt <= now - 86400000",
+      ".indexOn": [
+        "majAt"
+      ],
+      "$code": {
+        ".read": "$code.matches(/^[A-Z]{4}$/)",
+        ".write": "$code.matches(/^[A-Z]{4}$/)",
+        ".validate": "newData.hasChildren(['status', 'players', 'createdAt']) && newData.child('status').val().matches(/^(waiting|placement|playing|finished)$/) && newData.child('createdAt').isNumber()"
+      }
+    },
+    "skyjo": {
+      ".read": "query.orderByChild == 'majAt' && query.endAt <= now - 86400000",
+      ".indexOn": [
+        "majAt"
+      ],
+      "$code": {
+        ".read": "$code.matches(/^[A-Z]{4}$/)",
+        ".write": "$code.matches(/^[A-Z]{4}$/)",
+        ".validate": "newData.hasChildren(['status', 'players', 'createdAt']) && newData.child('status').val().matches(/^(waiting|flip|playing|roundEnd|finished)$/) && newData.child('createdAt').isNumber()"
+      }
+    },
+    "blackjack": {
+      ".read": "query.orderByChild == 'majAt' && query.endAt <= now - 86400000",
+      ".indexOn": [
+        "majAt"
+      ],
+      "$code": {
+        ".read": "$code.matches(/^[A-Z]{4}$/)",
+        ".write": "$code.matches(/^[A-Z]{4}$/)",
+        ".validate": "newData.hasChildren(['status', 'players', 'createdAt']) && newData.child('status').val().matches(/^(waiting|mises|jeu|fin|termine)$/) && newData.child('createdAt').isNumber()"
+      }
+    },
+    "poker": {
+      ".read": "query.orderByChild == 'majAt' && query.endAt <= now - 86400000",
+      ".indexOn": [
+        "majAt"
+      ],
+      "$code": {
+        ".read": "$code.matches(/^[A-Z]{4}$/)",
+        ".write": "$code.matches(/^[A-Z]{4}$/)",
+        ".validate": "newData.hasChildren(['status', 'players', 'createdAt']) && newData.child('status').val().matches(/^(waiting|jeu|fin|termine)$/) && newData.child('createdAt').isNumber()"
+      }
+    },
+    "chevaux": {
+      ".read": "query.orderByChild == 'majAt' && query.endAt <= now - 86400000",
+      ".indexOn": [
+        "majAt"
+      ],
+      "$code": {
+        ".read": "$code.matches(/^[A-Z]{4}$/)",
+        ".write": "$code.matches(/^[A-Z]{4}$/)",
+        ".validate": "newData.hasChildren(['status', 'players', 'createdAt']) && newData.child('status').val().matches(/^(waiting|jeu|fin)$/) && newData.child('createdAt').isNumber()"
+      }
+    },
+    "puissance4": {
+      ".read": "query.orderByChild == 'majAt' && query.endAt <= now - 86400000",
+      ".indexOn": [
+        "majAt"
+      ],
+      "$code": {
+        ".read": "$code.matches(/^[A-Z]{4}$/)",
+        ".write": "$code.matches(/^[A-Z]{4}$/)",
+        ".validate": "newData.hasChildren(['status', 'players', 'createdAt']) && newData.child('status').val().matches(/^(waiting|jeu|fin)$/) && newData.child('createdAt').isNumber()"
+      }
+    },
+    "tokyo": {
+      ".read": "query.orderByChild == 'majAt' && query.endAt <= now - 86400000",
+      ".indexOn": [
+        "majAt"
+      ],
+      "$code": {
+        ".read": "$code.matches(/^[A-Z]{4}$/)",
+        ".write": "$code.matches(/^[A-Z]{4}$/)",
+        ".validate": "newData.hasChildren(['status', 'players', 'createdAt']) && newData.child('status').val().matches(/^(waiting|jeu|fin)$/) && newData.child('createdAt').isNumber()"
+      }
+    },
+    "kassen": {
+      ".read": "query.orderByChild == 'majAt' && query.endAt <= now - 86400000",
+      ".indexOn": [
+        "majAt"
+      ],
+      "$code": {
+        ".read": "$code.matches(/^[A-Z]{4}$/)",
+        ".write": "$code.matches(/^[A-Z]{4}$/)",
+        ".validate": "newData.hasChildren(['status', 'players', 'createdAt']) && newData.child('status').val().matches(/^(waiting|clans|echange|jeu|fin)$/) && newData.child('createdAt').isNumber()"
+      }
+    },
+    "undercover": {
+      ".read": "query.orderByChild == 'majAt' && query.endAt <= now - 86400000",
+      ".indexOn": [
+        "majAt"
+      ],
+      "$code": {
+        ".read": "$code.matches(/^[A-Z]{4}$/)",
+        ".write": "$code.matches(/^[A-Z]{4}$/)",
+        ".validate": "newData.hasChildren(['status', 'players', 'createdAt']) && newData.child('status').val().matches(/^(waiting|jeu|fin)$/) && newData.child('createdAt').isNumber()"
+      }
+    },
+    "comptes": {
+      "$uid": {
+        ".read": "auth != null && auth.uid === $uid",
+        ".write": "auth != null && auth.uid === $uid",
+        "kassen": {
+          "decks": {
+            "$clan": {
+              "$emplacement": {
+                ".validate": "$emplacement.matches(/^d[1-3]$/) && newData.hasChildren(['deck', 'majAt']) && newData.child('majAt').isNumber()"
+              }
+            }
+          }
+        }
+      }
+    },
+    "cranes": {
+      ".read": "query.orderByChild == 'majAt' && query.endAt <= now - 86400000",
+      ".indexOn": [
+        "majAt"
+      ],
+      "$code": {
+        ".read": "$code.matches(/^[A-Z]{4}$/)",
+        ".write": "$code.matches(/^[A-Z]{4}$/)",
+        ".validate": "newData.hasChildren(['status', 'players', 'createdAt']) && newData.child('status').val().matches(/^(waiting|ajustement|annonces|jeu|bilan|termine)$/) && newData.child('createdAt').isNumber()"
+      }
+    },
+    "president": {
+      ".read": "query.orderByChild == 'majAt' && query.endAt <= now - 86400000",
+      ".indexOn": [
+        "majAt"
+      ],
+      "$code": {
+        ".read": "$code.matches(/^[A-Z]{4}$/)",
+        ".write": "$code.matches(/^[A-Z]{4}$/)",
+        ".validate": "newData.hasChildren(['status', 'players', 'createdAt']) && newData.child('status').val().matches(/^(waiting|echange|jeu|fin|termine)$/) && newData.child('createdAt').isNumber()"
+      }
+    },
+    "loupgarou": {
+      ".read": "query.orderByChild == 'majAt' && query.endAt <= now - 86400000",
+      ".indexOn": [
+        "majAt"
+      ],
+      "$code": {
+        ".read": "$code.matches(/^[A-Z]{4}$/)",
+        ".write": "$code.matches(/^[A-Z]{4}$/)",
+        ".validate": "newData.hasChildren(['status', 'players', 'createdAt']) && newData.child('status').val().matches(/^(waiting|roles|nuit|jour|chasseur|fin)$/) && newData.child('createdAt').isNumber()"
+      }
+    },
+    "cluedo": {
+      ".read": "query.orderByChild == 'majAt' && query.endAt <= now - 86400000",
+      ".indexOn": [
+        "majAt"
+      ],
+      "$code": {
+        ".read": "$code.matches(/^[A-Z]{4}$/)",
+        ".write": "$code.matches(/^[A-Z]{4}$/)",
+        ".validate": "newData.hasChildren(['status', 'players', 'createdAt']) && newData.child('status').val().matches(/^(waiting|jeu|fin)$/) && newData.child('createdAt').isNumber()"
+      }
+    },
+    "mastermind": {
+      ".read": "query.orderByChild == 'majAt' && query.endAt <= now - 86400000",
+      ".indexOn": [
+        "majAt"
+      ],
+      "$code": {
+        ".read": "$code.matches(/^[A-Z]{4}$/)",
+        ".write": "$code.matches(/^[A-Z]{4}$/)",
+        ".validate": "newData.hasChildren(['status', 'players', 'createdAt']) && newData.child('status').val().matches(/^(waiting|codes|jeu|fin)$/) && newData.child('createdAt').isNumber()"
+      }
+    },
+    "petitbac": {
+      ".read": "query.orderByChild == 'majAt' && query.endAt <= now - 86400000",
+      ".indexOn": [
+        "majAt"
+      ],
+      "$code": {
+        ".read": "$code.matches(/^[A-Z]{4}$/)",
+        ".write": "$code.matches(/^[A-Z]{4}$/)",
+        ".validate": "newData.hasChildren(['status', 'players', 'createdAt']) && newData.child('status').val().matches(/^(waiting|jeu|vote|bilan|fin)$/) && newData.child('createdAt').isNumber()"
+      }
+    },
+    "demineur": {
+      ".read": "query.orderByChild == 'majAt' && query.endAt <= now - 86400000",
+      ".indexOn": [
+        "majAt"
+      ],
+      "$code": {
+        ".read": "$code.matches(/^[A-Z]{4}$/)",
+        ".write": "$code.matches(/^[A-Z]{4}$/)",
+        ".validate": "newData.hasChildren(['status', 'players', 'createdAt']) && newData.child('status').val().matches(/^(waiting|jeu|fin)$/) && newData.child('createdAt').isNumber()"
+      }
+    },
+    "yams": {
+      ".read": "query.orderByChild == 'majAt' && query.endAt <= now - 86400000",
+      ".indexOn": [
+        "majAt"
+      ],
+      "$code": {
+        ".read": "$code.matches(/^[A-Z]{4}$/)",
+        ".write": "$code.matches(/^[A-Z]{4}$/)",
+        ".validate": "newData.hasChildren(['status', 'players', 'createdAt']) && newData.child('status').val().matches(/^(waiting|jeu|fin)$/) && newData.child('createdAt').isNumber()"
+      }
+    },
+    "culture": {
+      ".read": "query.orderByChild == 'majAt' && query.endAt <= now - 86400000",
+      ".indexOn": [
+        "majAt"
+      ],
+      "$code": {
+        ".read": "$code.matches(/^[A-Z]{4}$/)",
+        ".write": "$code.matches(/^[A-Z]{4}$/)",
+        ".validate": "newData.hasChildren(['status', 'players', 'createdAt']) && newData.child('status').val().matches(/^(waiting|jeu|correction|fin)$/) && newData.child('createdAt').isNumber()"
+      }
+    },
+    "pays": {
+      ".read": "query.orderByChild == 'majAt' && query.endAt <= now - 86400000",
+      ".indexOn": [
+        "majAt"
+      ],
+      "$code": {
+        ".read": "$code.matches(/^[A-Z]{4}$/)",
+        ".write": "$code.matches(/^[A-Z]{4}$/)",
+        ".validate": "newData.hasChildren(['status', 'players', 'createdAt']) && newData.child('status').val().matches(/^(waiting|jeu|fin)$/) && newData.child('createdAt').isNumber()"
+      }
+    },
+    "sutom": {
+      ".read": "query.orderByChild == 'majAt' && query.endAt <= now - 86400000",
+      ".indexOn": [
+        "majAt"
+      ],
+      "$code": {
+        ".read": "$code.matches(/^[A-Z]{4}$/)",
+        ".write": "$code.matches(/^[A-Z]{4}$/)",
+        ".validate": "newData.hasChildren(['status', 'players', 'createdAt']) && newData.child('status').val().matches(/^(waiting|jeu|fin)$/) && newData.child('createdAt').isNumber()"
+      }
+    },
+    "stats": {
+      ".read": true,
+      "$site": {
+        "jours": {
+          "$jour": {
+            "vues": {
+              ".write": "$site.matches(/^[a-z0-9-]{2,30}$/) && $jour.matches(/^20[0-9]{2}-[0-9]{2}-[0-9]{2}$/)",
+              ".validate": "newData.isNumber() && newData.val() == (data.exists() ? data.val() : 0) + 1"
+            },
+            "visiteurs": {
+              ".write": "$site.matches(/^[a-z0-9-]{2,30}$/) && $jour.matches(/^20[0-9]{2}-[0-9]{2}-[0-9]{2}$/)",
+              ".validate": "newData.isNumber() && newData.val() == (data.exists() ? data.val() : 0) + 1"
+            },
+            "nouveaux": {
+              ".write": "$site.matches(/^[a-z0-9-]{2,30}$/) && $jour.matches(/^20[0-9]{2}-[0-9]{2}-[0-9]{2}$/)",
+              ".validate": "newData.isNumber() && newData.val() == (data.exists() ? data.val() : 0) + 1"
+            },
+            "appli": {
+              ".write": "$site.matches(/^[a-z0-9-]{2,30}$/) && $jour.matches(/^20[0-9]{2}-[0-9]{2}-[0-9]{2}$/)",
+              ".validate": "newData.isNumber() && newData.val() == (data.exists() ? data.val() : 0) + 1"
+            },
+            "visites": {
+              ".write": "$site.matches(/^[a-z0-9-]{2,30}$/) && $jour.matches(/^20[0-9]{2}-[0-9]{2}-[0-9]{2}$/)",
+              ".validate": "newData.isNumber() && newData.val() == (data.exists() ? data.val() : 0) + 1"
+            },
+            "revenus": {
+              ".write": "$site.matches(/^[a-z0-9-]{2,30}$/) && $jour.matches(/^20[0-9]{2}-[0-9]{2}-[0-9]{2}$/)",
+              ".validate": "newData.isNumber() && newData.val() == (data.exists() ? data.val() : 0) + 1"
+            },
+            "prives": {
+              ".write": "$site.matches(/^[a-z0-9-]{2,30}$/) && $jour.matches(/^20[0-9]{2}-[0-9]{2}-[0-9]{2}$/)",
+              ".validate": "newData.isNumber() && newData.val() == (data.exists() ? data.val() : 0) + 1"
+            },
+            "appareils": {
+              "$type": {
+                ".write": "$site.matches(/^[a-z0-9-]{2,30}$/) && $jour.matches(/^20[0-9]{2}-[0-9]{2}-[0-9]{2}$/) && ($type == 'mobile' || $type == 'ordi')",
+                ".validate": "newData.isNumber() && newData.val() == (data.exists() ? data.val() : 0) + 1"
+              }
+            },
+            "heures": {
+              "$h": {
+                ".write": "$site.matches(/^[a-z0-9-]{2,30}$/) && $jour.matches(/^20[0-9]{2}-[0-9]{2}-[0-9]{2}$/) && $h.matches(/^([0-9]|1[0-9]|2[0-3])$/)",
+                ".validate": "newData.isNumber() && newData.val() == (data.exists() ? data.val() : 0) + 1"
+              }
+            },
+            "retours": {
+              "$r": {
+                ".write": "$site.matches(/^[a-z0-9-]{2,30}$/) && $jour.matches(/^20[0-9]{2}-[0-9]{2}-[0-9]{2}$/) && $r.matches(/^(veille|semaine|mois|plus)$/)",
+                ".validate": "newData.isNumber() && newData.val() == (data.exists() ? data.val() : 0) + 1"
+              }
+            },
+            "pages": {
+              "$page": {
+                ".write": "$site.matches(/^[a-z0-9-]{2,30}$/) && $jour.matches(/^20[0-9]{2}-[0-9]{2}-[0-9]{2}$/) && $page.matches(/^[a-z0-9-]{2,40}$/)",
+                ".validate": "newData.isNumber() && newData.val() == (data.exists() ? data.val() : 0) + 1"
+              }
+            },
+            "sources": {
+              "$source": {
+                ".write": "$site.matches(/^[a-z0-9-]{2,30}$/) && $jour.matches(/^20[0-9]{2}-[0-9]{2}-[0-9]{2}$/) && $source.matches(/^[a-z0-9-]{2,40}$/)",
+                ".validate": "newData.isNumber() && newData.val() == (data.exists() ? data.val() : 0) + 1"
+              }
+            },
+            "systemes": {
+              "$systeme": {
+                ".write": "$site.matches(/^[a-z0-9-]{2,30}$/) && $jour.matches(/^20[0-9]{2}-[0-9]{2}-[0-9]{2}$/) && $systeme.matches(/^[a-z0-9-]{2,40}$/)",
+                ".validate": "newData.isNumber() && newData.val() == (data.exists() ? data.val() : 0) + 1"
+              }
+            },
+            "navigateurs": {
+              "$nav": {
+                ".write": "$site.matches(/^[a-z0-9-]{2,30}$/) && $jour.matches(/^20[0-9]{2}-[0-9]{2}-[0-9]{2}$/) && $nav.matches(/^[a-z0-9-]{2,40}$/)",
+                ".validate": "newData.isNumber() && newData.val() == (data.exists() ? data.val() : 0) + 1"
+              }
+            },
+            "erreurs": {
+              "$page": {
+                ".write": "$site.matches(/^[a-z0-9-]{2,30}$/) && $jour.matches(/^20[0-9]{2}-[0-9]{2}-[0-9]{2}$/) && $page.matches(/^[a-z0-9-]{2,40}$/)",
+                ".validate": "newData.isNumber() && newData.val() == (data.exists() ? data.val() : 0) + 1"
+              }
+            },
+            "actions": {
+              "$action": {
+                "$page": {
+                  ".write": "$site.matches(/^[a-z0-9-]{2,30}$/) && $jour.matches(/^20[0-9]{2}-[0-9]{2}-[0-9]{2}$/) && $action.matches(/^[a-z0-9-]{2,40}$/) && $page.matches(/^[a-z0-9-]{2,40}$/)",
+                  ".validate": "newData.isNumber() && newData.val() == (data.exists() ? data.val() : 0) + 1"
+                }
+              }
+            },
+            "contenus": {
+              "$type": {
+                "$id": {
+                  ".write": "$site.matches(/^[a-z0-9-]{2,30}$/) && $jour.matches(/^20[0-9]{2}-[0-9]{2}-[0-9]{2}$/) && $type.matches(/^[a-z0-9-]{2,20}$/) && $id.matches(/^[a-z0-9-]{2,40}$/)",
+                  ".validate": "newData.isNumber() && newData.val() == (data.exists() ? data.val() : 0) + 1"
+                }
+              }
+            },
+            "temps": {
+              "$page": {
+                "s": {
+                  ".write": "$site.matches(/^[a-z0-9-]{2,30}$/) && $jour.matches(/^20[0-9]{2}-[0-9]{2}-[0-9]{2}$/) && $page.matches(/^[a-z0-9-]{2,40}$/)",
+                  ".validate": "newData.isNumber() && newData.val() > (data.exists() ? data.val() : 0) && newData.val() <= (data.exists() ? data.val() : 0) + 1800"
+                },
+                "n": {
+                  ".write": "$site.matches(/^[a-z0-9-]{2,30}$/) && $jour.matches(/^20[0-9]{2}-[0-9]{2}-[0-9]{2}$/) && $page.matches(/^[a-z0-9-]{2,40}$/)",
+                  ".validate": "newData.isNumber() && newData.val() == (data.exists() ? data.val() : 0) + 1"
+                }
+              }
+            },
+            "chargement": {
+              "ms": {
+                ".write": "$site.matches(/^[a-z0-9-]{2,30}$/) && $jour.matches(/^20[0-9]{2}-[0-9]{2}-[0-9]{2}$/)",
+                ".validate": "newData.isNumber() && newData.val() > (data.exists() ? data.val() : 0) && newData.val() <= (data.exists() ? data.val() : 0) + 60000"
+              },
+              "n": {
+                ".write": "$site.matches(/^[a-z0-9-]{2,30}$/) && $jour.matches(/^20[0-9]{2}-[0-9]{2}-[0-9]{2}$/)",
+                ".validate": "newData.isNumber() && newData.val() == (data.exists() ? data.val() : 0) + 1"
+              }
+            },
+            "bugs": {
+              "$id": {
+                ".write": "$site.matches(/^[a-z0-9-]{2,30}$/) && $jour.matches(/^20[0-9]{2}-[0-9]{2}-[0-9]{2}$/) && $id.matches(/^[a-z0-9]{6,24}$/) && !data.exists()",
+                ".validate": "newData.hasChildren(['m', 'f', 'p', 't'])",
+                "m": {
+                  ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 200"
+                },
+                "f": {
+                  ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 80"
+                },
+                "p": {
+                  ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 40"
+                },
+                "t": {
+                  ".validate": "newData.isNumber() && (data.exists() ? newData.val() == data.val() : newData.val() == now)"
+                },
+                "$autre": {
+                  ".validate": false
+                }
+              }
+            },
+            "journal": {
+              "$id": {
+                ".write": "$site.matches(/^[a-z0-9-]{2,30}$/) && $jour.matches(/^20[0-9]{2}-[0-9]{2}-[0-9]{2}$/) && $id.matches(/^[a-z0-9-]{6,30}$/) && !data.exists()",
+                ".validate": "newData.hasChildren(['a', 'p', 't'])",
+                "a": {
+                  ".validate": "newData.isString() && newData.val().matches(/^[a-z0-9-]{2,40}$/)"
+                },
+                "p": {
+                  ".validate": "newData.isString() && newData.val().matches(/^[a-z0-9-]{2,40}$/)"
+                },
+                "t": {
+                  ".validate": "newData.isNumber() && (data.exists() ? newData.val() == data.val() : newData.val() == now)"
+                },
+                "m": {
+                  ".write": "$site.matches(/^[a-z0-9-]{2,30}$/) && $jour.matches(/^20[0-9]{2}-[0-9]{2}-[0-9]{2}$/) && data.parent().exists()",
+                  ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 999 && (!data.exists() || newData.val() > data.val())"
+                },
+                "j": {
+                  ".write": "$site.matches(/^[a-z0-9-]{2,30}$/) && $jour.matches(/^20[0-9]{2}-[0-9]{2}-[0-9]{2}$/) && data.parent().exists()",
+                  ".validate": "newData.isString() && newData.val().length <= 3000 && newData.val().matches(/^[0-9+,]+$/)"
+                },
+                "d": {
+                  ".write": "$site.matches(/^[a-z0-9-]{2,30}$/) && $jour.matches(/^20[0-9]{2}-[0-9]{2}-[0-9]{2}$/) && data.parent().exists()",
+                  ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 86400"
+                },
+                "x": {
+                  ".write": "$site.matches(/^[a-z0-9-]{2,30}$/) && $jour.matches(/^20[0-9]{2}-[0-9]{2}-[0-9]{2}$/) && data.parent().exists() && !data.exists()",
+                  ".validate": "newData.val() === true"
+                },
+                "n": {
+                  ".write": "$site.matches(/^[a-z0-9-]{2,30}$/) && $jour.matches(/^20[0-9]{2}-[0-9]{2}-[0-9]{2}$/) && data.parent().exists()",
+                  ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 400"
+                },
+                "$autre": {
+                  ".validate": false
+                }
+              }
+            },
+            "resultats": {
+              "$id": {
+                ".write": "$site.matches(/^[a-z0-9-]{2,30}$/) && $jour.matches(/^20[0-9]{2}-[0-9]{2}-[0-9]{2}$/) && $id.matches(/^[a-z0-9]{6,24}$/) && !data.exists()",
+                ".validate": "newData.hasChildren(['p', 'n', 't', 'g'])",
+                "p": {
+                  ".validate": "newData.isString() && newData.val().matches(/^[a-z0-9-]{2,40}$/)"
+                },
+                "n": {
+                  ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 16"
+                },
+                "t": {
+                  ".validate": "newData.isNumber() && (data.exists() ? newData.val() == data.val() : newData.val() == now)"
+                },
+                "g": {
+                  ".validate": "newData.isString() && newData.val().matches(/^(trouve|rate|abandon)$/)"
+                },
+                "e": {
+                  ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 999"
+                },
+                "s": {
+                  ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 604800"
+                },
+                "k": {
+                  ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 100000"
+                },
+                "i": {
+                  ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 999"
+                },
+                "m": {
+                  ".validate": "newData.isString() && newData.val().matches(/^[a-z]{2,10}$/)"
+                },
+                "$autre": {
+                  ".validate": false
+                }
+              }
+            }
+          }
+        },
+        "mois": {
+          "$mois": {
+            "visiteurs": {
+              ".write": "$site.matches(/^[a-z0-9-]{2,30}$/) && $mois.matches(/^20[0-9]{2}-[0-9]{2}$/)",
+              ".validate": "newData.isNumber() && newData.val() == (data.exists() ? data.val() : 0) + 1"
+            }
+          }
+        },
+        "total": {
+          "vues": {
+            ".write": "$site.matches(/^[a-z0-9-]{2,30}$/)",
+            ".validate": "newData.isNumber() && newData.val() == (data.exists() ? data.val() : 0) + 1"
+          },
+          "visiteurs": {
+            ".write": "$site.matches(/^[a-z0-9-]{2,30}$/)",
+            ".validate": "newData.isNumber() && newData.val() == (data.exists() ? data.val() : 0) + 1"
+          },
+          "actions": {
+            "$action": {
+              "$page": {
+                ".write": "$site.matches(/^[a-z0-9-]{2,30}$/) && $action.matches(/^[a-z0-9-]{2,40}$/) && $page.matches(/^[a-z0-9-]{2,40}$/)",
+                ".validate": "newData.isNumber() && newData.val() == (data.exists() ? data.val() : 0) + 1"
+              }
+            }
+          }
+        },
+        "noms": {
+          "$type": {
+            "$id": {
+              ".write": "$site.matches(/^[a-z0-9-]{2,30}$/) && $type.matches(/^[a-z0-9-]{2,20}$/) && $id.matches(/^[a-z0-9-]{2,40}$/) && !data.exists()",
+              ".validate": "newData.isString() && newData.val().length >= 1 && newData.val().length <= 80"
+            }
+          }
+        },
+        "direct": {
+          "$visite": {
+            ".write": "$site.matches(/^[a-z0-9-]{2,30}$/) && $visite.matches(/^[a-z0-9]{6,24}$/)",
+            ".validate": "newData.hasChildren(['p', 't']) && newData.child('p').isString() && newData.child('p').val().length <= 40 && newData.child('t').isNumber()"
+          }
+        }
+      }
+    }
+  }
+}
