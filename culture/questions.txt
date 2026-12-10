@@ -262,7 +262,7 @@ De quel film vient cette image ? | Scarface | scarface-b62a.webp
 De quel film vient cette image ? | Gladiator | gladiator-eabf.webp
 De quel film vient cette image ? | Mad Max : Fury Road / Mad Max | mad-max-fury-road-b61c.webp
 De quel film vient cette image ? | Die Hard / Piège de cristal | die-hard-0e2b.webp
-De quel film vient cette image ? | Le Cinquième Élément / The Fifth Element | le-5eme-element-7a0a.webp
+De quel film vient cette image ? | Le Cinquième Élément / The Fifth Element / 5ème élément/ 5e élément | le-5eme-element-7a0a.webp
 De quel film vient cette image ? | Le Loup de Wall Street / The Wolf of Wall Street | le-loup-de-wall-street-ff90.webp
 De quel film vient cette image ? | Scream | scream-3149.webp
 De quel film vient cette image ? | Scary Movie | scary-movie-7bee.webp
@@ -311,7 +311,7 @@ De quel film vient cette image ? | Fast and Furious / Fast & Furious / The Fast 
 De quel film vient cette image ? | Fast and Furious : Tokyo Drift / Fast & Furious Tokyo Drift / Tokyo Drift / Fast and Furious 3 | fast-and-furious-tokyo-drift-f78c.webp
 De quel film vient cette image ? | Titanic | titanic-1d17.webp
 De quel film vient cette image ? | Alien / Alien, le huitième passager / Alien le 8e passager | alien-4714.webp
-De quel film vient cette image ? | Terminator 2 / Terminator 2 : Le Jugement dernier / Judgment Day / T2 | terminator-2-d994.webp
+De quel film vient cette image ? | Terminator 2 / Terminator 2 : Le Jugement dernier / Judgment Day / T2 / terminator | terminator-2-d994.webp
 De quel film vient cette image ? | The Truman Show / Truman Show | the-truman-show-4d04.webp
 De quel film vient cette image ? | Inception | inception-f775.webp
 De quel film vient cette image ? | Taxi | taxi-59b4.webp
@@ -547,7 +547,7 @@ Quel pays a gagné la Coupe du monde de football 2022 ? | L'Argentine
 Quel joueur a été le meilleur buteur de la Coupe du monde 2022 ? | Kylian Mbappé
 Quel Français a marqué deux buts de la tête en finale de la Coupe du monde 1998 ? | Zinédine Zidane
 Quel footballeur portugais est surnommé « CR7 » ? | Cristiano Ronaldo
-Quels pays organisent ensemble la Coupe du monde 2026 avec le Mexique ? | Les États-Unis et le Canada / Canada et États-Unis
+Quels pays organisent ensemble la Coupe du monde 2026 avec le Mexique ? | Les États-Unis et le Canada / Canada et États-Unis / USA
 Tous les combien d'années ont lieu les Jeux olympiques d'été ? | 4 ans
 Dans quelle ville ont eu lieu les Jeux olympiques d'été de 2024 ? | Paris
 Combien d'anneaux y a-t-il sur le drapeau olympique ? | 5
