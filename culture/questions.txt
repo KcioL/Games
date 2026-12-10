@@ -23,7 +23,7 @@ Quelle entreprise a créé la console PlayStation ? | Sony
 Quelle entreprise fabrique la Xbox ? | Microsoft
 En quelle année est sortie la Nintendo Switch ? | 2017
 Dans Pac-Man, combien de fantômes poursuivent Pac-Man ? | 4
-Quel studio a créé la série « Grand Theft Auto » ? | Rockstar Games
+Quel studio a créé la série « Grand Theft Auto » ? | Rockstar Games / Rockstar
 Dans quelle ville imaginaire se déroule « Grand Theft Auto V » ? | Los Santos
 Dans quel jeu de « battle royale » peut-on construire des murs et des rampes pendant le combat ? | Fortnite
 Comment s'appelle le soldat en armure verte héros de la série « Halo » ? | Master Chief
@@ -407,7 +407,7 @@ Qui a mis au point l'ampoule électrique à incandescence vendue au grand public
 À qui attribue-t-on l'invention du téléphone en 1876 ? | Graham Bell
 Qui a inventé l'imprimerie à caractères mobiles en Europe ? | Gutenberg
 Quel inventeur italien est associé à la naissance de la radio (TSF) ? | Guglielmo Marconi
-Qui a inventé la pile électrique ? | Alessandro Volta
+Qui a inventé la pile électrique ? | Alessandro Volta / Volta
 Quels frères ont inventé le cinématographe ? | Les frères Lumière
 Quels frères ont fait voler le premier avion à moteur en 1903 ? | Les frères Wright
 Quels frères ont fait voler la première montgolfière ? | Les frères Montgolfier
