@@ -76,7 +76,7 @@ S'il dit avoir modifié les règles de son côté, lui demander la dernière ver
 - Chaque jeu en ligne a un bloc qui liste ses statuts autorisés, par exemple `newData.child('status').val().matches(/^(waiting|jeu|fin)$/)`.
   **Ajouter un jeu en ligne ou un nouveau statut = mettre à jour ce fichier.**
 - Le bloc `stats` doit couvrir tout ce que `suivi.js` écrit. Il sert aussi au Portfolio (même base).
-- `stats-sites/regles.json` est le bloc `stats` utilisé pour les autres sites : il n'est **pas identique** à celui de ce fichier (plus strict sur plusieurs points). Ne pas les mélanger sans demander.
+- **Référence pour le bloc `stats` : celui de `database.rules.json`** (c'est celui appliqué à la base, confirmé par le propriétaire le 10/12/2026). `stats-sites/regles.json` en est une variante différente (plus stricte sur le format des joueurs, la durée, le direct ; journal jusqu'à 40 caractères) : ne pas la recopier dans les règles du site de jeux.
 
 ## Notes par jeu
 
