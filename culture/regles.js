@@ -176,23 +176,37 @@ function melanger(l, alea = Math.random) {
   return r;
 }
 // n questions des catégories choisies, mélangées et réparties entre les catégories
-export function tirerQuestions(cats, noms, n, dejaVues = new Set(), alea = Math.random) {
+// dejaVues : { question (texte + réponse) : n° de la partie où elle est sortie } (ou un Set)
+// Dans chaque catégorie : d'abord les questions jamais vues (au hasard), puis celles vues il y a le plus longtemps.
+export const cleQuestion = (q) => q.t + q.r + (q.img ? `|${q.img}` : ''); // (l'image : plusieurs « De quel anime vient cette image ? » ont la même réponse)
+export function tirerQuestions(cats, noms, n, dejaVues = {}, alea = Math.random) {
+  const vue = dejaVues instanceof Set ? (k) => (dejaVues.has(k) ? 1 : 0) : (k) => dejaVues[k] || 0;
   const ambigus = motsAmbigus(cats);
   // les questions qui attendent encore leur image ne sortent pas
   const jouables = cats.map((c) => ({ ...c, questions: c.questions.filter((q) => !q.attente) })).filter((c) => c.questions.length);
   const choisies = jouables.filter((c) => !noms || !noms.length || noms.includes(c.nom));
   const piles = melanger(choisies, alea).map((c) => {
-    const neuves = c.questions.filter((q) => !dejaVues.has(q.t + q.r));
-    return { c, pile: melanger(neuves.length >= Math.min(3, c.questions.length) ? neuves : c.questions, alea) };
+    // mélangées, puis rangées de la moins récemment vue à la plus récente (le tri garde le hasard entre égales)
+    const pile = melanger(c.questions, alea).sort((a, b) => vue(cleQuestion(a)) - vue(cleQuestion(b)));
+    return { c, pile };
   });
   const res = [];
+  // chaque question est prise dans une catégorie tirée au sort, en proportion des questions jamais vues qui
+  // lui restent : les petites catégories ne s'épuisent pas avant les grandes. Quand tout a été vu :
+  // la question vue il y a le plus longtemps, toutes catégories confondues.
   while (res.length < n && piles.some((p) => p.pile.length)) {
-    piles.forEach(({ c, pile }) => {
-      if (res.length >= n || !pile.length) return;
-      const q = pile.shift();
-      const amb = [...new Set(q.r.split(/\s+\/\s+/).flatMap((v) => mots(v)))].filter((m) => ambigus.has(m));
-      res.push({ t: q.t, r: q.r, img: q.img || '', cat: c.nom, ...(amb.length ? { amb } : {}) });
-    });
+    const restes = piles.map((p) => p.pile.filter((q) => !vue(cleQuestion(q))).length);
+    const total = restes.reduce((t, x) => t + x, 0);
+    let choix;
+    if (total > 0) {
+      let r = alea() * total;
+      choix = piles.find((p, i) => (r -= restes[i]) < 0) || piles.find((p, i) => restes[i] > 0);
+    } else {
+      choix = piles.filter((p) => p.pile.length).sort((x, y) => vue(cleQuestion(x.pile[0])) - vue(cleQuestion(y.pile[0])))[0];
+    }
+    const q = choix.pile.shift();
+    const amb = [...new Set(q.r.split(/\s+\/\s+/).flatMap((v) => mots(v)))].filter((m) => ambigus.has(m));
+    res.push({ t: q.t, r: q.r, img: q.img || '', cat: choix.c.nom, ...(amb.length ? { amb } : {}) });
   }
   return melanger(res, alea);
 }

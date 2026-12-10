@@ -21,6 +21,11 @@ const WIKI = { GEO: 'Géorgie (pays)', GRD: 'Grenade (pays)', DMA: 'Dominique (p
 // ---------- petits outils ----------
 const memoire = () => { try { return JSON.parse(localStorage.getItem(CLE)) || {}; } catch (e) { return {}; } };
 const ecrireMemoire = (m) => { try { localStorage.setItem(CLE, JSON.stringify(m)); } catch (e) { /* plein */ } };
+// (avant la v180, rejoindre une partie en ligne écrivait ici le salon { code, place, local } : on le retire)
+(function nettoyerMemoire() {
+  const m = memoire();
+  if ('code' in m || 'place' in m) { delete m.code; delete m.place; delete m.local; ecrireMemoire(m); }
+}());
 const nombre = (n) => Math.round(n).toLocaleString('fr-FR');
 function population(n) {
   if (!n) return 'inconnue';

@@ -186,7 +186,10 @@ function genererCode() {
 }
 
 export function initSalon({ jeu, etatInitial, demarrer, afficher, quiDoitJouer, secret, validerLocal, validerEnLigne, pseudoObligatoire = false }) {
-  const cleSession = 'jeux-vol:' + jeu;
+  // (« salon: » : sans lui, la clé était celle des réglages de certains jeux, comme Culture G ou l'Explorateur de pays,
+  //  et rejoindre une partie les effaçait)
+  const cleSession = `jeux-vol:salon:${jeu}`;
+  const ancienneCle = 'jeux-vol:' + jeu;
   const clePseudo = 'jeux-vol:pseudo';
   const CODE_LOCAL = 'LOCAL';
   let code = null;
@@ -297,12 +300,21 @@ export function initSalon({ jeu, etatInitial, demarrer, afficher, quiDoitJouer, 
 
   // Session mémorisée : permet de revenir dans la partie après un rechargement de la page
   function lireSession() {
-    try { return JSON.parse(localStorage.getItem(cleSession)); } catch (e) { return null; }
+    try {
+      const s = JSON.parse(localStorage.getItem(cleSession));
+      if (s) return s;
+      // une partie en cours enregistrée avant le changement de clé (seulement si c'est bien une partie)
+      const ancien = JSON.parse(localStorage.getItem(ancienneCle));
+      return ancien && typeof ancien.code === 'string' && typeof ancien.place === 'number' ? ancien : null;
+    } catch (e) { return null; }
   }
   function ecrireSession(s) {
     try {
       if (s) localStorage.setItem(cleSession, JSON.stringify(s));
       else localStorage.removeItem(cleSession);
+      // l'ancienne clé : effacée seulement si elle contenait une partie (jamais les réglages d'un jeu)
+      const ancien = JSON.parse(localStorage.getItem(ancienneCle) || 'null');
+      if (ancien && typeof ancien.code === 'string' && typeof ancien.place === 'number') localStorage.removeItem(ancienneCle);
     } catch (e) { /* rien */ }
   }
 

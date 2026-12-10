@@ -23,11 +23,28 @@ let tousTrouveDepuis = 0;
 // ---------- mémoire du téléphone : réglages + questions déjà vues ----------
 const memoire = () => { try { return JSON.parse(localStorage.getItem(CLE)) || {}; } catch (e) { return {}; } };
 const ecrireMemoire = (m) => { try { localStorage.setItem(CLE, JSON.stringify(m)); } catch (e) { /* plein */ } };
+// (avant la v180, rejoindre une partie en ligne écrivait ici le salon { code, place, local } : on le retire)
+(function nettoyerMemoire() {
+  const m = memoire();
+  if ('code' in m || 'place' in m) { delete m.code; delete m.place; delete m.local; ecrireMemoire(m); }
+}());
+// vues : { question : n° de la partie où elle est sortie }. Chaque téléphone note les questions de chaque partie
+// jouée (pas seulement celui qui crée le salon) : le prochain hôte évite ce que le groupe a déjà eu.
+function vuesDe(m) {
+  if (Array.isArray(m.vues)) return Object.fromEntries(m.vues.map((k, i) => [k, i + 1])); // ancienne liste
+  return m.vues || {};
+}
 function noterVues(questions) {
   const m = memoire();
-  m.vues = [...new Set([...(m.vues || []), ...questions.map((q) => q.t + q.r)])].slice(-600);
+  const vues = vuesDe(m);
+  const tour = Math.max(0, ...Object.values(vues)) + 1;
+  questions.forEach((q) => { vues[R.cleQuestion(q)] = tour; });
+  // on garde les 3000 plus récentes
+  const garder = Object.entries(vues).sort((a, b) => b[1] - a[1]).slice(0, 3000);
+  m.vues = Object.fromEntries(garder);
   ecrireMemoire(m);
 }
+const partiesNotees = new Set();
 
 // ---------- les catégories ----------
 const categoriesChoisies = () => [...document.querySelectorAll('#categories .cat-btn[aria-pressed="true"]')].map((b) => b.dataset.nom);
@@ -84,9 +101,7 @@ fetch('questions.txt', { cache: 'no-cache' }).then((r) => { if (!r.ok) throw new
 }).catch(() => { $('categories').textContent = 'Impossible de charger les questions. Vérifie ta connexion puis recharge la page.'; });
 
 function tirer(s) {
-  const qs = R.tirerQuestions(CATS, s.cats, s.nb, new Set(memoire().vues || []));
-  noterVues(qs);
-  return qs;
+  return R.tirerQuestions(CATS, s.cats, s.nb, vuesDe(memoire()));
 }
 
 // ---------- le salon ----------
@@ -105,6 +120,12 @@ const salon = initSalon({
     etat = R.normaliser(s);
     maPlace = place;
     if (!avant || avant.partie !== etat.partie) enRevue = false;
+    // les questions de cette partie sont notées « vues » sur ce téléphone (une fois par partie)
+    const cleP = `${etat.createdAt || ''}-${etat.partie}`;
+    if ((etat.status === 'jeu' || etat.status === 'fin') && etat.questions && etat.questions.length && !partiesNotees.has(cleP)) {
+      partiesNotees.add(cleP);
+      noterVues(etat.questions);
+    }
     if (etat.status === 'fin' && avant && avant.status !== 'fin' && (salon.estLocal() || maPlace === 0)) envoyerResultats(etat);
     rendre();
   },
