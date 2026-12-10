@@ -305,6 +305,27 @@ Qui est ce personnage ? | Hal | hal-dfee.webp
 Qui est ce personnage ? | Eric Cartman / Cartman | eric-cartman-16ae.webp
 Qui est ce personnage ? | Apu / Apu Nahasapeemapetilon | apu-ad58.webp
 Qui est ce personnage ? | Rick Sanchez | rick-sanchez-2b36.webp
+De quel film vient cette image ? | I, Robot / I Robot / Moi, robot | i-robot-3a4f.webp
+De quel film vient cette image ? | Je suis une légende / I Am Legend | je-suis-une-legende-7edf.webp
+De quel film vient cette image ? | Fast and Furious / Fast & Furious / The Fast and the Furious / Rapides et dangereux | fast-and-furious-016f.webp
+De quel film vient cette image ? | Fast and Furious : Tokyo Drift / Fast & Furious Tokyo Drift / Tokyo Drift / Fast and Furious 3 | fast-and-furious-tokyo-drift-f78c.webp
+De quel film vient cette image ? | Titanic | titanic-1d17.webp
+De quel film vient cette image ? | Alien / Alien, le huitième passager / Alien le 8e passager | alien-4714.webp
+De quel film vient cette image ? | Terminator 2 / Terminator 2 : Le Jugement dernier / Judgment Day / T2 | terminator-2-d994.webp
+De quel film vient cette image ? | The Truman Show / Truman Show | the-truman-show-4d04.webp
+De quel film vient cette image ? | Inception | inception-f775.webp
+De quel film vient cette image ? | Taxi | taxi-59b4.webp
+De quel film vient cette image ? | Le Bon, la Brute et le Truand / The Good, the Bad and the Ugly | le-bon-la-brute-et-le-truand-8cc1.webp
+De quel film vient cette image ? | Pirates des Caraïbes / Pirates of the Caribbean | pirates-des-caraibes-4443.webp
+De quel film vient cette image ? | Real Steel | real-steel-c918.webp
+De quel film vient cette image ? | American Pie | american-pie-ab27.webp
+Qui est ce personnage ? | Steve Stifler / Stifler | steve-stifler-e6bb.webp
+De quel film vient cette image ? | American Nightmare / The Purge / American Nightmare : The Purge | american-nightmare-3f04.webp
+De quel film vient cette image ? | Very Bad Trip / The Hangover / Hangover | very-bad-trip-3667.webp
+De quel film vient cette image ? | Bienvenue à Zombieland / Zombieland | bienvenue-a-zombieland-0627.webp
+Qui est cette personne ? | Woody Harrelson | woody-harrelson-52f1.webp
+De quel film vient cette image ? | Hunger Games / The Hunger Games | hunger-games-6c9d.webp
+De quel film vient cette image ? | Insaisissables / Insaisissable / Now You See Me | insaisissable-e640.webp
 
 [Musique 🎵]
 Combien de cordes a une guitare classique ? | 6
