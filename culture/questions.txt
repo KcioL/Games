@@ -453,7 +453,7 @@ Quelle est cette invention ? | Cinématographe | cinematographe-60c4.webp
 Quelle est cette invention ? | Machine à calculer de Pascal / Pascaline | machine-a-calculer-de-pascal-01c9.webp
 Qui est cette personne ? | Albert Einstein | albert-einstein-8f4d.webp
 Qui est cette personne ? | Marie Curie | marie-curie-bac0.webp
-Qui est cette personne ? | Nikola Tesla | nikola-tesla-6ee1.webp
+Qui est cette personne ? | Nikola Tesla / Tesla | nikola-tesla-6ee1.webp
 Qui est cette personne ? | Isaac Newton | isaac-newton-4de5.webp
 Qui est cette personne ? | Thomas Edison | thomas-edison-01f6.webp
 Qui est cette personne ? | Stephen Hawking | stephen-hawking-a93b.webp
