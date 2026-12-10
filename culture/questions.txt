@@ -61,7 +61,7 @@ De quel jeu vidéo vient cette image ? | The Forest | the-forest-2a57.webp
 De quel jeu vidéo vient cette image ? | Subnautica | subnautica-fcd4.webp
 De quel jeu vidéo vient cette image ? | The Blood of Dawnwalker / Dawnwalker | the-blood-of-dawnwalker-254a.webp
 De quel jeu vidéo vient cette image ? | Assassin's Creed IV Black Flag / Black Flag / AC4 | assassin-s-creed-iv-black-flag-2ecc.webp
-De quel jeu vidéo vient cette image ? | The Crew Motorfest | the-crew-motorfest-c05e.webp
+De quel jeu vidéo vient cette image ? | The Crew Motorfest / The Crew / Motorfest | the-crew-motorfest-c05e.webp
 De quel jeu vidéo vient cette image ? | Forza Horizon 5 | forza-horizon-5-6b53.webp
 De quel jeu vidéo vient cette image ? | The Elder Scrolls V : Skyrim / Skyrim | the-elder-scrolls-v-skyrim-3a48.webp
 De quel jeu vidéo vient cette image ? | Rainbow Six Siege / R6 | rainbow-six-siege-1afc.webp
@@ -502,7 +502,7 @@ Quelle star de la télé-réalité a épousé Kanye West en 2014 ? | Kim Kardash
 Quelle chanteuse colombienne a chanté « Waka Waka » ? | Shakira
 Quel chanteur canadien a été découvert sur YouTube et a chanté « Baby » ? | Justin Bieber
 Quel chanteur jamaïcain est la grande icône du reggae ? | Bob Marley
-Quelle princesse britannique est morte dans un accident à Paris en 1997 ? | Diana
+Quelle princesse britannique est morte dans un accident à Paris en 1997 ? | Diana / Lady Di / Lady Diana / Diana Spencer
 Quel illusionniste a fait « disparaître » la statue de la Liberté à la télévision en 1983 ? | David Copperfield
 Quel chef écossais présente la version britannique de « Cauchemar en cuisine » ? | Gordon Ramsay
 Qui a écrit la saga « Harry Potter » ? | J. K. Rowling
