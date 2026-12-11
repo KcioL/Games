@@ -46,7 +46,7 @@ De quel jeu vidéo vient cette image ? | GTA VI / Grand Theft Auto VI | gta-vi-c
 De quel jeu vidéo vient cette image ? | Spyro / Spyro the Dragon | spyro-e620.webp
 De quel jeu vidéo vient cette image ? | Super Mario 64 | super-mario-64-8789.webp
 De quel jeu vidéo vient cette image ? | Batman Arkham Knight | batman-arkham-knight-d2c0.webp
-De quel jeu vidéo vient cette image ? | Dark Souls 3 | dark-souls-3-78c0.webp
+De quel jeu vidéo vient cette image ? | Dark Souls 3 / Dark souls | dark-souls-3-78c0.webp
 De quel jeu vidéo vient cette créature ? | Palworld | palworld-08fe.webp
 De quel jeu vidéo vient cette image ? | 7 Days to Die | 7-days-to-die-4938.webp
 De quel jeu vidéo vient cette image ? | A Way Out | a-way-out-d56f.webp
@@ -252,7 +252,7 @@ De quel film vient cette image ? | Interstellar | interstellar-6a5e.webp
 De quel film vient cette image ? | Le Seigneur des anneaux / The Lord of the Rings | le-seigneur-des-anneaux-b830.webp
 Qui est ce personnage ? | Gollum / Sméagol | golum-18db.webp
 Qui est ce personnage ? | Neo | neo-6519.webp
-De quel film vient cette image ? | Star Wars 3 / Star Wars : La Revanche des Sith / Revenge of the Sith / Episode 3 | star-wars-3-aaae.webp
+De quel film vient cette image ? | Star Wars 3 / Star Wars : La Revanche des Sith / Revenge of the Sith / Episode 3 / Star Wars | star-wars-3-aaae.webp
 Qui est ce personnage ? | Anakin Skywalker / Dark Vador / Darth Vader | anakin-skywalker-f10f.webp
 Qui est ce personnage ? | Luke Skywalker | luke-skywalker-c384.webp
 Qui est ce personnage ? | Obi-Wan Kenobi / Ben Kenobi | obi-wan-kenobi-7fb5.webp
