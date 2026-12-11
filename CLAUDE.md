@@ -23,6 +23,7 @@ tous ses sites. En session cloud, `.claude/hooks/session-start.sh` le clone tout
 - Kassen (`kassen/`) : aucun nom ni image de The Witcher.
 - Pas de reprise d'une partie d'un appareil à l'autre via le pseudo.
 - Ne pas faire de commit ni de push sans que le propriétaire le demande.
+- Quand il le demande : commit et push **directement sur `main`** (pas de branche ni de pull request, choix du propriétaire le 11/12/2026). `main` est publié tout de suite par GitHub Pages.
 - Toujours dire **quel fichier va dans quel dépôt** (Games ou stats-sites) : il s'est déjà trompé de dépôt.
 - Tester avant de livrer (voir « Tester ») et expliquer brièvement ce qui a changé.
 
