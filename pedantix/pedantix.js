@@ -88,7 +88,8 @@ async function chargerArticle(titre) {
 }
 
 // ---------- Les mots du texte ----------
-const MOT = /[\p{L}\p{N}]+/gu;
+// \p{M} : un accent tapé à part (« a » puis « ^ ») reste dans le mot au lieu de le couper en deux
+const MOT = /[\p{L}\p{M}\p{N}]+/gu;
 function decouper(t) {
   const morceaux = [];
   let i = 0;
@@ -240,7 +241,8 @@ async function proposer(texte) {
   if (!partie || fini()) return false;
   // le pseudo apparaît dans les résultats : on le demande avant le premier mot
   if (!pseudo()) { assurerPseudo().then((n) => { if (n) proposer(texte); }); return true; }
-  const mots = String(texte).match(MOT);
+  // certains claviers envoient la lettre et son accent séparément : on les rassemble (« château »)
+  const mots = String(texte).normalize('NFC').match(MOT);
   if (!mots) return false;
   const mot = mots[0];
   const n = norm(mot);

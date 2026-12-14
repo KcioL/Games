@@ -118,6 +118,8 @@ async function proposer(texte) {
   if (!partie || fini()) return;
   // le pseudo apparaît dans les résultats : on le demande avant le premier mot
   if (!pseudo()) { assurerPseudo().then((n) => { if (n) proposer(texte); }); return; }
+  // certains claviers envoient la lettre et son accent séparément : on les rassemble (« château »)
+  texte = String(texte).normalize('NFC');
   let i = sem.trouver(texte);
   if (i < 0 && !sem.plusCharge) {
     // pluriel, féminin, verbe conjugué… : on charge les autres formes des mots

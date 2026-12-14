@@ -16,7 +16,7 @@ const ECHELLE = 3.5914149637850615e-05; // (valeur maximale / 127)² : ramène l
 let promesse = null;
 
 export const sansAccents = (t) => String(t || '').normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/œ/g, 'oe').replace(/æ/g, 'ae');
-export const nettoyer = (t) => String(t || '').trim().toLowerCase().replace(/[’']/g, "'").replace(/\s+/g, ' ');
+export const nettoyer = (t) => String(t || '').normalize('NFC').trim().toLowerCase().replace(/[’']/g, "'").replace(/\s+/g, ' ');
 
 // vecteurs prêts au calcul : la similarité devient un simple produit scalaire
 function normaliserVecteurs(brut, n) {
