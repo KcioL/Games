@@ -39,7 +39,7 @@ Sur quelle plateforme de jeux la monnaie s'appelle-t-elle les « Robux » ? | Ro
 Quel studio japonais a créé la série « Final Fantasy » ? | Square Enix
 Dans « Street Fighter », quel personnage en kimono blanc lance le célèbre « Hadoken » ? | Ryu
 De quel jeu vidéo vient cette image ? | Elden Ring | elden-ring-db00.webp
-De quel jeu vidéo vient cette image ? | Fallout 4 | fallout-4-cc92.webp
+De quel jeu vidéo vient cette image ? | Fallout 4 / Fallout | fallout-4-cc92.webp
 De quel jeu vidéo vient cette image ? | Call of Duty / COD / Black ops | call-of-duty-6ff7.webp
 De quel jeu vidéo vient cette image ? | GTA V / Grand Theft Auto V | gta-v-d46b.webp
 De quel jeu vidéo vient cette image ? | GTA VI / Grand Theft Auto VI | gta-vi-c1d4.webp
@@ -577,7 +577,7 @@ Qui est cette personne ? | Diego Maradona | diego-maradona-c193.webp
 Qui est cette personne ? | Ronaldinho | ronaldinho-4022.webp
 Qui est cette personne ? | Neymar | neymar-e7f2.webp
 Qui est cette personne ? | Usain Bolt | usain-bolt-0b2c.webp
-Qui est cette personne ? | Michael Jordan | michael-jordan-0d6e.webp
+Qui est cette personne ? | Michael Jordan / Jordan | michael-jordan-0d6e.webp
 Qui est cette personne ? | LeBron James | lebron-james-e01b.webp
 Qui est cette personne ? | Kobe Bryant | kobe-bryant-7c92.webp
 Qui est cette personne ? | Victor Wembanyama / Wemby | victor-wembanyama-0291.webp
