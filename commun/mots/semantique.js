@@ -79,7 +79,8 @@ export function chargerSemantique(base = '../commun/mots/') {
         const i = sem.trouver(t);
         if (i >= 0 || sem.plusCharge) return i;
         await sem.chargerPlus();
-        return sem.trouver(t);
+        // -2 : mots en plus pas chargés (réseau), on ne peut pas savoir si le mot existe
+        return sem.plusCharge ? sem.trouver(t) : -2;
       },
       // Mot mal orthographié : le mot connu le plus ressemblant (1 ou 2 lettres de différence), ou ''
       suggerer(t) {
@@ -107,7 +108,7 @@ export function chargerSemantique(base = '../commun/mots/') {
       },
     };
     return sem;
-  });
+  }).catch((e) => { promesse = null; throw e; }); // échec (réseau) : on pourra réessayer
   return promesse;
 }
 

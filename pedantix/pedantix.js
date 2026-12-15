@@ -258,16 +258,23 @@ async function proposer(texte) {
   const l = lemme(mot);
   const dansArticle = combien(n, l) > 0;
   if (!dansArticle && !/^\d+$/.test(n)) {
+    let i = -2; // -2 : impossible de vérifier (dictionnaire pas chargé)
     try {
-      if (!sem) throw new Error('dictionnaire');
-      const i = await sem.trouverPartout(mot);
-      if (!partie || fini()) return false;
-      if (i < 0) {
-        const s = sem.suggerer(mot);
-        setMessage(`« ${mot} » n'existe pas dans le dictionnaire${s ? ` : tu voulais dire « ${s} » ?` : '.'} Il ne compte pas.`);
-        return false;
-      }
-    } catch (e) { /* dictionnaire indisponible : on accepte le mot */ }
+      if (!sem) { setMessage('Un instant, je vérifie le mot…'); await chargerDico(); }
+      i = await sem.trouverPartout(mot);
+    } catch (e) { /* réseau : on ne peut pas vérifier */ }
+    if (!partie || fini()) return false;
+    if (i === -1) {
+      const s = sem.suggerer(mot);
+      setMessage(`« ${mot} » n'existe pas dans le dictionnaire${s ? ` : tu voulais dire « ${s} » ?` : '.'} Il ne compte pas.`);
+      return false;
+    }
+    // sans dictionnaire, on prévient : le joueur vérifie son mot et valide une 2e fois pour le garder
+    if (i < 0 && partie.aVerifier !== n) {
+      partie.aVerifier = n;
+      setMessage(`Je n'arrive pas à charger le dictionnaire (connexion ?) : je ne peux pas vérifier l'orthographe de « ${mot} ». Vérifie-le et valide encore une fois pour le garder.`);
+      return false;
+    }
   }
   partie.essais.push(mot.toLowerCase());
   if (!partie.debut) partie.debut = Date.now();
