@@ -175,9 +175,12 @@ function melanger(l, alea = Math.random) {
   for (let i = r.length - 1; i > 0; i--) { const j = Math.floor(alea() * (i + 1)); [r[i], r[j]] = [r[j], r[i]]; }
   return r;
 }
-// n questions des catégories choisies, mélangées et réparties entre les catégories
+// n questions des catégories choisies, bien mélangées entre les catégories
 // dejaVues : { question (texte + réponse) : n° de la partie où elle est sortie } (ou un Set)
-// Dans chaque catégorie : d'abord les questions jamais vues (au hasard), puis celles vues il y a le plus longtemps.
+// Catégorie de chaque question : tirée au sort, d'autant plus souvent qu'elle est grande (racine carrée du nombre
+// de questions : les grandes ne prennent pas toute la place), et moins souvent si elle est déjà sortie dans la partie.
+// Question dans la catégorie : une jamais vue si possible, sinon une au hasard parmi la moitié vue il y a le plus
+// longtemps (pas « la plus ancienne » : sinon les questions d'une même vieille partie reviendraient ensemble).
 export const cleQuestion = (q) => q.t + q.r + (q.img ? `|${q.img}` : ''); // (l'image : plusieurs « De quel anime vient cette image ? » ont la même réponse)
 export function tirerQuestions(cats, noms, n, dejaVues = {}, alea = Math.random) {
   const vue = dejaVues instanceof Set ? (k) => (dejaVues.has(k) ? 1 : 0) : (k) => dejaVues[k] || 0;
@@ -185,26 +188,25 @@ export function tirerQuestions(cats, noms, n, dejaVues = {}, alea = Math.random)
   // les questions qui attendent encore leur image ne sortent pas
   const jouables = cats.map((c) => ({ ...c, questions: c.questions.filter((q) => !q.attente) })).filter((c) => c.questions.length);
   const choisies = jouables.filter((c) => !noms || !noms.length || noms.includes(c.nom));
-  const piles = melanger(choisies, alea).map((c) => {
-    // mélangées, puis rangées de la moins récemment vue à la plus récente (le tri garde le hasard entre égales)
-    const pile = melanger(c.questions, alea).sort((a, b) => vue(cleQuestion(a)) - vue(cleQuestion(b)));
-    return { c, pile };
-  });
-  const res = [];
-  // chaque question est prise dans une catégorie tirée au sort, en proportion des questions jamais vues qui
-  // lui restent : les petites catégories ne s'épuisent pas avant les grandes. Quand tout a été vu :
-  // la question vue il y a le plus longtemps, toutes catégories confondues.
-  while (res.length < n && piles.some((p) => p.pile.length)) {
-    const restes = piles.map((p) => p.pile.filter((q) => !vue(cleQuestion(q))).length);
-    const total = restes.reduce((t, x) => t + x, 0);
-    let choix;
-    if (total > 0) {
-      let r = alea() * total;
-      choix = piles.find((p, i) => (r -= restes[i]) < 0) || piles.find((p, i) => restes[i] > 0);
-    } else {
-      choix = piles.filter((p) => p.pile.length).sort((x, y) => vue(cleQuestion(x.pile[0])) - vue(cleQuestion(y.pile[0])))[0];
+  const piles = choisies.map((c) => ({ c, pile: [...c.questions], taille: c.questions.length, prises: 0 }));
+  const prendre = (pile) => {
+    const neuves = pile.filter((q) => !vue(cleQuestion(q)));
+    let parmi = neuves;
+    if (!parmi.length) {
+      const anciennes = [...pile].sort((x, y) => vue(cleQuestion(x)) - vue(cleQuestion(y)));
+      parmi = anciennes.slice(0, Math.max(1, Math.ceil(anciennes.length / 2)));
     }
-    const q = choix.pile.shift();
+    const q = parmi[Math.floor(alea() * parmi.length)];
+    pile.splice(pile.indexOf(q), 1);
+    return q;
+  };
+  const res = [];
+  while (res.length < n && piles.some((p) => p.pile.length)) {
+    const poids = piles.map((p) => (p.pile.length ? Math.sqrt(p.taille) / (1 + p.prises) ** 2 : 0));
+    let r = alea() * poids.reduce((s, x) => s + x, 0);
+    const choix = piles.find((p, i) => (r -= poids[i]) < 0) || piles.find((p) => p.pile.length);
+    const q = prendre(choix.pile);
+    choix.prises += 1;
     const amb = [...new Set(q.r.split(/\s+\/\s+/).flatMap((v) => mots(v)))].filter((m) => ambigus.has(m));
     res.push({ t: q.t, r: q.r, img: q.img || '', cat: choix.c.nom, ...(amb.length ? { amb } : {}) });
   }
