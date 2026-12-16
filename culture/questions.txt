@@ -535,7 +535,7 @@ Qui est cette personne ? | Tom Cruise | tom-cruise-bdb5.webp
 Qui est cette personne ? | Johnny Depp | johnny-depp-bfd0.webp
 Qui est cette personne ? | Tom Hardy | tom-hardy-2bcb.webp
 Qui est cette personne ? | Chris Evans | chris-evans-c6ba.webp
-Qui est cette personne ? | Robert Downey Jr. / RDJ | robert-downey-jr-e735.webp
+Qui est cette personne ? | Robert Downey Jr. / RDJ / Downey Junior | robert-downey-jr-e735.webp
 Quelle chanteuse est surnommée la « Reine de la pop » ? | Madonna
 Quel acteur joue James Bond dans « Casino Royale » (2006) ? | Daniel Craig
 Quelle actrice joue Katniss dans « Hunger Games » ? | Jennifer Lawrence
@@ -804,7 +804,7 @@ Quel insecte devient un papillon après avoir été une chenille et une chrysali
 Combien d'ailes a une abeille ? | 4
 Combien de bras a une étoile de mer, le plus souvent ? | 5
 Quel animal porte sa coquille sur son dos et laisse une trace de bave ? | L'escargot / La limace
-Quel gaz les plantes rejettent-elles grâce à la photosynthèse ? | L'oxygène
+Quel gaz les plantes rejettent-elles grâce à la photosynthèse ? | Le dioxygène / O2
 De quel arbre vient la châtaigne ? | Le châtaignier
 Quel conifère perd ses aiguilles en hiver ? | Le mélèze
 Quelle est la plus haute montagne de France ? | Le mont Blanc
