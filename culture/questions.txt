@@ -1708,48 +1708,48 @@ Quel poisson remonte les rivières pour aller pondre là où il est né ? | Le s
 Quel gaz les arbres rejettent-ils pendant la journée ? | L'oxygène / Oxygène / O2
 Comment appelle-t-on un ensemble de loups qui chassent ensemble ? | Une meute / Meute
 Comment appelle-t-on un groupe de poissons qui nagent ensemble ? | Un banc / Banc
-Quel est cet animal ? | L'okapi / Okapi | ?
-Quel est cet animal ? | Le tapir / Tapir | ?
-Quel est cet animal ? | L'ornithorynque / Ornithorynque | ?
-Quel est cet animal ? | Le pangolin / Pangolin | ?
-Quel est cet animal ? | Le tatou / Tatou | ?
-Quel est cet animal ? | Le fennec / Fennec | ?
-Quel est cet animal ? | Le suricate / Suricate | ?
-Quel est cet animal ? | Le lynx / Lynx | ?
-Quel est cet animal ? | Le panda roux / Panda roux | ?
-Quel est cet animal ? | Le tamanoir / Fourmilier | ?
-Quel est cet animal ? | L'axolotl / Axolotl | ?
-Quel est cet animal ? | Le narval / Narval | ?
-Quel est cet animal ? | Le lamantin / Lamantin | ?
-Quel est cet animal ? | Le poisson-lune / Poisson-lune / Môle | ?
-Quel est cet animal ? | La raie manta / Raie manta / Raie | ?
-Quel est cet animal ? | L'hippocampe / Hippocampe | ?
-Quel est cet animal ? | Le poisson-clown / Poisson-clown | ?
-Quel est cet animal ? | Le macareux / Macareux | ?
-Quel est cet animal ? | Le toucan / Toucan | ?
-Quel est cet animal ? | Le flamant rose / Flamant rose / Flamant | ?
-Quel est cet animal ? | Le paon / Paon | ?
-Quel est cet animal ? | Le pélican / Pélican | ?
-Quel est cet animal ? | Le martin-pêcheur / Martin-pêcheur | ?
-Quel est cet animal ? | Le dragon de Komodo / Varan de Komodo | ?
-Quel est cet animal ? | La mante religieuse / Mante religieuse / Mante | ?
-Quel est cet animal ? | La coccinelle / Coccinelle | ?
-Quel est cet animal ? | Le scarabée rhinocéros / Scarabée | ?
-Quel est cet animal ? | Le gnou / Gnou | ?
-Quel est cet animal ? | Le yack / Yack / Yak | ?
-Quel est cet animal ? | L'alpaga / Alpaga / Lama | ?
-Quel est cet animal ? | Le bison / Bison | ?
-Quel est cet animal ? | L'ours polaire / Ours blanc | ?
-Quel est cet animal ? | Le morse / Morse | ?
-Quelle est cette race de chat ? | Le sphynx / Sphynx | ?
-Quelle est cette fleur ? | Le coquelicot / Coquelicot | ?
-Quelle est cette fleur ? | La lavande / Lavande | ?
-Quelle est cette fleur ? | L'orchidée / Orchidée | ?
-Quel est cet arbre ? | Le baobab / Baobab | ?
-Quel est cet arbre ? | Le séquoia / Séquoia | ?
-Quel est ce champignon ? | Le cèpe / Cèpe | ?
-Quel est ce paysage ? | Les chutes du Niagara / Niagara | ?
-Quel est ce paysage ? | La Grande Barrière de corail / Barrière de corail | ?
+Quel est cet animal ? | L'okapi / Okapi | l-okapi-3051.webp
+Quel est cet animal ? | Le tapir / Tapir | le-tapir-659e.webp
+Quel est cet animal ? | L'ornithorynque / Ornithorynque | l-ornithorynque-52d9.webp
+Quel est cet animal ? | Le pangolin / Pangolin | le-pangolin-082c.webp
+Quel est cet animal ? | Le tatou / Tatou | le-tatou-ecf5.webp
+Quel est cet animal ? | Le fennec / Fennec | le-fennec-7f91.webp
+Quel est cet animal ? | Le suricate / Suricate | le-suricate-c9d2.webp
+Quel est cet animal ? | Le lynx / Lynx | le-lynx-6402.webp
+Quel est cet animal ? | Le panda roux / Panda roux | le-panda-roux-b9ce.webp
+Quel est cet animal ? | Le tamanoir / Fourmilier | le-tamanoir-1b10.webp
+Quel est cet animal ? | L'axolotl / Axolotl | l-axolotl-49f8.webp
+Quel est cet animal ? | Le narval / Narval | le-narval-616e.webp
+Quel est cet animal ? | Le lamantin / Lamantin | le-lamantin-13ac.webp
+Quel est cet animal ? | Le poisson-lune / Poisson-lune / Môle | le-poisson-lune-b854.webp
+Quel est cet animal ? | La raie manta / Raie manta / Raie | la-raie-manta-ca38.webp
+Quel est cet animal ? | L'hippocampe / Hippocampe | l-hippocampe-3ec1.webp
+Quel est cet animal ? | Le poisson-clown / Poisson-clown | le-poisson-clown-66c4.webp
+Quel est cet animal ? | Le macareux / Macareux | le-macareux-648b.webp
+Quel est cet animal ? | Le toucan / Toucan | le-toucan-f978.webp
+Quel est cet animal ? | Le flamant rose / Flamant rose / Flamant | le-flamant-rose-e6d3.webp
+Quel est cet animal ? | Le paon / Paon | le-paon-4573.webp
+Quel est cet animal ? | Le pélican / Pélican | le-pelican-7044.webp
+Quel est cet animal ? | Le martin-pêcheur / Martin-pêcheur | le-martin-pecheur-8828.webp
+Quel est cet animal ? | Le dragon de Komodo / Varan de Komodo | le-dragon-de-komodo-6e9e.webp
+Quel est cet animal ? | La mante religieuse / Mante religieuse / Mante | la-mante-religieuse-3c17.webp
+Quel est cet animal ? | La coccinelle / Coccinelle | la-coccinelle-387d.webp
+Quel est cet animal ? | Le scarabée rhinocéros / Scarabée | le-scarabee-rhinoceros-a62a.webp
+Quel est cet animal ? | Le gnou / Gnou | le-gnou-0ea5.webp
+Quel est cet animal ? | Le yack / Yack / Yak | le-yack-944e.webp
+Quel est cet animal ? | L'alpaga / Alpaga / Lama | l-alpaga-2798.webp
+Quel est cet animal ? | Le bison / Bison | le-bison-3180.webp
+Quel est cet animal ? | L'ours polaire / Ours blanc | l-ours-polaire-cc7f.webp
+Quel est cet animal ? | Le morse / Morse | le-morse-824a.webp
+Quelle est cette race de chat ? | Le sphynx / Sphynx | le-sphynx-3d9a.webp
+Quelle est cette fleur ? | Le coquelicot / Coquelicot | le-coquelicot-2750.webp
+Quelle est cette fleur ? | La lavande / Lavande | la-lavande-5b6b.webp
+Quelle est cette fleur ? | L'orchidée / Orchidée | l-orchidee-b5dc.webp
+Quel est cet arbre ? | Le baobab / Baobab | le-baobab-cbe4.webp
+Quel est cet arbre ? | Le séquoia / Séquoia | le-sequoia-7d10.webp
+Quel est ce champignon ? | Le cèpe / Cèpe | le-cepe-e5f4.webp
+Quel est ce paysage ? | Les chutes du Niagara / Niagara | les-chutes-du-niagara-e4b2.webp
+Quel est ce paysage ? | La Grande Barrière de corail / Barrière de corail | la-grande-barriere-de-corail-c6be.webp
 Comment appelle-t-on le petit du loup ? | Le louveteau / Louveteau
 Comment appelle-t-on le petit du cerf ? | Le faon / Faon
 Comment appelle-t-on le petit de l'âne ? | L'ânon / Ânon
@@ -1884,44 +1884,40 @@ Quel est le numéro des pompiers en France ? | 18
 Combien d'années compte un siècle ? | 100 / Cent
 Comment appelle-t-on un mot qui se lit dans les deux sens, comme « kayak » ? | Un palindrome / Palindrome
 Comment appelle-t-on la peur des araignées ? | L'arachnophobie / Arachnophobie
-Quel est ce drapeau ? | Le Mexique / Mexique | ?
-Quel est ce drapeau ? | La Jamaïque / Jamaïque | ?
-Quel est ce drapeau ? | Le Népal / Népal | ?
-Quel est ce drapeau ? | La Bretagne / Gwenn ha du | ?
-Quel est ce monument ? | Le Taj Mahal / Taj Mahal | ?
-Quel est ce monument ? | Big Ben | ?
-Quel est ce monument ? | Le Christ Rédempteur / Christ Rédempteur | ?
-Quel est ce monument ? | La tour de Pise / Tour de Pise | ?
-Quel est ce monument ? | L'Opéra de Sydney / Opéra de Sydney | ?
-Quel est ce monument ? | Le Golden Gate / Golden Gate Bridge | ?
-Quel est ce monument ? | Le Burj Khalifa / Burj Khalifa | ?
-Quel est ce monument ? | L'Atomium / Atomium | ?
-Quel est ce monument ? | Le Manneken-Pis / Manneken Pis | ?
-Quel est ce monument ? | Le Sacré-Cœur / Sacré-Cœur | ?
-Quel est ce monument ? | Le viaduc de Millau / Millau | ?
-Quel est ce tableau ? | La Nuit étoilée / Nuit étoilée | ?
-Quel est ce tableau ? | Le Cri | ?
-Quel est ce tableau ? | La Jeune Fille à la perle | ?
-Quel est ce tableau ? | La Naissance de Vénus | ?
-Quel est ce tableau ? | Les Tournesols | ?
-Quel est ce tableau ? | Impression, soleil levant | ?
-Quel est ce tableau ? | La Persistance de la mémoire | ?
-Quelle est cette sculpture ? | La Vénus de Milo / Vénus de Milo | ?
-Quel est ce logo ? | McDonald's / McDo | ?
-Quel est ce logo ? | Nike | ?
-Quel est ce logo ? | Apple | ?
-Quel est ce logo ? | Michelin | ?
-Quel est ce logo ? | Lacoste | ?
-Quel est ce logo ? | Ferrari | ?
-Quel est ce logo ? | Starbucks | ?
-Quel est ce logo ? | Shell | ?
-Quel est ce plat ? | La raclette / Raclette | ?
-Quel est ce plat ? | Le couscous / Couscous | ?
-Quel est ce plat ? | La ratatouille / Ratatouille | ?
-Quel est ce plat ? | Le croque-monsieur / Croque-monsieur | ?
-Quel est ce dessert ? | Le macaron / Macaron | ?
-Quel est ce dessert ? | Le Paris-Brest / Paris-Brest | ?
-Quel est ce dessert ? | Le kouign-amann / Kouign amann | ?
+Quel est ce drapeau ? | Le Mexique / Mexique | le-mexique-11fc.webp
+Quel est ce drapeau ? | La Jamaïque / Jamaïque | la-jamaique-6373.webp
+Quel est ce drapeau ? | Le Népal / Népal | le-nepal-3593.webp
+Quel est ce drapeau ? | La Bretagne / Gwenn ha du | la-bretagne-52e0.webp
+Quel est ce monument ? | Le Christ Rédempteur / Christ Rédempteur | le-christ-redempteur-3a47.webp
+Quel est ce monument ? | L'Opéra de Sydney / Opéra de Sydney | l-opera-de-sydney-9934.webp
+Quel est ce monument ? | Le Golden Gate / Golden Gate Bridge / Pont de San Francisco | le-golden-gate-d169.webp
+Quel est ce monument ? | Le Burj Khalifa / Burj Khalifa | le-burj-khalifa-d9e7.webp
+Quel est ce monument ? | L'Atomium / Atomium | l-atomium-2995.webp
+Quel est ce monument ? | Le Manneken-Pis / Manneken Pis | le-manneken-pis-9808.webp
+Quel est ce monument ? | Le Sacré-Cœur / Sacré-Cœur | le-sacre-c-ur-7266.webp
+Quel est ce monument ? | Le viaduc de Millau / Millau | le-viaduc-de-millau-50d5.webp
+Quel est ce tableau ? | La Nuit étoilée / Nuit étoilée | la-nuit-etoilee-b07b.webp
+Quel est ce tableau ? | Le Cri | le-cri-d7c2.webp
+Quel est ce tableau ? | La Jeune Fille à la perle | la-jeune-fille-a-la-perle-5e34.webp
+Quel est ce tableau ? | La Naissance de Vénus | la-naissance-de-venus-1f57.webp
+Quel est ce tableau ? | Les Tournesols | les-tournesols-8d9b.webp
+Quel est ce tableau ? | Impression, soleil levant | impression-soleil-levant-4505.webp
+Quel est ce tableau ? | La Persistance de la mémoire | la-persistance-de-la-memoire-422a.webp
+Quelle est cette sculpture ? | La Vénus de Milo / Vénus de Milo | la-venus-de-milo-0cc5.webp
+Quel est ce logo ? | McDonald's / McDo | mcdonald-s-8476.webp
+Quel est ce logo ? | Nike | nike-6db1.webp
+Quel est ce logo ? | Apple | apple-7c7f.webp
+Quel est ce logo ? | Michelin | michelin-f58a.webp
+Quel est ce logo ? | Lacoste | lacoste-2965.webp
+Quel est ce logo ? | Ferrari | ferrari-6741.webp
+Quel est ce logo ? | Starbucks | starbucks-11f9.webp
+Quel est ce logo ? | Shell | shell-e0dd.webp
+Quel est ce plat ? | La raclette / Raclette | la-raclette-c950.webp
+Quel est ce plat ? | Le couscous / Couscous | le-couscous-266e.webp
+Quel est ce plat ? | Le croque-monsieur / Croque-monsieur | le-croque-monsieur-b208.webp
+Quel est ce dessert ? | Le macaron / Macaron | le-macaron-b563.webp
+Quel est ce dessert ? | Le Paris-Brest / Paris-Brest | le-paris-brest-5ed0.webp
+Quel est ce dessert ? | Le kouign-amann / Kouign amann | le-kouign-amann-c4a9.webp
 Quelle est la capitale de l'Argentine ? | Buenos Aires
 Quelle est la capitale de la Corée du Sud ? | Séoul
 Quelle est la capitale de la Grèce ? | Athènes
@@ -1952,3 +1948,6 @@ Quelle fête célèbre-t-on le 31 octobre avec des citrouilles ? | Halloween
 Quel jour fête-t-on la Saint-Valentin ? | Le 14 février / 14 février
 Quel animal représente l'année chinoise de 2024 ? | Le dragon / Dragon
 Quelle est la couleur du cheval blanc d'Henri IV ? | Blanc / Blanche
+Quel est ce drapeau ? | France | france-9bed.webp
+Quel est cette croix ? | Croix de Lorraine | croix-de-lorraine-8ef7.webp
+Quel est ce drapeau ? | Drapeau de la France libre | drapeau-de-la-france-libre-2cbf.webp
