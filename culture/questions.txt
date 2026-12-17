@@ -789,35 +789,35 @@ Quel groupe de rock britannique a sorti « Wonderwall » ? | Oasis
 Quel chanteur français a chanté « Il est cinq heures, Paris s'éveille » ? | Jacques Dutronc / Dutronc
 Quel rappeur américain a sorti l'album « To Pimp a Butterfly » ? | Kendrick Lamar
 Quelle chanteuse a sorti « Flowers » en 2023 ? | Miley Cyrus
-Qui est ce chanteur ? | David Bowie / Bowie | ?
-Qui est ce chanteur ? | Elton John | ?
-Qui est ce chanteur ? | Mick Jagger / Jagger | ?
-Qui est ce chanteur ? | Stromae | ?
-Qui est ce chanteur ? | Bad Bunny | ?
-Qui est ce rappeur ? | Snoop Dogg | ?
-Qui est ce rappeur ? | Booba | ?
-Qui est ce rappeur ? | Orelsan | ?
-Qui est ce rappeur ? | Jul | ?
-Qui est ce rappeur ? | Ninho | ?
-Qui est ce rappeur ? | Gims / Maître Gims | ?
-Qui est cette chanteuse ? | Angèle | ?
-Qui est cette chanteuse ? | Mylène Farmer | ?
-Qui est cette chanteuse ? | Amy Winehouse | ?
-Qui est cette chanteuse ? | Shakira | ?
-Qui est ce groupe ? | Daft Punk | ?
-Qui est ce groupe ? | Coldplay | ?
-Qui est ce groupe ? | Kiss | ?
-Qui est ce groupe ? | Les Rolling Stones / Rolling Stones | ?
-Qui est ce groupe ? | BTS | ?
-Quel est cet instrument ? | La harpe / Harpe | ?
-Quel est cet instrument ? | Le saxophone / Saxophone | ?
-Quel est cet instrument ? | Le violoncelle / Violoncelle | ?
-Quel est cet instrument ? | Le ukulélé / Ukulélé | ?
-Quel est cet instrument ? | L'accordéon / Accordéon | ?
-Quel est cet instrument ? | La cornemuse / Cornemuse | ?
-Quel est cet instrument ? | Le didgeridoo / Didgeridoo | ?
-Quel est cet instrument ? | Le xylophone / Xylophone | ?
-De quel album vient cette pochette ? | Abbey Road | ?
+Qui est ce chanteur ? | David Bowie / Bowie | david-bowie-6238.webp
+Qui est ce chanteur ? | Elton John | elton-john-b5a0.webp
+Qui est ce chanteur ? | Mick Jagger / Jagger | mick-jagger-7cc3.webp
+Qui est ce chanteur ? | Stromae | stromae-9fcc.webp
+Qui est ce chanteur ? | Bad Bunny | bad-bunny-a2dc.webp
+Qui est ce rappeur ? | Snoop Dogg | snoop-dogg-80c9.webp
+Qui est ce rappeur ? | Booba | booba-64c3.webp
+Qui est ce rappeur ? | Orelsan | orelsan-9058.webp
+Qui est ce rappeur ? | Jul | jul-9bd5.webp
+Qui est ce rappeur ? | Ninho | ninho-34d0.webp
+Qui est ce rappeur ? | Gims / Maître Gims | gims-6579.webp
+Qui est cette chanteuse ? | Angèle | angele-9f53.webp
+Qui est cette chanteuse ? | Mylène Farmer | mylene-farmer-b295.webp
+Qui est cette chanteuse ? | Amy Winehouse | amy-winehouse-0df0.webp
+Qui est cette chanteuse ? | Shakira | shakira-1e61.webp
+Qui est ce groupe ? | Daft Punk | daft-punk-d23f.webp
+Qui est ce groupe ? | Coldplay | coldplay-3226.webp
+Qui est ce groupe ? | Kiss | kiss-4bfa.webp
+Qui est ce groupe ? | Les Rolling Stones / Rolling Stones | les-rolling-stones-d487.webp
+Qui est ce groupe ? | BTS | bts-b651.webp
+Quel est cet instrument ? | La harpe / Harpe | la-harpe-edf2.webp
+Quel est cet instrument ? | Le saxophone / Saxophone | le-saxophone-678c.webp
+Quel est cet instrument ? | Le violoncelle / Violoncelle | le-violoncelle-ed19.webp
+Quel est cet instrument ? | Le ukulélé / Ukulélé | le-ukulele-9488.webp
+Quel est cet instrument ? | L'accordéon / Accordéon | l-accordeon-586e.webp
+Quel est cet instrument ? | La cornemuse / Cornemuse | la-cornemuse-da59.webp
+Quel est cet instrument ? | Le didgeridoo / Didgeridoo | le-didgeridoo-c826.webp
+Quel est cet instrument ? | Le xylophone / Xylophone | le-xylophone-c880.webp
+De quel album vient cette pochette ? | Abbey Road | abbey-road-d93e.webp
 De quel album vient cette pochette ? | Nevermind | nevermind-1468.webp
 De quel album vient cette pochette ? | The Dark Side of the Moon / Dark Side of the Moon | the-dark-side-of-the-moon-7906.webp
 Quel chanteur a chanté « Le Chanteur » et « Je ne suis pas un héros » ? | Daniel Balavoine / Balavoine
@@ -979,26 +979,21 @@ Quelle vitamine la peau fabrique-t-elle grâce au soleil ? | La vitamine D / Vit
 Quel est l'état de l'eau quand elle devient vapeur ? | Gazeux / Gaz
 Quelle force nous retient au sol ? | La gravité / Gravité / Pesanteur / Gravitation
 Comment s'appelle le centre d'un atome ? | Le noyau / Noyau
-Qui est ce patron ? | Elon Musk / Musk | ?
-Qui est ce patron ? | Mark Zuckerberg / Zuckerberg | ?
-Quel est cet objet de l'espace ? | Une nébuleuse / Nébuleuse | ?
-Quel est ce vaisseau ? | La navette spatiale / Navette spatiale | ?
-Quel est ce vaisseau ? | Apollo 11 / Apollo | ?
-Quelle est cette invention ? | La disquette / Disquette | ?
-Quelle est cette invention ? | Le sextant / Sextant | ?
-Quel est cet instrument de laboratoire ? | Le bec Bunsen / Bec Bunsen | ?
-Quel est cet instrument de laboratoire ? | L'éprouvette / Éprouvette | ?
-Quel est cet appareil ? | Le sismographe / Sismographe | ?
-Quel est cet appareil ? | Le baromètre / Baromètre | ?
-Quel est cet organe ? | Le cerveau / Cerveau | ?
-Quel est cet organe ? | Le foie / Foie | ?
-Quel est cet organe ? | Les poumons / Poumons | ?
-Quel est cet organe ? | Le rein / Rein / Reins | ?
-Quel est ce phénomène ? | Une aurore boréale / Aurore boréale | ?
-Quel est ce phénomène ? | Une éclipse solaire / Éclipse | ?
-Quel est ce logo ? | La NASA / NASA | ?
-Quel est ce logo ? | Le CNES / CNES | ?
-Quel est ce logo ? | SpaceX | ?
+Qui est ce patron ? | Elon Musk / Musk | elon-musk-b939.webp
+Qui est ce patron ? | Mark Zuckerberg / Zuckerberg | mark-zuckerberg-5861.webp
+Quel est cet objet de l'espace ? | Une nébuleuse / Nébuleuse | une-nebuleuse-e80d.webp
+Quel est ce vaisseau ? | La navette spatiale / Navette spatiale | la-navette-spatiale-88e1.webp
+Quel est ce vaisseau ? | Apollo 11 / Apollo | apollo-11-8a5f.webp
+Quelle est cette invention ? | La disquette / Disquette | la-disquette-2c28.webp
+Quelle est cette invention ? | Le sextant / Sextant | le-sextant-810e.webp
+Quel est cet instrument de laboratoire ? | Le bec Bunsen / Bec Bunsen | le-bec-bunsen-3114.webp
+Quel est cet instrument de laboratoire ? | L'éprouvette / Éprouvette | l-eprouvette-ebba.webp
+Quel est cet appareil ? | Le sismographe / Sismographe | le-sismographe-e9f7.webp
+Quel est cet appareil ? | Le baromètre / Baromètre | le-barometre-7800.webp
+Quel est cet organe ? | Le rein / Rein / Reins | le-rein-e576.webp
+Quel est ce phénomène ? | Une aurore boréale / Aurore boréale | une-aurore-boreale-c9b9.webp
+Quel est ce phénomène ? | Une éclipse solaire / Éclipse | une-eclipse-solaire-cd42.webp
+Quel est ce logo ? | Le CNES / CNES | le-cnes-adf9.webp
 Quel est le symbole chimique de l'argent ? | Ag
 Quel est le symbole chimique du potassium ? | K
 Quel est le symbole chimique du carbone ? | C
@@ -1028,27 +1023,26 @@ Quelle couche de l'atmosphère nous protège des rayons ultraviolets ? | La couc
 À quelle température en degrés Celsius correspond le zéro absolu, environ ? | -273 / −273
 Quel est le nom de la sonde lancée en 1977 qui a quitté le système solaire ? | Voyager 1 / Voyager
 Dans quel pays se trouve le grand accélérateur de particules du CERN ? | La Suisse / Suisse
-Quel est cet appareil ? | L'astrolabe / Astrolabe | ?
-Quel est cet appareil ? | Le thermomètre à mercure / Thermomètre | ?
-Quel est cet appareil ? | La machine de Turing / Bombe de Turing | ?
-Quel est cet appareil ? | Le premier iPhone / iPhone | ?
-Quel est cet appareil ? | La Game Boy | ?
-Quel est cet appareil ? | Le Tamagotchi / Tamagotchi | ?
-Quel est cet appareil ? | Le Polaroid / Polaroid | ?
-Quel est cet appareil ? | La Clé USB / Clé USB | ?
-Quel est cet appareil ? | Le magnétoscope / Magnétoscope | ?
-Quel est cet appareil ? | Le Nokia 3310 / Nokia 3310 | ?
-Quel est cet appareil ? | L'ENIAC / ENIAC | ?
-Qui est ce scientifique ? | Archimède | ?
-Qui est ce scientifique ? | Nicolas Copernic / Copernic | ?
-Qui est cette scientifique ? | Ada Lovelace / Lovelace | ?
-Qui est ce scientifique ? | Benjamin Franklin / Franklin | ?
-Qui est ce scientifique ? | Alexander Fleming / Fleming | ?
-Qui est ce scientifique ? | Robert Oppenheimer / Oppenheimer | ?
-Qui est ce patron ? | Jeff Bezos / Bezos | ?
-Qui est cette astronaute ? | Claudie Haigneré / Haigneré | ?
-Quel est ce phénomène ? | Une tornade / Tornade | ?
-Quel est ce phénomène ? | Un arc-en-ciel / Arc-en-ciel | ?
+Quel est cet appareil ? | L'astrolabe / Astrolabe | l-astrolabe-6e4f.webp
+Quel est cet appareil ? | La machine de Turing / Bombe de Turing | la-machine-de-turing-fc8c.webp
+Quel est cet appareil ? | Le premier iPhone / iPhone | le-premier-iphone-9a40.webp
+Quel est cet appareil ? | La Game Boy | la-game-boy-6d04.webp
+Quel est cet appareil ? | Le Tamagotchi / Tamagotchi | le-tamagotchi-803c.webp
+Quel est cet appareil ? | Le Polaroid / Polaroid | le-polaroid-36bd.webp
+Quel est cet appareil ? | La Clé USB / Clé USB | la-cle-usb-118d.webp
+Quel est cet appareil ? | Le magnétoscope / Magnétoscope | le-magnetoscope-45d1.webp
+Quel est cet appareil ? | Le Nokia 3310 / Nokia 3310 | le-nokia-3310-4cdf.webp
+Quel est cet appareil ? | L'ENIAC / ENIAC | l-eniac-7c8b.webp
+Qui est ce scientifique ? | Archimède | archimede-6b68.webp
+Qui est ce scientifique ? | Nicolas Copernic / Copernic | nicolas-copernic-6c6e.webp
+Qui est cette scientifique ? | Ada Lovelace / Lovelace | ada-lovelace-97ec.webp
+Qui est ce scientifique ? | Benjamin Franklin / Franklin | benjamin-franklin-b58e.webp
+Qui est ce scientifique ? | Alexander Fleming / Fleming | alexander-fleming-b332.webp
+Qui est ce scientifique ? | Robert Oppenheimer / Oppenheimer | robert-oppenheimer-ab58.webp
+Qui est cette astronaute ? | Claudie Haigneré / Haigneré | claudie-haignere-6a6e.webp
+Quel est ce phénomène ? | Une tornade / Tornade | une-tornade-ac30.webp
+Quel est ce phénomène ? | Un arc-en-ciel / Arc-en-ciel | un-arc-en-ciel-04aa.webp
+Quelle est cette invention ? | Accélérateur de particule | accelerateur-de-particule-155a.webp
 
 [Célébrités ⭐]
 Quel est le vrai prénom de Lady Gaga ? | Stefani
@@ -1191,25 +1185,23 @@ Qui est cette personnalité ? | Gordon Ramsay / Ramsay | ?
 Qui est cette personnalité ? | Philippe Etchebest / Etchebest | ?
 Qui est cette personnalité ? | Karl Lagerfeld / Lagerfeld | ?
 Qui est cette personnalité ? | Jacques-Yves Cousteau / Cousteau | ?
-Qui est cette personnalité ? | Mike Horn | ?
-Qui est cette personnalité ? | Elizabeth II / Élisabeth II | ?
-Qui est cette personnalité ? | Lady Diana / Diana | ?
-Qui est cette personnalité ? | Le prince William / William | ?
-Qui est cette personnalité ? | Le pape François / François | ?
-Qui est cette personnalité ? | Le dalaï-lama / Dalaï-lama | ?
-Qui est cette personnalité ? | Jeff Bezos / Bezos | ?
-Qui est cette personnalité ? | Bernard Arnault / Arnault | ?
-Qui est cette personnalité ? | Alain Chabat / Chabat | ?
-Qui est cette personnalité ? | Alexandre Astier / Astier | ?
-Qui est cette personnalité ? | Jamel Debbouze / Jamel | ?
-Qui est cette personnalité ? | Florence Foresti / Foresti | ?
-Qui est cette personnalité ? | Vanessa Paradis / Paradis | ?
-Qui est cette personnalité ? | Brigitte Bardot / Bardot | ?
-Qui est cette personnalité ? | Marilyn Monroe / Marilyn | ?
-Qui est cette personnalité ? | Charlie Chaplin / Chaplin | ?
-Qui est cette personnalité ? | Mister Bean / Rowan Atkinson | ?
-Qui est cette personnalité ? | Dwayne Johnson / The Rock | ?
-Qui est cette personnalité ? | Zinédine Zidane / Zidane | ?
+Qui est cette personnalité ? | Mike Horn | mike-horn-4c67.webp
+Qui est cette personnalité ? | Lady Diana / Diana | lady-diana-31a8.webp
+Qui est cette personnalité ? | Le prince William / William | le-prince-william-92e6.webp
+Qui est cette personnalité ? | Le pape François / François | le-pape-francois-3b69.webp
+Qui est cette personnalité ? | Le dalaï-lama / Dalaï-lama | le-dalai-lama-c469.webp
+Qui est cette personnalité ? | Jeff Bezos / Bezos | jeff-bezos-b801.webp
+Qui est cette personnalité ? | Bernard Arnault / Arnault | bernard-arnault-dc05.webp
+Qui est cette personnalité ? | Alain Chabat / Chabat | alain-chabat-aa31.webp
+Qui est cette personnalité ? | Alexandre Astier / Astier | alexandre-astier-5232.webp
+Qui est cette personnalité ? | Jamel Debbouze / Jamel | jamel-debbouze-0fa5.webp
+Qui est cette personnalité ? | Florence Foresti / Foresti | florence-foresti-9317.webp
+Qui est cette personnalité ? | Vanessa Paradis / Paradis | vanessa-paradis-34b1.webp
+Qui est cette personnalité ? | Brigitte Bardot / Bardot | brigitte-bardot-5c90.webp
+Qui est cette personnalité ? | Marilyn Monroe / Marilyn | marilyn-monroe-9e26.webp
+Qui est cette personnalité ? | Charlie Chaplin / Chaplin | charlie-chaplin-28e8.webp
+Qui est cette personnalité ? | Mister Bean / Rowan Atkinson | mister-bean-418b.webp
+Qui est cette personnalité ? | Dwayne Johnson / The Rock | dwayne-johnson-7dce.webp
 Quel humoriste français a joué « Le Dîner de cons » au théâtre et au cinéma ? | Thierry Lhermitte / Lhermitte
 Quel acteur français joue OSS 117 ? | Jean Dujardin / Dujardin
 Quel chef cuisinier français est le plus étoilé au monde selon le Guide Michelin, mort en 2018 ? | Joël Robuchon / Robuchon
@@ -1221,17 +1213,17 @@ Quel animateur présente « Mask Singer » sur TF1 ? | Camille Combal / Combal
 Quel animateur présente « Le Juste Prix » et « Les 12 coups de midi » ? | Jean-Luc Reichmann / Reichmann
 Quelle animatrice présente « L'amour est dans le pré » ? | Karine Le Marchand / Le Marchand
 Quel animateur a présenté « Qui veut gagner des millions ? » ? | Jean-Pierre Foucault / Foucault
-Qui est cette personnalité ? | Jean-Luc Reichmann / Reichmann | ?
-Qui est cette personnalité ? | Jean-Pierre Foucault / Foucault | ?
-Qui est cette personnalité ? | Camille Combal / Combal | ?
-Qui est cette personnalité ? | Karine Le Marchand / Le Marchand | ?
-Qui est cette personnalité ? | Kev Adams / Adams | ?
-Qui est cette personnalité ? | Jean-Paul Rouve / Rouve | ?
-Qui est cette personnalité ? | Christian Clavier / Clavier | ?
-Qui est cette personnalité ? | Louis de Funès / De Funès | ?
-Qui est cette personnalité ? | Jean-Paul Belmondo / Belmondo | ?
-Qui est cette personnalité ? | Alain Delon / Delon | ?
-Qui est cette personnalité ? | Catherine Deneuve / Deneuve | ?
+Qui est cette personnalité ? | Jean-Luc Reichmann / Reichmann | jean-luc-reichmann-e9d1.webp
+Qui est cette personnalité ? | Jean-Pierre Foucault / Foucault | jean-pierre-foucault-c7da.webp
+Qui est cette personnalité ? | Camille Combal / Combal | camille-combal-0fa1.webp
+Qui est cette personnalité ? | Karine Le Marchand / Le Marchand | karine-le-marchand-9188.webp
+Qui est cette personnalité ? | Kev Adams / Adams | kev-adams-a423.webp
+Qui est cette personnalité ? | Jean-Paul Rouve / Rouve | jean-paul-rouve-b2e9.webp
+Qui est cette personnalité ? | Christian Clavier / Clavier | christian-clavier-57ad.webp
+Qui est cette personnalité ? | Louis de Funès / De Funès | louis-de-funes-5750.webp
+Qui est cette personnalité ? | Jean-Paul Belmondo / Belmondo | jean-paul-belmondo-178b.webp
+Qui est cette personnalité ? | Alain Delon / Delon | alain-delon-bf4d.webp
+Qui est cette personnalité ? | Catherine Deneuve / Deneuve | catherine-deneuve-a662.webp
 
 [Sport ⚽]
 Combien de joueurs une équipe de football a-t-elle sur le terrain ? | 11
