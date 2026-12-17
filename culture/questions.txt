@@ -818,8 +818,8 @@ Quel est cet instrument ? | La cornemuse / Cornemuse | ?
 Quel est cet instrument ? | Le didgeridoo / Didgeridoo | ?
 Quel est cet instrument ? | Le xylophone / Xylophone | ?
 De quel album vient cette pochette ? | Abbey Road | ?
-De quel album vient cette pochette ? | Nevermind | ?
-De quel album vient cette pochette ? | The Dark Side of the Moon / Dark Side of the Moon | ?
+De quel album vient cette pochette ? | Nevermind | nevermind-1468.webp
+De quel album vient cette pochette ? | The Dark Side of the Moon / Dark Side of the Moon | the-dark-side-of-the-moon-7906.webp
 Quel chanteur a chanté « Le Chanteur » et « Je ne suis pas un héros » ? | Daniel Balavoine / Balavoine
 Quel chanteur français a chanté « Les Lacs du Connemara » ? | Michel Sardou / Sardou
 Quel chanteur français a chanté « Le Sud » ? | Nino Ferrer / Ferrer
@@ -843,25 +843,25 @@ Quel compositeur a écrit la musique de « Star Wars » et des « Dents de la me
 Quel compositeur français a écrit la musique du film « Amélie Poulain » ? | Yann Tiersen / Tiersen
 Comment appelle-t-on la personne qui dirige un orchestre ? | Le chef d'orchestre / Chef d'orchestre
 Quel instrument à percussion est formé de lames en bois frappées avec des maillets ? | Le xylophone / Xylophone
-Qui est ce chanteur ? | Prince | ?
-Qui est ce chanteur ? | Claude François / Cloclo | ?
-Qui est ce chanteur ? | Jacques Brel / Brel | ?
-Qui est ce rappeur ? | Kendrick Lamar | ?
-Qui est cette chanteuse ? | Édith Piaf / Piaf | ?
-Qui est cette chanteuse ? | Aya Nakamura | ?
-Qui est ce groupe ? | Blackpink | ?
-Qui est ce chanteur ? | Michel Sardou / Sardou | ?
-Qui est ce chanteur ? | Renaud | ?
-Qui est ce chanteur ? | Michel Polnareff / Polnareff | ?
-Qui est ce chanteur ? | Bruce Springsteen / Springsteen | ?
-Qui est ce chanteur ? | Justin Bieber / Bieber | ?
-Qui est ce chanteur ? | Harry Styles | ?
-Qui est ce chanteur ? | Ray Charles | ?
-Qui est cette chanteuse ? | Tina Turner | ?
-Qui est cette chanteuse ? | Ariana Grande | ?
-Qui est cette chanteuse ? | Miley Cyrus | ?
-Qui est cette chanteuse ? | Zaz | ?
-Qui est ce groupe ? | Indochine | ?
+Qui est ce chanteur ? | Prince | prince-8b46.webp
+Qui est ce chanteur ? | Claude François / Cloclo | claude-francois-1beb.webp
+Qui est ce chanteur ? | Jacques Brel / Brel | jacques-brel-cd84.webp
+Qui est ce rappeur ? | Kendrick Lamar | kendrick-lamar-a382.webp
+Qui est cette chanteuse ? | Édith Piaf / Piaf | edith-piaf-c0a6.webp
+Qui est cette chanteuse ? | Aya Nakamura | aya-nakamura-a486.webp
+Qui est ce groupe ? | Blackpink | blackpink-b206.webp
+Qui est ce chanteur ? | Michel Sardou / Sardou | michel-sardou-1533.webp
+Qui est ce chanteur ? | Renaud | renaud-ab90.webp
+Qui est ce chanteur ? | Michel Polnareff / Polnareff | michel-polnareff-bcc9.webp
+Qui est ce chanteur ? | Bruce Springsteen / Springsteen | bruce-springsteen-5f1b.webp
+Qui est ce chanteur ? | Justin Bieber / Bieber | justin-bieber-8c45.webp
+Qui est ce chanteur ? | Harry Styles | harry-styles-4e52.webp
+Qui est ce chanteur ? | Ray Charles | ray-charles-c812.webp
+Qui est cette chanteuse ? | Tina Turner | tina-turner-a190.webp
+Qui est cette chanteuse ? | Ariana Grande | ariana-grande-fd9b.webp
+Qui est cette chanteuse ? | Miley Cyrus | miley-cyrus-7249.webp
+Qui est cette chanteuse ? | Zaz | zaz-9969.webp
+Qui est ce groupe ? | Indochine | indochine-1f39.webp
 
 [Inventions & sciences 🔬]
 Qui a mis au point l'ampoule électrique à incandescence vendue au grand public ? | Thomas Edison
