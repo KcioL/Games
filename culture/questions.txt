@@ -386,25 +386,25 @@ Comment appelle-t-on un manga destiné surtout aux jeunes garçons ? | Shōnen /
 Dans « Fairy Tail », comment s'appelle le chasseur de dragons à l'écharpe, héros de la série ? | Natsu Dragneel / Natsu
 Quel anime de football suit Yoichi Isagi dans un programme pour former le meilleur attaquant du Japon ? | Blue Lock
 Quel anime suit Sung Jin-Woo, le chasseur le plus faible qui devient le plus fort ? | Solo Leveling
-Qui est ce personnage ? | Monkey D. Luffy / Luffy | ?
-Qui est ce personnage ? | Usopp | ?
-Qui est ce personnage ? | Tony Tony Chopper / Chopper | ?
-Qui est ce personnage ? | Franky | ?
-Qui est ce personnage ? | Jinbe | ?
-Qui est ce personnage ? | Barbe Noire / Marshall D. Teach | ?
-Qui est ce personnage ? | Kaido | ?
-Qui est ce personnage ? | Doflamingo / Donquixote Doflamingo | ?
-Qui est ce personnage ? | Hinata Hyuga / Hinata | ?
-Qui est ce personnage ? | Shikamaru Nara / Shikamaru | ?
-Qui est ce personnage ? | Neji Hyuga / Neji | ?
-Qui est ce personnage ? | Tsunade | ?
-Qui est ce personnage ? | Orochimaru | ?
-Qui est ce personnage ? | Minato Namikaze / Minato | ?
-Qui est ce personnage ? | Krilin | ?
-Qui est ce personnage ? | Bulma | ?
-Qui est ce personnage ? | Tortue Géniale / Maître Roshi | ?
-Qui est ce personnage ? | C-18 / Numéro 18 | ?
-Qui est ce personnage ? | Beerus | ?
+Qui est ce personnage ? | Monkey D. Luffy / Luffy | monkey-d-luffy-06af.webp
+Qui est ce personnage ? | Usopp | usopp-bfbd.webp
+Qui est ce personnage ? | Tony Tony Chopper / Chopper | tony-tony-chopper-8cf5.webp
+Qui est ce personnage ? | Franky | franky-de6d.webp
+Qui est ce personnage ? | Jinbe | jinbe-ed37.webp
+Qui est ce personnage ? | Barbe Noire / Marshall D. Teach | barbe-noire-fc4f.webp
+Qui est ce personnage ? | Kaido | kaido-3f65.webp
+Qui est ce personnage ? | Doflamingo / Donquixote Doflamingo | doflamingo-a292.webp
+Qui est ce personnage ? | Hinata Hyuga / Hinata | hinata-hyuga-494d.webp
+Qui est ce personnage ? | Shikamaru Nara / Shikamaru | shikamaru-nara-a281.webp
+Qui est ce personnage ? | Neji Hyuga / Neji | neji-hyuga-77b9.webp
+Qui est ce personnage ? | Tsunade | tsunade-d4cb.webp
+Qui est ce personnage ? | Orochimaru | orochimaru-a19e.webp
+Qui est ce personnage ? | Minato Namikaze / Minato | minato-namikaze-d2ff.webp
+Qui est ce personnage ? | Krilin | krilin-2cac.webp
+Qui est ce personnage ? | Bulma | bulma-8af5.webp
+Qui est ce personnage ? | Tortue Géniale / Maître Roshi | tortue-geniale-920d.webp
+Qui est ce personnage ? | C-18 / Numéro 18 | c-18-2f10.webp
+Qui est ce personnage ? | Beerus | beerus-b407.webp
 Qui est ce personnage ? | Eren Jäger / Eren | eren-jager-11e7.webp
 Qui est ce personnage ? | Annie Leonhart / Annie | annie-leonhart-d510.webp
 Qui est ce personnage ? | Nezuko Kamado / Nezuko | nezuko-kamado-6970.webp
@@ -599,59 +599,52 @@ Quelle série française suit Assane Diop, gentleman cambrioleur ? | Lupin
 Quelle récompense française du cinéma est représentée par une statuette dorée de Baudouin ? | Les César / César
 Dans quelle ville a lieu chaque année le plus célèbre festival de cinéma de France ? | Cannes
 Quel film de Pixar se déroule dans le monde des morts au Mexique ? | Coco
-Qui est ce personnage ? | Gandalf | ?
-Qui est ce personnage ? | Legolas | ?
-Qui est ce personnage ? | Hermione Granger / Hermione | ?
-Qui est ce personnage ? | Hagrid | ?
-Qui est ce personnage ? | Severus Rogue / Rogue / Snape | ?
-Qui est ce personnage ? | Voldemort | ?
-Qui est ce personnage ? | Yoda | ?
-Qui est ce personnage ? | Chewbacca | ?
-Qui est ce personnage ? | R2-D2 | ?
-Qui est ce personnage ? | Indiana Jones | ?
-Qui est ce personnage ? | Le Joker / Joker | ?
-Qui est ce personnage ? | Wolverine | ?
-Qui est ce personnage ? | Deadpool | ?
-Qui est ce personnage ? | Thanos | ?
-Qui est ce personnage ? | Groot | ?
-Qui est ce personnage ? | Buzz l'Éclair / Buzz | ?
-Qui est ce personnage ? | Woody | ?
-Qui est ce personnage ? | Vaiana / Moana | ?
-Qui est ce personnage ? | Jack Skellington | ?
-Qui est ce personnage ? | Freddy Krueger | ?
-Qui est ce personnage ? | Chucky | ?
-Qui est ce personnage ? | Eleven / Onze | ?
-Qui est ce personnage ? | Daenerys Targaryen / Daenerys | ?
-Qui est ce personnage ? | Mercredi Addams / Mercredi / Wednesday | ?
-Qui est ce personnage ? | Homer Simpson / Homer | ?
-Qui est ce personnage ? | Bob l'éponge | ?
-Qui est cet acteur ? | Brad Pitt | ?
-Qui est cet acteur ? | Tom Cruise | ?
-Qui est cet acteur ? | Johnny Depp | ?
-Qui est cet acteur ? | Keanu Reeves | ?
-Qui est cet acteur ? | Morgan Freeman | ?
-Qui est cet acteur ? | Jean Dujardin / Dujardin | ?
-Qui est cet acteur ? | Omar Sy | ?
-Qui est cet acteur ? | Gérard Depardieu / Depardieu | ?
-Qui est cette actrice ? | Marion Cotillard / Cotillard | ?
-Qui est cette actrice ? | Scarlett Johansson | ?
-Qui est cette actrice ? | Margot Robbie | ?
-Qui est cette actrice ? | Zendaya | ?
-Qui est cette actrice ? | Audrey Hepburn | ?
-De quel film vient cette image ? | Les Dents de la mer | ?
-De quel film vient cette image ? | Le Grand Bleu | ?
-De quel film vient cette image ? | Le Fabuleux Destin d'Amélie Poulain / Amélie Poulain | ?
-De quel film vient cette image ? | La La Land | ?
-De quel film vient cette image ? | Le Silence des agneaux | ?
-De quel film vient cette image ? | Shining | ?
-De quel film vient cette image ? | Avatar | ?
-De quel film vient cette image ? | Dune | ?
-De quel film vient cette image ? | Barbie | ?
-De quel film vient cette image ? | Là-haut | ?
-De quelle série vient cette image ? | Le Bureau des légendes | ?
-De quelle série vient cette image ? | Dark | ?
-De quelle série vient cette image ? | The Last of Us | ?
-De quelle série vient cette image ? | Lost | ?
+Qui est ce personnage ? | Gandalf | gandalf-f18a.webp
+Qui est ce personnage ? | Legolas | legolas-92b5.webp
+Qui est ce personnage ? | Hermione Granger / Hermione | hermione-granger-d37f.webp
+Qui est ce personnage ? | Hagrid | hagrid-e18c.webp
+Qui est ce personnage ? | Severus Rogue / Rogue / Snape | severus-rogue-527a.webp
+Qui est ce personnage ? | Voldemort | voldemort-1aaa.webp
+Qui est ce personnage ? | Yoda | yoda-279c.webp
+Qui est ce personnage ? | Chewbacca | chewbacca-5190.webp
+Qui est ce personnage ? | R2-D2 | r2-d2-793f.webp
+Qui est ce personnage ? | Indiana Jones | indiana-jones-8726.webp
+Qui est ce personnage ? | Le Joker / Joker | le-joker-e67a.webp
+Qui est ce personnage ? | Wolverine | wolverine-379f.webp
+Qui est ce personnage ? | Deadpool | deadpool-e4ab.webp
+Qui est ce personnage ? | Thanos | thanos-e202.webp
+Qui est ce personnage ? | Groot | groot-e1a1.webp
+Qui est ce personnage ? | Buzz l'Éclair / Buzz | buzz-l-eclair-a7b4.webp
+Qui est ce personnage ? | Woody | woody-1fdc.webp
+Qui est ce personnage ? | Vaiana / Moana | vaiana-c463.webp
+Qui est ce personnage ? | Jack Skellington | jack-skellington-a2ce.webp
+Qui est ce personnage ? | Freddy Krueger | freddy-krueger-998d.webp
+Qui est ce personnage ? | Chucky | chucky-6295.webp
+Qui est ce personnage ? | Eleven / Onze | eleven-1cb9.webp
+Qui est ce personnage ? | Daenerys Targaryen / Daenerys | daenerys-targaryen-e02d.webp
+Qui est ce personnage ? | Mercredi Addams / Mercredi / Wednesday | mercredi-addams-a4ec.webp
+Qui est ce personnage ? | Homer Simpson / Homer | homer-simpson-f0da.webp
+Qui est ce personnage ? | Bob l'éponge | bob-l-eponge-09ed.webp
+Qui est cet acteur ? | Morgan Freeman | morgan-freeman-c974.webp
+Qui est cet acteur ? | Jean Dujardin / Dujardin | jean-dujardin-058b.webp
+Qui est cet acteur ? | Omar Sy | omar-sy-bb57.webp
+Qui est cet acteur ? | Gérard Depardieu / Depardieu | gerard-depardieu-c450.webp
+Qui est cette actrice ? | Marion Cotillard / Cotillard | marion-cotillard-1069.webp
+Qui est cette actrice ? | Audrey Hepburn | audrey-hepburn-b253.webp
+De quel film vient cette image ? | Les Dents de la mer | les-dents-de-la-mer-ab31.webp
+De quel film vient cette image ? | Le Grand Bleu | le-grand-bleu-3e27.webp
+De quel film vient cette image ? | Le Fabuleux Destin d'Amélie Poulain / Amélie Poulain | le-fabuleux-destin-d-amelie-poulain-1e7d.webp
+De quel film vient cette image ? | La La Land | la-la-land-7623.webp
+De quel film vient cette image ? | Le Silence des agneaux | le-silence-des-agneaux-ac8f.webp
+De quel film vient cette image ? | Shining | shining-e38e.webp
+De quel film vient cette image ? | Avatar | avatar-f999.webp
+De quel film vient cette image ? | Dune | dune-fca6.webp
+De quel film vient cette image ? | Barbie | barbie-19ea.webp
+De quel film vient cette image ? | Là-haut | la-haut-69dd.webp
+De quelle série vient cette image ? | Le Bureau des légendes | le-bureau-des-legendes-b731.webp
+De quelle série vient cette image ? | Dark | dark-92ef.webp
+De quelle série vient cette image ? | The Last of Us | the-last-of-us-f821.webp
+De quelle série vient cette image ? | Lost | lost-5895.webp
 Dans « Le Seigneur des anneaux », quel roi de Gondor est aussi appelé Grands-Pas ? | Aragorn
 Dans « Harry Potter », quel est le nom de famille de Ron ? | Weasley
 Dans « Harry Potter », quel sport se joue sur des balais ? | Le Quidditch / Quidditch
@@ -664,24 +657,23 @@ Quel film de 1997 met en scène des hommes en noir qui surveillent les extraterr
 Quelle série suit la famille Dutton dans un ranch du Montana ? | Yellowstone
 Quelle série britannique suit un docteur qui voyage dans le temps dans une cabine de police bleue ? | Doctor Who
 Quelle série suit la reine Élisabeth II à travers les décennies ? | The Crown
-Qui est ce personnage ? | Aragorn | ?
-Qui est ce personnage ? | Ron Weasley / Ron | ?
-Qui est ce personnage ? | Dumbledore | ?
-Qui est ce personnage ? | Princesse Leia / Leia | ?
-Qui est ce personnage ? | Mary Poppins | ?
-Qui est ce personnage ? | Edna Mode / Edna | ?
-Qui est ce personnage ? | Fiona | ?
-Qui est ce personnage ? | Marty McFly / Marty | ?
-Qui est ce personnage ? | Hannibal Lecter / Hannibal | ?
-Qui est ce personnage ? | Rocky Balboa / Rocky | ?
-Qui est ce personnage ? | Rambo | ?
-Qui est ce personnage ? | Ted Lasso | ?
-De quel film vient cette image ? | Men in Black | ?
-De quel film vient cette image ? | Les Bronzés font du ski / Les Bronzés | ?
-De quel film vient cette image ? | La Grande Vadrouille | ?
-De quelle série vient cette image ? | Doctor Who | ?
-De quelle série vient cette image ? | Yellowstone | ?
-De quelle série vient cette image ? | The Crown | ?
+Qui est ce personnage ? | Aragorn | aragorn-41df.webp
+Qui est ce personnage ? | Ron Weasley / Ron | ron-weasley-4456.webp
+Qui est ce personnage ? | Dumbledore | dumbledore-05fc.webp
+Qui est ce personnage ? | Princesse Leia / Leia | princesse-leia-f03a.webp
+Qui est ce personnage ? | Mary Poppins | mary-poppins-a3e2.webp
+Qui est ce personnage ? | Edna Mode / Edna | edna-mode-07a5.webp
+Qui est ce personnage ? | Fiona | fiona-82cc.webp
+Qui est ce personnage ? | Marty McFly / Marty | marty-mcfly-3ad5.webp
+Qui est ce personnage ? | Hannibal Lecter / Hannibal | hannibal-lecter-3c41.webp
+Qui est ce personnage ? | Rocky Balboa / Rocky | rocky-balboa-3a84.webp
+Qui est ce personnage ? | Rambo | rambo-db4d.webp
+De quel film vient cette image ? | Men in Black | men-in-black-8399.webp
+De quel film vient cette image ? | Les Bronzés font du ski / Les Bronzés | les-bronzes-font-du-ski-61f7.webp
+De quel film vient cette image ? | La Grande Vadrouille | la-grande-vadrouille-65ae.webp
+De quelle série vient cette image ? | Doctor Who | doctor-who-55d7.webp
+De quelle série vient cette image ? | Yellowstone | yellowstone-3278.webp
+De quelle série vient cette image ? | The Crown | the-crown-58e0.webp
 
 [Musique 🎵]
 Combien de cordes a une guitare classique ? | 6
