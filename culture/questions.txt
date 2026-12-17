@@ -1172,19 +1172,18 @@ Quelle actrice française a été la muse de « Et Dieu… créa la femme » en 
 Quel acteur muet est célèbre pour son personnage de Charlot ? | Charlie Chaplin / Chaplin
 Quel comédien français a fondé le Jamel Comedy Club ? | Jamel Debbouze / Jamel
 Quelle chanteuse et actrice joue dans « Hannah Montana » ? | Miley Cyrus
-Qui est cette personnalité ? | Coluche | ?
-Qui est cette personnalité ? | Cyril Hanouna / Hanouna | ?
-Qui est cette personnalité ? | Nagui | ?
-Qui est cette personnalité ? | Norman / Norman Thavaud | ?
-Qui est cette personnalité ? | Cyprien | ?
-Qui est cette personnalité ? | Inoxtag | ?
-Qui est cette personnalité ? | MrBeast / Mr Beast | ?
-Qui est cette personnalité ? | Kim Kardashian / Kardashian | ?
-Qui est cette personnalité ? | Oprah Winfrey / Oprah | ?
-Qui est cette personnalité ? | Gordon Ramsay / Ramsay | ?
-Qui est cette personnalité ? | Philippe Etchebest / Etchebest | ?
-Qui est cette personnalité ? | Karl Lagerfeld / Lagerfeld | ?
-Qui est cette personnalité ? | Jacques-Yves Cousteau / Cousteau | ?
+Qui est cette personnalité ? | Coluche | coluche-ee0b.webp
+Qui est cette personnalité ? | Cyril Hanouna / Hanouna | cyril-hanouna-6465.webp
+Qui est cette personnalité ? | Nagui | nagui-43d3.webp
+Qui est cette personnalité ? | Norman / Norman Thavaud | norman-622c.webp
+Qui est cette personnalité ? | Cyprien | cyprien-c897.webp
+Qui est cette personnalité ? | Inoxtag | inoxtag-a8e7.webp
+Qui est cette personnalité ? | MrBeast / Mr Beast | mrbeast-3b72.webp
+Qui est cette personnalité ? | Kim Kardashian / Kardashian | kim-kardashian-d195.webp
+Qui est cette personnalité ? | Oprah Winfrey / Oprah | oprah-winfrey-1cfc.webp
+Qui est cette personnalité ? | Gordon Ramsay / Ramsay | gordon-ramsay-e7d0.webp
+Qui est cette personnalité ? | Philippe Etchebest / Etchebest | philippe-etchebest-789e.webp
+Qui est cette personnalité ? | Karl Lagerfeld / Lagerfeld | karl-lagerfeld-b664.webp
 Qui est cette personnalité ? | Mike Horn | mike-horn-4c67.webp
 Qui est cette personnalité ? | Lady Diana / Diana | lady-diana-31a8.webp
 Qui est cette personnalité ? | Le prince William / William | le-prince-william-92e6.webp
@@ -1224,6 +1223,7 @@ Qui est cette personnalité ? | Louis de Funès / De Funès | louis-de-funes-575
 Qui est cette personnalité ? | Jean-Paul Belmondo / Belmondo | jean-paul-belmondo-178b.webp
 Qui est cette personnalité ? | Alain Delon / Delon | alain-delon-bf4d.webp
 Qui est cette personnalité ? | Catherine Deneuve / Deneuve | catherine-deneuve-a662.webp
+Qui est cette personne ? | Diego Sarthou / Djayson Caravane | diego-sarthou-8755.webp
 
 [Sport ⚽]
 Combien de joueurs une équipe de football a-t-elle sur le terrain ? | 11
@@ -1353,23 +1353,22 @@ Quel pilote néerlandais a été champion du monde de F1 de 2021 à 2024 ? | Max
 Quel biathlète français a remporté 7 gros globes de cristal ? | Martin Fourcade / Fourcade
 Quelle équipe de rugby néo-zélandaise danse le haka avant ses matchs ? | Les All Blacks / All Blacks
 Quel tournoi de rugby oppose chaque année six pays européens ? | Le Tournoi des Six Nations / Six Nations
-Qui est ce sportif ? | Antoine Griezmann / Griezmann | ?
-Qui est ce sportif ? | Thierry Henry / Henry | ?
-Qui est ce sportif ? | Erling Haaland / Haaland | ?
-Qui est ce sportif ? | Michael Phelps / Phelps | ?
-Qui est ce sportif ? | Martin Fourcade / Fourcade | ?
-Qui est ce sportif ? | Tadej Pogačar / Pogacar | ?
-Qui est ce sportif ? | Tony Hawk | ?
-Qui est cette sportive ? | Marie-José Pérec / Pérec | ?
-Qui est ce sportif ? | Sébastien Loeb / Loeb | ?
-Quel est ce sport ? | Le sumo / Sumo | ?
-Quel est ce sport ? | Le skeleton / Skeleton | ?
-Quel est ce sport ? | Le polo / Polo | ?
-Quel est ce sport ? | Le breakdance / Breaking | ?
-Quel est ce sport ? | Le kitesurf / Kitesurf | ?
-Quel est ce logo ? | Le Bayern Munich / Bayern | ?
-Quel est ce logo ? | La NBA / NBA | ?
-Quel est ce trophée ? | La Coupe Webb-Ellis / Coupe du monde de rugby | ?
+Qui est ce sportif ? | Sebastien Chabal / Chabal | sebastien-chabal-c89d.webp
+Qui est ce sportif ? | Vincent Moscato / Moscato | vincent-moscato-893c.webp
+Qui est ce sportif ? | Vincent Clerc / Clerc | vincent-clerc-2998.webp
+Qui est ce sportif ? | Michael Phelps / Phelps | michael-phelps-a22b.webp
+Qui est ce sportif ? | Martin Fourcade / Fourcade | martin-fourcade-3150.webp
+Qui est ce sportif ? | Tadej Pogačar / Pogacar | tadej-pogacar-f731.webp
+Qui est ce sportif ? | Tony Hawk | tony-hawk-e485.webp
+Qui est ce sportif ? | Sébastien Loeb / Loeb | sebastien-loeb-14aa.webp
+Quel est ce sport ? | Le sumo / Sumo | le-sumo-09a5.webp
+Quel est ce sport ? | Le skeleton / Skeleton | le-skeleton-34b9.webp
+Quel est ce sport ? | Le polo / Polo | le-polo-b948.webp
+Quel est ce sport ? | Le breakdance / Breaking | le-breakdance-f5c7.webp
+Quel est ce sport ? | Le kitesurf / Kitesurf | le-kitesurf-6df3.webp
+Quel est ce logo ? | Le Bayern Munich / Bayern | le-bayern-munich-47f9.webp
+Quel est ce logo ? | La NBA / NBA | la-nba-010a.webp
+Quel est ce trophée ? | La Coupe Webb-Ellis / Coupe du monde de rugby | la-coupe-webb-ellis-4629.webp
 Quel joueur de tennis suisse a gagné 8 fois Wimbledon ? | Roger Federer / Federer
 Quelle gymnaste américaine a remporté de nombreuses médailles d'or et inventé des figures à son nom ? | Simone Biles / Biles
 Quel boxeur américain s'appelait Cassius Clay avant de changer de nom ? | Mohamed Ali / Muhammad Ali / Ali
@@ -1387,47 +1386,45 @@ Comment appelle-t-on trois buts marqués par le même joueur dans un match ? | U
 Comment appelle-t-on un coup franc tiré à 11 mètres du but au football ? | Un penalty / Penalty / Pénalty
 Quel sport se pratique avec une planche sur la neige ? | Le snowboard / Snowboard
 Quel sport de glisse est devenu olympique en 2021 avec des rampes et des rails ? | Le skateboard / Skateboard / Skate
-Qui est ce sportif ? | Karim Benzema / Benzema | ?
-Qui est ce sportif ? | Ousmane Dembélé / Dembélé | ?
-Qui est ce sportif ? | Hugo Lloris / Lloris | ?
-Qui est ce sportif ? | Franck Ribéry / Ribéry | ?
-Qui est ce sportif ? | Paul Pogba / Pogba | ?
-Qui est ce sportif ? | Zlatan Ibrahimović / Zlatan | ?
-Qui est ce sportif ? | David Beckham / Beckham | ?
-Qui est ce sportif ? | Johan Cruyff / Cruyff | ?
-Qui est ce sportif ? | Mohamed Salah / Salah | ?
-Qui est ce sportif ? | Robert Lewandowski / Lewandowski | ?
-Qui est ce sportif ? | Luka Modrić / Modric | ?
-Qui est ce sportif ? | Andy Murray / Murray | ?
-Qui est ce sportif ? | Carlos Alcaraz / Alcaraz | ?
-Qui est ce sportif ? | Jannik Sinner / Sinner | ?
-Qui est ce sportif ? | Yannick Noah / Noah | ?
-Qui est cette sportive ? | Amélie Mauresmo / Mauresmo | ?
-Qui est ce sportif ? | Stephen Curry / Curry | ?
-Qui est ce sportif ? | Shaquille O'Neal / Shaq | ?
-Qui est ce sportif ? | Rudy Gobert / Gobert | ?
-Qui est ce sportif ? | Max Verstappen / Verstappen | ?
-Qui est ce sportif ? | Alain Prost / Prost | ?
-Qui est ce sportif ? | Pierre Gasly / Gasly | ?
-Qui est ce sportif ? | Bernard Hinault / Hinault | ?
-Qui est ce sportif ? | Julian Alaphilippe / Alaphilippe | ?
-Qui est ce sportif ? | Renaud Lavillenie / Lavillenie | ?
-Qui est ce sportif ? | Florent Manaudou / Manaudou | ?
-Qui est ce sportif ? | Tony Estanguet / Estanguet | ?
-Qui est ce sportif ? | Nikola Karabatić / Karabatic | ?
-Qui est ce sportif ? | Kelly Slater / Slater | ?
-Qui est ce sportif ? | Shaun White | ?
-Qui est ce sportif ? | Francis Ngannou / Ngannou | ?
-Qui est ce sportif ? | Cyril Gane / Gane | ?
-Quel est ce sport ? | Le bobsleigh / Bobsleigh | ?
-Quel est ce sport ? | Le football australien / Football australien | ?
-Quel est ce sport ? | La lutte / Lutte | ?
-Quel est ce stade ? | Allianz Arena | ?
-Quel est ce stade ? | Old Trafford | ?
-Quel est ce stade ? | Le Groupama Stadium / Groupama Stadium | ?
-Quel est ce logo ? | Manchester United | ?
-Quel est ce logo ? | Le Paris Saint-Germain / PSG | ?
-Quel est ce trophée ? | Le trophée Larry O'Brien / Trophée de la NBA | ?
+Qui est ce sportif ? | Karim Benzema / Benzema | karim-benzema-b660.webp
+Qui est ce sportif ? | Ousmane Dembélé / Dembélé | ousmane-dembele-ba5c.webp
+Qui est ce sportif ? | Hugo Lloris / Lloris | hugo-lloris-1301.webp
+Qui est ce sportif ? | Franck Ribéry / Ribéry | franck-ribery-2380.webp
+Qui est ce sportif ? | Paul Pogba / Pogba | paul-pogba-b3e6.webp
+Qui est ce sportif ? | Zlatan Ibrahimović / Zlatan | zlatan-ibrahimovic-90f4.webp
+Qui est ce sportif ? | David Beckham / Beckham | david-beckham-18fb.webp
+Qui est ce sportif ? | Johan Cruyff / Cruyff | johan-cruyff-f291.webp
+Qui est ce sportif ? | Mohamed Salah / Salah | mohamed-salah-d1e8.webp
+Qui est ce sportif ? | Robert Lewandowski / Lewandowski | robert-lewandowski-9424.webp
+Qui est ce sportif ? | Luka Modrić / Modric | luka-modric-8f09.webp
+Qui est ce sportif ? | Andy Murray / Murray | andy-murray-dcae.webp
+Qui est ce sportif ? | Carlos Alcaraz / Alcaraz | carlos-alcaraz-1baa.webp
+Qui est ce sportif ? | Jannik Sinner / Sinner | jannik-sinner-d749.webp
+Qui est ce sportif ? | Yannick Noah / Noah | yannick-noah-2fb5.webp
+Qui est cette sportive ? | Amélie Mauresmo / Mauresmo | amelie-mauresmo-eacc.webp
+Qui est ce sportif ? | Stephen Curry / Curry | stephen-curry-d056.webp
+Qui est ce sportif ? | Shaquille O'Neal / Shaq | shaquille-o-neal-e996.webp
+Qui est ce sportif ? | Rudy Gobert / Gobert | rudy-gobert-162f.webp
+Qui est ce sportif ? | Max Verstappen / Verstappen | max-verstappen-e9ed.webp
+Qui est ce sportif ? | Alain Prost / Prost | alain-prost-dd15.webp
+Qui est ce sportif ? | Pierre Gasly / Gasly | pierre-gasly-11cf.webp
+Qui est ce sportif ? | Julian Alaphilippe / Alaphilippe | julian-alaphilippe-36a5.webp
+Qui est ce sportif ? | Renaud Lavillenie / Lavillenie | renaud-lavillenie-adfe.webp
+Qui est ce sportif ? | Florent Manaudou / Manaudou | florent-manaudou-4be4.webp
+Qui est ce sportif ? | Tony Estanguet / Estanguet | tony-estanguet-0bcc.webp
+Qui est ce sportif ? | Nikola Karabatić / Karabatic | nikola-karabatic-51bc.webp
+Qui est ce sportif ? | Francis Ngannou / Ngannou | francis-ngannou-fd50.webp
+Qui est ce sportif ? | Cyril Gane / Gane | cyril-gane-6146.webp
+Quel est ce sport ? | Le bobsleigh / Bobsleigh | le-bobsleigh-9810.webp
+Quel est ce sport ? | Le football australien / Football australien | le-football-australien-12e8.webp
+Quel est ce stade ? | Le Groupama Stadium / Groupama Stadium | le-groupama-stadium-04ea.webp
+Quel est ce logo ? | Manchester United | manchester-united-3e94.webp
+Quel est ce logo ? | Le Paris Saint-Germain / PSG | le-paris-saint-germain-87c9.webp
+Quel est ce trophée ? | Le trophée Larry O'Brien / Trophée de la NBA | le-trophee-larry-o-brien-d54f.webp
+Qui est ce sportif ? | Thierry dusautoir | thierry-dusautoir-8643.webp
+Qui est ce sportif ? | Christophe Dominici / Dominici | christophe-dominici-91d5.webp
+Qui est ce sportif ? | Emilien Gailleton / Gailleton | emilien-gailleton-319a.webp
+Qui est ce sportif ? | Louis Bielle-Biarrey / Bielle-Biarrey / LBB | louis-bielle-biarrey-4402.webp
 
 [Histoire 🏛️]
 En quelle année a eu lieu la prise de la Bastille ? | 1789
@@ -1559,17 +1556,16 @@ Quelle déesse grecque de la sagesse a donné son nom à Athènes ? | Athéna
 Quel héros grec a tué le Minotaure dans le labyrinthe ? | Thésée
 Quel héros grec a accompli douze travaux ? | Héraclès / Hercule
 Quel guerrier grec n'était vulnérable qu'au talon ? | Achille
-Qui est ce personnage historique ? | Che Guevara | ?
-Qui est ce personnage historique ? | Staline | ?
-Qui est ce personnage historique ? | Victor Hugo / Hugo | ?
-Qui est ce personnage historique ? | Mao Zedong / Mao | ?
-Qui est ce personnage historique ? | Lénine | ?
-Qui est ce personnage historique ? | Robespierre | ?
-Quel est ce monument ? | Le pont du Gard / Pont du Gard | ?
-Quel est ce monument ? | Le château de Chambord / Chambord | ?
-Quel est ce monument ? | Auschwitz | ?
-Quel est cet objet historique ? | La pierre de Rosette | ?
-Quel est cet objet historique ? | Le masque de Toutânkhamon / Toutankhamon | ?
+Qui est ce personnage historique ? | Che Guevara | che-guevara-1899.webp
+Qui est ce personnage historique ? | Staline | staline-049b.webp
+Qui est ce personnage historique ? | Victor Hugo / Hugo | victor-hugo-580f.webp
+Qui est ce personnage historique ? | Mao Zedong / Mao | mao-zedong-947c.webp
+Qui est ce personnage historique ? | Lénine | lenine-0843.webp
+Quel est ce monument ? | Le pont du Gard / Pont du Gard | le-pont-du-gard-cab4.webp
+Quel est ce monument ? | Le château de Chambord / Chambord | le-chateau-de-chambord-a840.webp
+Quel est ce monument ? | Auschwitz | auschwitz-5ab4.webp
+Quel est cet objet historique ? | La pierre de Rosette | la-pierre-de-rosette-ca5e.webp
+Quel est cet objet historique ? | Le masque de Toutânkhamon / Toutankhamon | le-masque-de-toutankhamon-bd8a.webp
 Quel roi de France a été surnommé « le Roi-Chevalier » et a accueilli Léonard de Vinci ? | François Ier / François 1er
 Quel roi de France est surnommé « Saint Louis » ? | Louis IX / Louis 9
 Quelle reine de France, épouse d'Henri II, était originaire de Florence ? | Catherine de Médicis
@@ -1602,35 +1598,22 @@ Quel ingénieur a dirigé la construction du canal de Suez ? | Ferdinand de Less
 Quel était le nom de l'empereur aztèque vaincu par Cortés ? | Moctezuma / Montezuma
 Quel pharaon est associé à la plus grande pyramide de Gizeh ? | Khéops
 Comment appelle-t-on l'écriture de l'Égypte antique ? | Les hiéroglyphes / Hiéroglyphes
-Qui est ce personnage historique ? | Louis XVI / Louis 16 | ?
-Qui est ce personnage historique ? | Catherine de Médicis | ?
-Qui est ce personnage historique ? | Richelieu | ?
-Qui est ce personnage historique ? | Voltaire | ?
-Qui est ce personnage historique ? | Jean Moulin / Moulin | ?
-Qui est ce personnage historique ? | Georges Clemenceau / Clemenceau | ?
-Qui est ce personnage historique ? | Jean Jaurès / Jaurès | ?
-Qui est ce personnage historique ? | François Mitterrand / Mitterrand | ?
-Qui est ce personnage historique ? | George Washington / Washington | ?
-Qui est ce personnage historique ? | Barack Obama / Obama | ?
-Qui est ce personnage historique ? | Margaret Thatcher / Thatcher | ?
-Qui est ce personnage historique ? | Mikhaïl Gorbatchev / Gorbatchev | ?
-Qui est ce personnage historique ? | Fidel Castro / Castro | ?
-Qui est ce personnage historique ? | Karl Marx / Marx | ?
-Qui est ce personnage historique ? | Youri Gagarine / Gagarine | ?
-Qui est ce personnage historique ? | Néfertiti | ?
-Qui est ce personnage historique ? | Charlemagne | ?
-Qui est ce personnage historique ? | Alexandre le Grand | ?
-Quel est ce monument ? | La statue de la Liberté / Statue de la Liberté | ?
-Quel est ce monument ? | Le Panthéon / Panthéon | ?
-Quel est ce monument ? | Les arènes de Nîmes / Arènes de Nîmes | ?
-Quel est ce monument ? | La cité de Carcassonne / Carcassonne | ?
-Quel est ce monument ? | Le château de Chenonceau / Chenonceau | ?
-Quel est ce monument ? | Abou Simbel | ?
-Quel est ce monument ? | La Cité interdite / Cité interdite | ?
-Quel est ce monument ? | Le mémorial de Verdun / Ossuaire de Douaumont / Douaumont | ?
-Quel est ce monument ? | Le Mur des Lamentations / Mur des Lamentations | ?
-Quel est ce tableau ? | Le Serment du Jeu de paume / Serment du Jeu de paume | ?
-Quel est cet événement historique ? | Le naufrage du Titanic / Titanic | ?
+Qui est ce personnage historique ? | Louis XVI / Louis 16 | louis-xvi-ebd1.webp
+Qui est ce personnage historique ? | Jean Moulin / Moulin | jean-moulin-d7d2.webp
+Qui est ce personnage historique ? | Georges Clemenceau / Clemenceau | georges-clemenceau-95ce.webp
+Qui est ce personnage historique ? | Jean Jaurès / Jaurès | jean-jaures-4761.webp
+Qui est ce personnage historique ? | François Mitterrand / Mitterrand | francois-mitterrand-2115.webp
+Qui est ce personnage historique ? | Barack Obama / Obama | barack-obama-ff11.webp
+Qui est ce personnage historique ? | Mikhaïl Gorbatchev / Gorbatchev | mikhail-gorbatchev-1a45.webp
+Qui est ce personnage historique ? | Fidel Castro / Castro | fidel-castro-f146.webp
+Quel est ce monument ? | La statue de la Liberté / Statue de la Liberté | la-statue-de-la-liberte-5782.webp
+Quel est ce monument ? | Le Panthéon / Panthéon | le-pantheon-5e5a.webp
+Quel est ce monument ? | Les arènes de Nîmes / Arènes de Nîmes | les-arenes-de-nimes-cc5a.webp
+Quel est ce monument ? | La Cité interdite / Cité interdite | la-cite-interdite-5de0.webp
+Quel est ce monument ? | Le mémorial de Verdun / Ossuaire de Douaumont / Douaumont | le-memorial-de-verdun-b700.webp
+Quel est ce monument ? | Le Mur des Lamentations / Mur des Lamentations | le-mur-des-lamentations-ab11.webp
+Quel est ce tableau ? | Le Serment du Jeu de paume / Serment du Jeu de paume | le-serment-du-jeu-de-paume-a8f0.webp
+Quel est cet événement historique ? | Le naufrage du Titanic / Titanic | le-naufrage-du-titanic-e276.webp
 
 [Nature & animaux 🐾]
 Quel est le plus grand animal du monde ? | La baleine bleue / Baleine
